@@ -10,7 +10,8 @@ class AppStrings {
    */
 
   static const String appName = 'ПроМус';
-  static const String appVersion = '1.0.2';
+  static const String appVersion = 'v. 1.0.2';
+  static const String appSlogan = 'Посвящается Обладателю величия и Почитаемому';
   static const String licenses = 'Лицензии';
   static const String pro = 'Про';
   static const String mus = 'Мус';
@@ -147,6 +148,11 @@ class AppStrings {
   static const String notificationsEndingSoon = 'Уведомления скоро закончатся';
   static const String openAppToExtendNotifications = 'Откройте приложение, чтобы перепланировались уведомления для молитв.';
 
+  static const String showTranslation = 'Показывать перевод';
+  static const String showTranscription = 'Показывать транскрипицю';
+  static const String arabicTextSize = 'Размер арабского текста';
+  static const String translationTextSize = 'Размер перевода';
+
   static String ayahsCount(int count) => Intl.plural(
     count,
     one: '$count аят',
@@ -165,7 +171,6 @@ class AppStrings {
     other: 'Найдено $count результата',
     locale: 'ru',
   );
-
   static const holidayRamadanStart = 'Начало Рамадана';
   static const holidayEidAlFitr = '\'Ид аль-Фитр';
   static const holidayDhulhijjahStart = 'Начало Зуль-хиджи';

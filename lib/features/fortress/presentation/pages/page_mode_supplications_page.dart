@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/features/fortress/presentation/widgets/fortress_settings_button.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../../core/constants/app_strings.dart';
@@ -51,6 +52,7 @@ class _PageModeSupplicationsPageState extends State<PageModeSupplicationsPage> {
             onPressed: widget.onToggleMode,
             icon: const Icon(Icons.swap_vertical_circle_rounded),
           ),
+          const FortressSettingsButton(),
         ],
       ),
       body: Column(

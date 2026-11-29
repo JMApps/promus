@@ -1,8 +1,11 @@
 import 'dart:async';
 
+import 'package:hive_ce/hive.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/features/quran/reader/states/mushaf_settings_state.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/constants/app_constant_keys.dart';
 import '../../ayahs/states/ayah_flash_state.dart';
 import '../lists/reader_page_list.dart';
 import '../states/reader_app_bar_state.dart';
@@ -25,6 +28,7 @@ class MushafReaderPage extends StatefulWidget {
 class _MushafReaderPageState extends State<MushafReaderPage> {
   late final ReaderAppBarState _appBarState;
   late final PageController _pageController;
+  final mushafSettingsBox = Hive.box(AppConstantKeys.keyMushafSettingsBox);
 
   @override
   void initState() {
@@ -42,8 +46,15 @@ class _MushafReaderPageState extends State<MushafReaderPage> {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => AyahFlashState(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => AyahFlashState(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => MushafSettingsState(mushafSettingsBox),
+        ),
+      ],
       child: Scaffold(
         extendBody: true,
         extendBodyBehindAppBar: true,

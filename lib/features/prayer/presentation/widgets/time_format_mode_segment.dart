@@ -13,14 +13,15 @@ class TimeFormatModeSegment extends StatelessWidget {
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
     return SegmentedButton<TimeFormatMode>(
+      showSelectedIcon: false,
       segments: const [
-        ButtonSegment(
-          value: TimeFormatMode.system,
-          label: Text(AppStrings.system),
-        ),
         ButtonSegment(
           value: TimeFormatMode.h24,
           label: Text(AppStrings.timeMode24),
+        ),
+        ButtonSegment(
+          value: TimeFormatMode.system,
+          label: Text(AppStrings.system),
         ),
         ButtonSegment(
           value: TimeFormatMode.h12,

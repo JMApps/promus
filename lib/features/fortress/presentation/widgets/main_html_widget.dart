@@ -8,10 +8,12 @@ class MainHtmlWidget extends StatelessWidget {
   const MainHtmlWidget({
     super.key,
     required this.htmlContent,
+    required this.fontSize,
     required this.textAlign,
   });
 
   final String htmlContent;
+  final double fontSize;
   final TextAlign textAlign;
 
   @override
@@ -21,7 +23,7 @@ class MainHtmlWidget extends StatelessWidget {
       data: htmlContent,
       style: {
         '#': Style(
-          fontSize: FontSize(16.0),
+          fontSize: FontSize(fontSize),
           padding: .zero,
           margin: .zero,
           textAlign: textAlign,

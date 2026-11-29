@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../../core/constants/font_families.dart';
 import '../../../../../core/theme/app_paddings.dart';
 import '../../../../../core/theme/app_radius.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/mushaf_page_entity.dart';
+import '../../reader/states/mushaf_settings_state.dart';
 import '../widgets/ayah_item_option.dart';
 
 class AyahByAyahItem extends StatelessWidget {
@@ -20,6 +22,10 @@ class AyahByAyahItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
+
+    final (arabicSize, translationSize, showTranslation) = context.select<MushafSettingsState, (double, double, bool)>(
+          (s) => (s.arabicSize, s.translationSize, s.showTranslation),
+    );
 
     final surahNumber = row.glyphSurahNumber ?? row.surahNumber;
     final ayahNumber = row.glyphAyahNumber;
@@ -68,22 +74,22 @@ class AyahByAyahItem extends StatelessWidget {
                   alignment: .centerRight,
                   child: Text(
                     row.arabicAyah!,
-                    textDirection: .rtl,
-                    style: const TextStyle(
-                      fontSize: 22.0,
+                    style: TextStyle(
+                      fontSize: arabicSize,
                       fontFamily: FontFamilies.uthmanic,
                       height: 2.25,
                       letterSpacing: 0,
                     ),
+                    textDirection: .rtl,
                   ),
                 ),
               ],
-              if (row.translation != null && row.translation!.isNotEmpty) ...[
+              if (showTranslation && row.translation != null && row.translation!.isNotEmpty) ...[
                 const SizedBox(height: AppSpacing.medium),
                 Text(
                   row.translation!,
-                  style: const TextStyle(
-                    fontSize: 17.0,
+                  style: TextStyle(
+                    fontSize: translationSize,
                     fontFamily: FontFamilies.ptSans,
                   ),
                 ),

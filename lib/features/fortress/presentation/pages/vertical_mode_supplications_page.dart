@@ -6,6 +6,7 @@ import '../../domain/entities/fortress_chapter_entity.dart';
 import '../../domain/entities/fortress_supplication_entity.dart';
 import '../lists/fortress_supplications_list.dart';
 import '../widgets/fortress_chapter_header.dart';
+import '../widgets/fortress_settings_button.dart';
 
 /// Мольбы главы одним списком. Только отображение: данные приходят
 /// из FortressSupplicationsPage.
@@ -46,6 +47,7 @@ class VerticalModeSupplicationsPage extends StatelessWidget {
                   onPressed: onToggleMode,
                   icon: const Icon(Icons.swap_horizontal_circle_rounded),
                 ),
+                const FortressSettingsButton(),
               ],
             ),
             if (chapterModel != null)

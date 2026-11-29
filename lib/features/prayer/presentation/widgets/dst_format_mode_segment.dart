@@ -13,6 +13,7 @@ class DSTFormatModeSegment extends StatelessWidget {
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
     return SegmentedButton<DSTFormatMode>(
+      showSelectedIcon: false,
       segments: const [
         ButtonSegment(
           value: DSTFormatMode.minusHour,

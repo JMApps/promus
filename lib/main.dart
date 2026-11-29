@@ -75,6 +75,8 @@ void main() async {
     Hive.openBox(AppConstantKeys.keySettingsPrayerTimeBox),
     Hive.openBox(AppConstantKeys.keyBookmarksSurahsBox),
     Hive.openBox(AppConstantKeys.keyMainCounterBox),
+    Hive.openBox(AppConstantKeys.keyMushafSettingsBox),
+    Hive.openBox(AppConstantKeys.keyFortressSettingsBox),
   ]);
 
   final mainNotificationsBox = Hive.box(NotificationKeys.keyMainNotificationsBox);

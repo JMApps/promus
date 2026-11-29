@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/constants/font_families.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/fortress_supplication_entity.dart';
+import '../states/fortress_settings_state.dart';
 import '../widgets/main_html_widget.dart';
 import '../widgets/supplication_option_card.dart';
 
@@ -22,49 +24,59 @@ class FortressSupplicationItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
+    final (arabicSize, translationSize, showTranscription) = context.select<FortressSettingsState, (double, double, bool)>(
+          (s) => (s.arabicSize, s.translationSize, s.showTranscription),
+    );
     return Card(
       margin: AppPaddings.withoutTopSmallBottomMedium,
       color: appColors.surface,
       elevation: 3,
       clipBehavior: .antiAlias,
-      child: SingleChildScrollView(
-        padding: AppPaddings.small,
-        child: Column(
-          crossAxisAlignment: .stretch,
-          children: [
-            if (supplicationModel.hasArabic) ...[
-              Text(
-                supplicationModel.arabicText!,
-                style: const TextStyle(
-                  fontSize: 19.0,
-                  fontFamily: FontFamilies.uthmanic,
-                  height: 1.85,
+      child: Center(
+        child: SingleChildScrollView(
+          padding: AppPaddings.small,
+          child: Column(
+            crossAxisAlignment: .stretch,
+            children: [
+              if (supplicationModel.hasArabic) ...[
+                Text(
+                  supplicationModel.arabicText!,
+                  style: TextStyle(
+                    fontSize: arabicSize,
+                    fontFamily: FontFamilies.uthmanic,
+                    height: 2.25,
+                    letterSpacing: 0,
+                  ),
+                  textDirection: .rtl,
+                  textAlign: .center,
                 ),
-                textDirection: .rtl,
+                const SizedBox(height: AppSpacing.small),
+              ],
+              if (showTranscription && supplicationModel.hasTranscription) ...[
+                Text(
+                  supplicationModel.transcriptionText!,
+                  style: TextStyle(
+                    fontSize: translationSize,
+                    fontFamily: FontFamilies.ptSans,
+                    color: appColors.secondary,
+                  ),
+                  textAlign: .center,
+                ),
+                const SizedBox(height: AppSpacing.medium),
+              ],
+              MainHtmlWidget(
+                htmlContent: supplicationModel.translationHtml,
+                fontSize: translationSize,
+                textAlign: .center,
               ),
               const SizedBox(height: AppSpacing.small),
-            ],
-            if (supplicationModel.hasTranscription) ...[
-              Text(
-                supplicationModel.transcriptionText!,
-                style: TextStyle(
-                  fontSize: 16.0,
-                  fontFamily: FontFamilies.ptSans,
-                  color: appColors.secondary,
-                ),
+              SupplicationOptionCard(
+                supplicationModel: supplicationModel,
+                supplicationsLength: supplicationsLength,
+                index: index + 1,
               ),
-              const SizedBox(height: AppSpacing.small),
             ],
-            MainHtmlWidget(
-              htmlContent: supplicationModel.translationHtml,
-              textAlign: .start,
-            ),
-            SupplicationOptionCard(
-              supplicationModel: supplicationModel,
-              supplicationsLength: supplicationsLength,
-              index: index + 1,
-            ),
-          ],
+          ),
         ),
       ),
     );

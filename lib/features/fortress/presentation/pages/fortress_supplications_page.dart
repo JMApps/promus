@@ -1,9 +1,12 @@
+import 'package:hive_ce/hive.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/constants/app_constant_keys.dart';
 import '../../domain/entities/fortress_chapter_entity.dart';
 import '../../domain/entities/fortress_supplication_entity.dart';
 import '../states/fortress_chapters_state.dart';
+import '../states/fortress_settings_state.dart';
 import '../states/fortress_supplications_state.dart';
 import 'page_mode_supplications_page.dart';
 import 'vertical_mode_supplications_page.dart';
@@ -22,11 +25,12 @@ class FortressSupplicationsPage extends StatefulWidget {
   final int chapterId;
 
   @override
-  State<FortressSupplicationsPage> createState() =>
-      _FortressSupplicationsPageState();
+  State<FortressSupplicationsPage> createState() => _FortressSupplicationsPageState();
 }
 
 class _FortressSupplicationsPageState extends State<FortressSupplicationsPage> {
+  final _fortressSettingsBox = Hive.box(AppConstantKeys.keyFortressSettingsBox);
+
   @override
   void initState() {
     super.initState();
@@ -55,16 +59,23 @@ class _FortressSupplicationsPageState extends State<FortressSupplicationsPage> {
       (s) => supplications == null && s.error != null && !s.isLoading,
     );
     void toggleMode() => context.read<FortressSupplicationState>().changePageMode();
-    return pageMode ? PageModeSupplicationsPage(
-      chapter: chapter,
-      supplications: supplications,
-      hasError: hasError,
-      onToggleMode: toggleMode,
-    ) : VerticalModeSupplicationsPage(
-      chapter: chapter,
-      supplications: supplications,
-      hasError: hasError,
-      onToggleMode: toggleMode,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => FortressSettingsState(_fortressSettingsBox),
+        ),
+      ],
+      child: pageMode ? PageModeSupplicationsPage(
+        chapter: chapter,
+        supplications: supplications,
+        hasError: hasError,
+        onToggleMode: toggleMode,
+      ) : VerticalModeSupplicationsPage(
+        chapter: chapter,
+        supplications: supplications,
+        hasError: hasError,
+        onToggleMode: toggleMode,
+      ),
     );
   }
 }

@@ -42,6 +42,7 @@ class FortressChapterItem extends StatelessWidget {
           padding: AppPaddings.leftXSmall,
           child: MainHtmlWidget(
             htmlContent: fortressChapterModel.chapterTitle,
+            fontSize: 16.0,
             textAlign: .start,
           ),
         ),
