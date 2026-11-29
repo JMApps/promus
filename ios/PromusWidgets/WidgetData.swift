@@ -22,6 +22,8 @@ struct WidgetPalette: Decodable {
     let fg: String
     let accent: String
     let muted: String
+    /// Цвет оставшегося времени. Необязательный — для данных старого формата.
+    let timer: String?
 }
 
 struct WidgetTheme: Decodable {
@@ -144,24 +146,33 @@ struct ResolvedPalette {
     let fg: Color
     let accent: Color
     let muted: Color
+    let timer: Color
 
     /// Пока данных нет — системные цвета.
     static let fallback = ResolvedPalette(
         bg: Color(.systemBackground),
         fg: .primary,
         accent: .accentColor,
-        muted: .secondary
+        muted: .secondary,
+        timer: .red
     )
 
-    init(bg: Color, fg: Color, accent: Color, muted: Color) {
+    init(bg: Color, fg: Color, accent: Color, muted: Color, timer: Color) {
         self.bg = bg
         self.fg = fg
         self.accent = accent
         self.muted = muted
+        self.timer = timer
     }
 
     init(_ p: WidgetPalette) {
-        self.init(bg: Color(hex: p.bg), fg: Color(hex: p.fg), accent: Color(hex: p.accent), muted: Color(hex: p.muted))
+        self.init(
+            bg: Color(hex: p.bg),
+            fg: Color(hex: p.fg),
+            accent: Color(hex: p.accent),
+            muted: Color(hex: p.muted),
+            timer: Color(hex: p.timer ?? p.muted)
+        )
     }
 
     /// Тема как в приложении: принудительно светлая/тёмная или как в системе.

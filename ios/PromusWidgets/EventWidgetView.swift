@@ -31,10 +31,10 @@ struct EventWidgetView: View {
 
     var body: some View {
         switch family {
-        case .accessoryRectangular:
-            AccessoryRectangularEventView(entry: entry)
         case .accessoryInline:
             AccessoryInlineEventView(entry: entry)
+        case .accessoryCircular:
+            AccessoryCircularEventView(entry: entry)
         default:
             SmallEventView(entry: entry)
         }
@@ -43,58 +43,52 @@ struct EventWidgetView: View {
 
 // MARK: - Экран блокировки
 
-/// Прямоугольный виджет под часами, всё по центру:
+/// Круглый «кирпичик» на экране блокировки:
 ///
-///     ☀︎ Зухр
-///      12:06
-///    -5:43:00
+///      Зухр
+///     12:10
+///    2:28:46
 ///
-/// На экране блокировки iOS сама красит виджет в один цвет под обои,
-/// поэтому свои цвета и фон здесь не задаём.
-struct AccessoryRectangularEventView: View {
+/// Места очень мало (~70 pt), поэтому размеры фиксированные и маленькие.
+/// Таймер не ужимается: сжатый таймер iOS может отрисовать статично,
+/// поэтому его размер подобран под самую длинную строку «23:59:59».
+struct AccessoryCircularEventView: View {
     let entry: EventEntry
 
     var body: some View {
         Group {
             if let event = entry.event {
-                VStack(alignment: .center, spacing: 0) {
-                    HStack(spacing: 4) {
-                        Image(systemName: event.symbol)
-                            .font(.system(.footnote, weight: .semibold))
-                        Text(event.n)
-                            .font(.system(.headline, design: .rounded))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                    }
-                    .widgetAccentable()
-
-                    Text(event.s)
-                        .font(.system(.title2, design: .rounded, weight: .bold))
-                        .monospacedDigit()
+                VStack(spacing: 0) {
+                    Text(event.n)
+                        .font(.system(size: 11, weight: .semibold, design: .rounded))
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
+                        .widgetAccentable()
 
-                    // Тот же встроенный таймер, что и на экране «Домой».
-                    // Текст таймера занимает всю ширину, поэтому центрируем
-                    // и сам текст внутри неё.
-                    Text("-\(event.date, style: .timer)")
-                        .font(.system(.body, design: .rounded, weight: .medium))
+                    Text(event.s)
+                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .monospacedDigit()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+
+                    Text(event.date, style: .timer)
+                        .font(.system(size: 10, weight: .medium, design: .rounded))
                         .monospacedDigit()
                         .lineLimit(1)
                         .multilineTextAlignment(.center)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                .padding(6)
             } else {
-                Label("Откройте приложение", systemImage: "arrow.clockwise")
-                    .font(.system(.headline, design: .rounded))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                Image(systemName: "arrow.clockwise")
+                    .font(.system(size: 20, weight: .semibold))
             }
         }
+        // Прозрачный фон: только текст поверх обоев, без подложки.
         .containerBackground(for: .widget) { Color.clear }
     }
 }
 
-/// Строка над часами: «☀︎ Зухр 12:06 · -5:43:00».
+/// Строка над часами: «☀︎ Зухр 12:06 · 5:43:00».
 /// Система показывает здесь только одну строку текста и иконку.
 struct AccessoryInlineEventView: View {
     let entry: EventEntry
@@ -103,7 +97,7 @@ struct AccessoryInlineEventView: View {
         Group {
             if let event = entry.event {
                 Label {
-                    Text("\(event.n) \(event.s) · -\(event.date, style: .timer)")
+                    Text("\(event.n) \(event.s) · \(event.date, style: .timer)")
                 } icon: {
                     Image(systemName: event.symbol)
                 }
@@ -121,7 +115,7 @@ struct AccessoryInlineEventView: View {
 ///
 ///     ☀︎ Зухр
 ///      12:06
-///    -5:43:00
+///     5:43:00
 ///
 /// Размеры шрифтов считаются от ширины виджета, поэтому пропорции
 /// одинаковые на любом iPhone (маленький виджет бывает от ~141 до ~170 pt).
@@ -159,14 +153,14 @@ struct SmallEventView: View {
                             .foregroundStyle(palette.fg)
                             .lineLimit(1)
                             .minimumScaleFactor(0.6)
-                        
+
                         Spacer(minLength: 0)
 
                         // Встроенный таймер до даты события (как в старом виджете).
-                        Text("-\(event.date, style: .timer)")
-                            .font(.system(size: w * 0.15, weight: .medium, design: .rounded))
+                        Text(event.date, style: .timer)
+                            .font(.system(size: w * 0.15, weight: .semibold, design: .rounded))
                             .monospacedDigit()
-                            .foregroundStyle(palette.muted)
+                            .foregroundStyle(palette.timer)
                             .lineLimit(1)
                             .multilineTextAlignment(.center)
                     }
@@ -232,7 +226,7 @@ struct PrayersWidget: Widget {
         }
         .configurationDisplayName("Молитвы")
         .description("Ближайшая молитва и время до неё")
-        .supportedFamilies([.systemSmall, .accessoryRectangular, .accessoryInline])
+        .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryInline])
     }
 }
 
@@ -245,8 +239,8 @@ struct SunnahWidget: Widget {
             EventWidgetView(entry: entry)
         }
         .configurationDisplayName("Восход и ночь")
-        .description("Восход, Ад-Духа, полночь и последняя треть ночи")
-        .supportedFamilies([.systemSmall, .accessoryRectangular, .accessoryInline])
+        .description("Восход, Ад-Духа, полночь и тахаджуд")
+        .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryInline])
     }
 }
 
@@ -283,7 +277,7 @@ struct SunnahWidget: Widget {
     )
 }
 
-#Preview("Экран блокировки", as: .accessoryRectangular) {
+#Preview("Экран блокировки", as: .accessoryCircular) {
     PrayersWidget()
 } timeline: {
     EventEntry(
@@ -291,8 +285,8 @@ struct SunnahWidget: Widget {
         event: WidgetEvent(
             k: "dhuhr",
             n: "Зухр",
-            t: Date.now.addingTimeInterval(5 * 3600 + 43 * 60).timeIntervalSince1970,
-            s: "12:06"
+            t: Date.now.addingTimeInterval(2 * 3600 + 28 * 60).timeIntervalSince1970,
+            s: "12:10"
         ),
         theme: nil
     )

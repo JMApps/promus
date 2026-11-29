@@ -170,6 +170,9 @@ class HomeWidgetSync with WidgetsBindingObserver {
       'fg': hex(scheme.onSurface),
       'accent': hex(scheme.primary),
       'muted': hex(scheme.onSurfaceVariant),
+      // Оставшееся время: красный из схемы темы. Он подобран по тону под
+      // светлую и тёмную тему, поэтому хорошо читается на фоне виджета.
+      'timer': hex(scheme.error),
     };
   }
 
