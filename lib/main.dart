@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_ce/hive.dart';
@@ -9,6 +11,7 @@ import 'core/constants/app_constant_keys.dart';
 import 'core/constants/notification_keys.dart';
 import 'core/database/fortress_database_helper.dart';
 import 'core/database/mushaf_database_helper.dart';
+import 'core/services/home_widget_sync.dart';
 import 'core/services/local_notification_service.dart';
 import 'core/services/notification_scheduler.dart';
 import 'features/counter/state/main_counter_state.dart';
@@ -172,6 +175,24 @@ void main() async {
               // Один источник даты хиджры (со смещением) для экрана и уведомлений.
               loadHijri: () => timeState.hijriDateFor,
             )..start(watchBoxes: [settingsPrayerTimeBox]);
+          },
+          dispose: (_, s) => s.dispose(),
+        ),
+
+        Provider<HomeWidgetSync>(
+          lazy: false,
+          create: (context) {
+            final settingsState = context.read<MainSettingsState>();
+            final sync = HomeWidgetSync(
+              prayerState: context.read<PrayerState>(),
+              settingsState: settingsState,
+            );
+            unawaited(sync.start(
+              watchBoxes: [settingsPrayerTimeBox],
+              // Смена дня, смещение хиджры, тема и цвет приложения.
+              listenables: [context.read<TimeState>(), settingsState],
+            ));
+            return sync;
           },
           dispose: (_, s) => s.dispose(),
         ),

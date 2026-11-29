@@ -510,6 +510,9 @@ class PrayerState extends ChangeNotifier with WidgetsBindingObserver {
     initPrayerTime();
   }
 
+  /// Вчера/сегодня/любой день — с полярным запасным расчётом (виджеты).
+  PrayerDay dayFor(DateTime date) => _dayFor(date);
+
   // ---------------------------------------------------------------------------
   // Жизненный цикл
   // ---------------------------------------------------------------------------
