@@ -68,7 +68,7 @@
 
 ## iOS
 
-Скоро в App Store.
+[App Store.](https://apps.apple.com/app/%D0%BF%D1%80%D0%BE%D0%BC%D1%83%D1%81/id6829842161?l=ru)
 
 ## Обратная связь
 
