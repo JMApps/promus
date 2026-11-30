@@ -19,12 +19,11 @@ import 'notification_planner.dart';
 /// показывает первое событие позже текущего момента.
 class HomeWidgetSync with WidgetsBindingObserver {
   HomeWidgetSync({
-    required PrayerState prayerState,
-    required MainSettingsState settingsState,
+    required this._prayerState,
+    required this._settingsState,
     this.horizonDays = 30,
     this.debounce = const Duration(milliseconds: 500),
-  }) : _prayerState = prayerState,
-       _settingsState = settingsState;
+  });
 
   static const String appGroupId = 'group.taqweem.apps.promus';
   static const String dataKey = 'widget_events';

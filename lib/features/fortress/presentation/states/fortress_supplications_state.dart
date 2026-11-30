@@ -18,16 +18,7 @@ class FortressSupplicationState extends ChangeNotifier {
   bool get isLoading => _isLoading;
 
   Object? get error => _error;
-
-  bool _pageMode = false;
-
-  bool get pageMode => _pageMode;
-
-  void changePageMode() {
-    _pageMode = !_pageMode;
-    notifyListeners();
-  }
-
+  
   FortressSupplicationEntity? cachedSupplicationById(int supplicationId) => _supplicationByIdMap[supplicationId];
 
   List<FortressSupplicationEntity>? cachedSupplicationsByChapter(int chapterId) => _supplicationsByChapterMap[chapterId];

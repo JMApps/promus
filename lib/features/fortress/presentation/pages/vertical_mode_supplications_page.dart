@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/features/fortress/presentation/states/fortress_settings_state.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -16,14 +18,11 @@ class VerticalModeSupplicationsPage extends StatelessWidget {
     required this.chapter,
     required this.supplications,
     required this.hasError,
-    required this.onToggleMode,
   });
 
   final FortressChapterEntity? chapter;
   final List<FortressSupplicationEntity>? supplications;
   final bool hasError;
-  final VoidCallback onToggleMode;
-
   @override
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
@@ -44,7 +43,9 @@ class VerticalModeSupplicationsPage extends StatelessWidget {
               title: Text(chapterModel?.chapterNumber ?? ''),
               actions: [
                 IconButton.filledTonal(
-                  onPressed: onToggleMode,
+                  onPressed: () {
+                    context.read<FortressSettingsState>().changePageMode();
+                  },
                   icon: const Icon(Icons.swap_horizontal_circle_rounded),
                 ),
                 const FortressSettingsButton(),

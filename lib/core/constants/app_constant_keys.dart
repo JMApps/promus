@@ -21,6 +21,7 @@ class AppConstantKeys {
   static const String keySupplicationArabicTextSize = 'key_supplication_arabic_text_size';
   static const String keySupplicationTranslationTextSize = 'key_supplication_translation_text_size';
   static const String keyFortressTranscriptionShow = 'key_fortress_transcription_show';
+  static const String keyFortressPageMode = 'key_fortress_page_mode';
 
 
   static const String keyMushafArabicTextSize = 'key_mushaf_arabic_text_size';

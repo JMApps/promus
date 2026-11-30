@@ -16,4 +16,8 @@ class AppConstantValues {
   static const int counter33Value = 33;
   static const int counter100Value = 100;
   static const int counter1000Value = 1000;
+
+  static const bool defaultShowTranscription = true;
+
+  static const bool defaultFortressPageListMode = false;
 }

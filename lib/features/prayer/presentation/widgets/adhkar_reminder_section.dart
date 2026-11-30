@@ -26,7 +26,7 @@ class AdhkarReminderSection extends StatelessWidget {
         opacity: animation,
         child: SizeTransition(
           sizeFactor: animation,
-           axisAlignment: -1,
+          alignment: .topCenter,
           child: child,
         ),
       ),

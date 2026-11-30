@@ -45,9 +45,6 @@ class _FortressSupplicationsPageState extends State<FortressSupplicationsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final pageMode = context.select<FortressSupplicationState, bool>(
-      (s) => s.pageMode,
-    );
     final chapter = context.select<FortressChapterState, FortressChapterEntity?>(
           (s) => s.chapterById(widget.chapterId),
     );
@@ -56,25 +53,21 @@ class _FortressSupplicationsPageState extends State<FortressSupplicationsPage> {
     );
     // Ошибку показываем, только если данных нет и загрузка уже закончилась.
     final hasError = context.select<FortressSupplicationState, bool>(
-      (s) => supplications == null && s.error != null && !s.isLoading,
+          (s) => supplications == null && s.error != null && !s.isLoading,
     );
-    void toggleMode() => context.read<FortressSupplicationState>().changePageMode();
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(
-          create: (_) => FortressSettingsState(_fortressSettingsBox),
+    return ChangeNotifierProvider(
+      create: (_) => FortressSettingsState(_fortressSettingsBox),
+      child: Selector<FortressSettingsState, bool>(
+        selector: (_, s) => s.pageMode,
+        builder: (context, pageMode, _) => pageMode ? PageModeSupplicationsPage(
+          chapter: chapter,
+          supplications: supplications,
+          hasError: hasError,
+        ) : VerticalModeSupplicationsPage(
+          chapter: chapter,
+          supplications: supplications,
+          hasError: hasError,
         ),
-      ],
-      child: pageMode ? PageModeSupplicationsPage(
-        chapter: chapter,
-        supplications: supplications,
-        hasError: hasError,
-        onToggleMode: toggleMode,
-      ) : VerticalModeSupplicationsPage(
-        chapter: chapter,
-        supplications: supplications,
-        hasError: hasError,
-        onToggleMode: toggleMode,
       ),
     );
   }

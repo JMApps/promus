@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:promus/features/fortress/presentation/widgets/fortress_settings_button.dart';
+import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../../core/constants/app_strings.dart';
@@ -8,6 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/fortress_chapter_entity.dart';
 import '../../domain/entities/fortress_supplication_entity.dart';
 import '../lists/fortress_horizontal_supplications_list.dart';
+import '../states/fortress_settings_state.dart';
 import '../widgets/fortress_chapter_header.dart';
 
 /// Мольбы главы постранично. Только отображение: данные приходят
@@ -18,14 +20,11 @@ class PageModeSupplicationsPage extends StatefulWidget {
     required this.chapter,
     required this.supplications,
     required this.hasError,
-    required this.onToggleMode,
   });
 
   final FortressChapterEntity? chapter;
   final List<FortressSupplicationEntity>? supplications;
   final bool hasError;
-  final VoidCallback onToggleMode;
-
   @override
   State<PageModeSupplicationsPage> createState() => _PageModeSupplicationsPageState();
 }
@@ -49,7 +48,9 @@ class _PageModeSupplicationsPageState extends State<PageModeSupplicationsPage> {
         title: Text(chapterModel?.chapterNumber ?? ''),
         actions: [
           IconButton.filledTonal(
-            onPressed: widget.onToggleMode,
+            onPressed: () {
+              context.read<FortressSettingsState>().changePageMode();
+            },
             icon: const Icon(Icons.swap_vertical_circle_rounded),
           ),
           const FortressSettingsButton(),

@@ -108,10 +108,10 @@ class AppStrings {
   static const String sunriseDuha = 'Восход (Духа)';
 
   static const String sunrise = 'Восход';
-  static const String firstThirdNight = '1 треть ночи';
+  static const String firstThirdNight = 'Первая треть ночи';
   static const String midnight = 'Полночь';
-  static const String secondThirdNight = '2 треть ночи';
-  static const String thirdThirdNight = '2 треть ночи';
+  static const String secondThirdNight = 'Вторая треть ночи';
+  static const String thirdThirdNight = 'Последняя треть ночи';
   static const String lastThirdNight = 'Тахаджуд';
 
   static const String daysToRamadan = 'Дней до Рамадана';
@@ -134,8 +134,8 @@ class AppStrings {
   static const String correctionMinutes = 'Корректировка минут';
   static const String asrMethod = 'Молитва \'аср';
   static const String winterTime = 'Зимнее/Летнее время';
-  static const String minusHour = '– 1';
-  static const String plusHour = '+ 1';
+  static const String minusHour = '–1';
+  static const String plusHour = '+1';
   static const String labelDefault = 'По умолчанию';
 
   static const String databasePreparing = 'Подготовка базы данных…';

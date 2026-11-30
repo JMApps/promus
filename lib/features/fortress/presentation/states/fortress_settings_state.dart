@@ -10,8 +10,6 @@ import '../../../../core/constants/app_constant_values.dart';
 class FortressSettingsState extends ChangeNotifier {
   FortressSettingsState(this._box);
 
-  static const bool defaultShowTranscription = true;
-
   final Box _box;
 
   late double _arabicSize = _readSize(
@@ -30,15 +28,22 @@ class FortressSettingsState extends ChangeNotifier {
 
   late bool _showTranscription = _box.get(
     AppConstantKeys.keyFortressTranscriptionShow,
-    defaultValue: defaultShowTranscription,
+    defaultValue: AppConstantValues.defaultShowTranscription,
+  ) as bool;
+
+  late bool _pageMode = _box.get(
+    AppConstantKeys.keyFortressPageMode,
+    defaultValue: AppConstantValues.defaultFortressPageListMode,
   ) as bool;
 
   double get arabicSize => _arabicSize;
   double get translationSize => _translationSize;
   bool get showTranscription => _showTranscription;
 
+  bool get pageMode => _pageMode;
+
   /// Всё по умолчанию — кнопка «Сброс» неактивна.
-  bool get isDefault => _arabicSize == AppConstantValues.defaultArabicSize && _translationSize == AppConstantValues.defaultTranslationSize && _showTranscription == defaultShowTranscription;
+  bool get isDefault => _arabicSize == AppConstantValues.defaultArabicSize && _translationSize == AppConstantValues.defaultTranslationSize && _showTranscription == AppConstantValues.defaultShowTranscription;
 
   void setArabicSize(double value) {
     final v = value.clamp(AppConstantValues.minArabicSize, AppConstantValues.maxArabicSize).roundToDouble();
@@ -63,15 +68,21 @@ class FortressSettingsState extends ChangeNotifier {
     notifyListeners();
   }
 
+  void changePageMode() {
+    _pageMode = !_pageMode;
+    unawaited(_box.put(AppConstantKeys.keyFortressPageMode, _pageMode));
+    notifyListeners();
+  }
+
   void reset() {
     if (isDefault) return;
     _arabicSize = AppConstantValues.defaultArabicSize;
     _translationSize = AppConstantValues.defaultTranslationSize;
-    _showTranscription = defaultShowTranscription;
+    _showTranscription = AppConstantValues.defaultShowTranscription;
     unawaited(_box.putAll({
       AppConstantKeys.keySupplicationArabicTextSize: AppConstantValues.defaultArabicSize,
       AppConstantKeys.keySupplicationTranslationTextSize: AppConstantValues.defaultTranslationSize,
-      AppConstantKeys.keyFortressTranscriptionShow: defaultShowTranscription,
+      AppConstantKeys.keyFortressTranscriptionShow: AppConstantValues.defaultShowTranscription,
     }));
     notifyListeners();
   }
