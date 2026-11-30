@@ -5,8 +5,11 @@ class AppStrings {
   AppStrings._();
 
   /*
+  # сначала поднять version в pubspec.yaml
+  git add -A
   git commit -m "Новая версия 1.0.6"
   git tag v1.0.6
+  git push origin main
   git push origin v1.0.6
    */
 
