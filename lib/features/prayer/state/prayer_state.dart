@@ -183,6 +183,7 @@ class PrayerState extends ChangeNotifier with WidgetsBindingObserver {
   // Часы: тик в начале каждой минуты
   // ---------------------------------------------------------------------------
 
+  DateTime get now => _dateTime;
   static DateTime _nowMinute() {
     final n = DateTime.now();
     return DateTime(n.year, n.month, n.day, n.hour, n.minute);
@@ -263,14 +264,39 @@ class PrayerState extends ChangeNotifier with WidgetsBindingObserver {
     );
   }
 
-  /// Круг 3: ближайшее событие (восход / полночь / последняя треть).
-  SleekEntity get event {
-    final e = _nextEvent;
-    return SleekEntity(
-      name: e.name,
-      duration: e.time.difference(_dateTime),
-      progress: 1 - _fraction(e.anchor, e.time),
+  /// Цикл фаджр → восход → 1/3 → полночь → 2/3 → 3/3 (следующий фаджр).
+  /// [current] — событие, к которому идём; его отрезок сейчас заполняется.
+  ({int current, double progress, String name, String timeLeft}) get nightTimeline {
+    final (day, nextDay) = _beforeFajr ? (_yesterday, _today) : (_today, _tomorrow);
+
+    final maghrib = day.times.maghrib;
+    final fajr = nextDay.times.fajr;
+    final night = fajr.difference(maghrib);
+
+    final marks = [
+      day.times.fajr, // начало цикла
+      day.times.sunrise,
+      maghrib.add(night ~/ 3),
+      day.sunnah.middleOfTheNight,
+      day.sunnah.lastThirdOfTheNight,
+      fajr,
+    ];
+
+    final current = marks.indexWhere((t) => t.isAfter(_dateTime)) - 1;
+    final labels = AppStrings.nightTimelineLabels;
+
+    return (
+    current: current,
+    progress: (current + _fraction(marks[current], marks[current + 1])) / labels.length,
+    name: labels[current],
+    timeLeft: _hhmm(marks[current + 1].difference(_dateTime)),
     );
+  }
+
+  String _hhmm(Duration d) {
+    final h = d.inHours.toString().padLeft(2, '0');
+    final m = (d.inMinutes % 60).toString().padLeft(2, '0');
+    return '$h:$m';
   }
 
   /// Индекс следующей молитвы. 30 минут после азана 'иша все шаги
@@ -282,16 +308,6 @@ class PrayerState extends ChangeNotifier with WidgetsBindingObserver {
     }
     return AppPrayerKeys.fivePrayers.indexOf(_nextPrayer.prayer);
   }
-
-  /// Шаг степпера «Восход → Полночь → 1/3 ночи».
-  /// Последняя треть до фаджра — все шаги пройдены; после фаджра активен восход.
-  int get currentEventStep => switch (_nextEvent.name) {
-    AppStrings.midnight => 1,
-    AppStrings.lastThirdNight => 2,
-    _ when _nextPrayer.prayer == Prayer.fajr => 3,
-    _ => 0,
-  };
-
   // ---------------------------------------------------------------------------
   // Азкары. Порядок проверок = приоритет.
   // ---------------------------------------------------------------------------
@@ -342,6 +358,17 @@ class PrayerState extends ChangeNotifier with WidgetsBindingObserver {
   // Даты и форматирование
   // ---------------------------------------------------------------------------
 
+  String prayerTimeLeftText(Prayer prayer) =>
+      timeLeftText((d) => d.times.timeForPrayer(prayer)!);
+
+  /// Остаток до ближайшего наступления события: сегодня или в следующий раз.
+  String timeLeftText(DateTime Function(PrayerDay day) pick) {
+    final time = [_yesterday, _today, _tomorrow].map(pick).firstWhere((t) => t.isAfter(_dateTime));
+    final d = time.difference(_dateTime);
+    final h = d.inHours.toString().padLeft(2, '0');
+    final m = (d.inMinutes % 60).toString().padLeft(2, '0');
+    return '-$h:$m';
+  }
   TimeFormatMode get timeFormatMode => _timeFormatMode;
 
   bool get use24HourFormat => _use24HourFormat;
