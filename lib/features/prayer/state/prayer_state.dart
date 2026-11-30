@@ -242,7 +242,7 @@ class PrayerState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Цикл фаджр → восход → 1/3 → полночь → 2/3 → 3/3 (следующий фаджр).
   /// [current] — событие, к которому идём; его отрезок сейчас заполняется.
-  ({int current, double progress, String name, String timeLeft}) get nightTimeline {
+  ({int current, double progress, String name, String time, String timeLeft}) get nightTimeline {
     final (day, nextDay) = _beforeFajr ? (_yesterday, _today) : (_today, _tomorrow);
 
     final maghrib = day.times.maghrib;
@@ -262,10 +262,11 @@ class PrayerState extends ChangeNotifier with WidgetsBindingObserver {
     final labels = AppStrings.nightTimelineLabels;
 
     return (
-    current: current,
-    progress: (current + _fraction(marks[current], marks[current + 1])) / labels.length,
-    name: labels[current],
-    timeLeft: _hhmm(marks[current + 1].difference(_dateTime)),
+      current: current,
+      progress: (current + _fraction(marks[current], marks[current + 1])) / labels.length,
+      name: labels[current],
+      time: formatTime(marks[current + 1]),
+      timeLeft: _hhmm(marks[current + 1].difference(_dateTime)),
     );
   }
 

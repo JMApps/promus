@@ -13,8 +13,7 @@ class NextEventCountdownCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (:current, :progress, :name, :timeLeft) = context.select<PrayerState, ({int current, double progress, String name, String timeLeft})>((s) => s.nightTimeline);
-    const eventLabels = AppStrings.nightTimelineLabels;
+    final (:current, :progress, :name, :time, :timeLeft) = context.select<PrayerState, ({int current, double progress, String name, String time, String timeLeft})>((s) => s.nightTimeline);    const eventLabels = AppStrings.nightTimelineLabels;
     final appColors = Theme.of(context).colorScheme;
     return Card(
       child: Padding(
@@ -29,22 +28,30 @@ class NextEventCountdownCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     name,
+                    maxLines: 1,
                     overflow: .ellipsis,
                     style: AppTextStyles.medium.copyWith(
                       fontSize: 21.0,
                       fontWeight: .bold,
-                      overflow: .ellipsis,
                     ),
-                    maxLines: 1,
                   ),
                 ),
-                const SizedBox(height: AppSpacing.small),
-                Text(
-                  '–$timeLeft',
-                  style: AppTextStyles.medium.copyWith(
-                    color: appColors.secondary,
-                    fontWeight: .bold,
-                  ),
+                const SizedBox(width: AppSpacing.small),
+                Column(
+                  crossAxisAlignment: .end,
+                  children: [
+                    Text(
+                      time,
+                      style: AppTextStyles.medium.copyWith(
+                        color: appColors.secondary,
+                        fontWeight: .bold,
+                      ),
+                    ),
+                    Text(
+                      '–$timeLeft',
+                      style: AppTextStyles.small,
+                    ),
+                  ],
                 ),
               ],
             ),
