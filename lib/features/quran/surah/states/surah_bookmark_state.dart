@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:hive_ce/hive.dart';
 
 import '../../../../core/constants/app_constant_keys.dart';
+import '../../../../core/constants/app_constant_values.dart';
 import '../../domain/entities/last_opened_surah_entity.dart';
 import '../../states/mushaf_page_meta_state.dart';
 import 'surah_name_state.dart';
@@ -26,8 +27,8 @@ class SurahBookmarkState extends ChangeNotifier {
       ..remove(page)
       ..insert(0, page);
 
-    if (pages.length > AppConstantKeys.maxStoredPages) {
-      pages.removeRange(AppConstantKeys.maxStoredPages, pages.length);
+    if (pages.length > AppConstantValues.maxStoredPages) {
+      pages.removeRange(AppConstantValues.maxStoredPages, pages.length);
     }
 
     _lastOpenedPages = List.unmodifiable(pages);

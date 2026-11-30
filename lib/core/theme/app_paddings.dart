@@ -78,6 +78,7 @@ class AppPaddings {
   static const EdgeInsets bottomMedium = .only(bottom: AppSpacing.medium);
   static const EdgeInsets bottomSmall = .only(bottom: AppSpacing.small);
   static const EdgeInsets rightMedium = .only(right: AppSpacing.medium);
+  static const EdgeInsets rightSmall = .only(right: AppSpacing.small);
   static const EdgeInsets leftXSmall = .only(left: AppSpacing.xSmall);
   static const EdgeInsets leftMedium = .only(left: AppSpacing.medium);
   static const EdgeInsets topMediumSmallOther = .only(

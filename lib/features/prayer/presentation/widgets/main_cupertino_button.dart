@@ -18,6 +18,7 @@ class MainCupertinoButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return CupertinoButton(
       padding: AppPaddings.rightMedium,
+      minimumSize: const Size(0, 44),
       onPressed: onPressed,
       child: Image.asset(
         iconPath,

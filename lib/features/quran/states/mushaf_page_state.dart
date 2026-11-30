@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/constants/app_constant_keys.dart';
+import '../../../core/constants/app_constant_values.dart';
 import '../../../core/database/constants/column_names.dart';
 import '../domain/entities/mushaf_page_entity.dart';
 import '../domain/repositories/mushaf_page_repository.dart';
@@ -110,7 +111,7 @@ class MushafPageState extends ChangeNotifier {
   }
 
   bool _isValidPage(int page) {
-    return page >= 1 && page <= AppConstantKeys.totalMushafPageCount;
+    return page >= 1 && page <= AppConstantValues.totalMushafPageCount;
   }
 
   void clear() {

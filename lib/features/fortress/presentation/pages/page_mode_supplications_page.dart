@@ -75,7 +75,8 @@ class _PageModeSupplicationsPageState extends State<PageModeSupplicationsPage> {
                   effect: ScrollingDotsEffect(
                     maxVisibleDots: 5,
                     activeDotColor: appColors.primary,
-                    dotHeight: AppSpacing.small,
+                    dotHeight: AppSpacing.medium,
+                    dotWidth: AppSpacing.medium,
                   ),
                 ),
               ),

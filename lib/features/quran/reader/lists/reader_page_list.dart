@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_constant_keys.dart';
+import '../../../../core/constants/app_constant_values.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -63,7 +64,7 @@ class _ReaderPageListState extends State<ReaderPageList> {
     return PageView.builder(
       controller: widget.pageController,
       reverse: true,
-      itemCount: AppConstantKeys.totalMushafPageCount,
+      itemCount: AppConstantValues.totalMushafPageCount,
       onPageChanged: (index) async {
         _jumpVerseKey = null;
 

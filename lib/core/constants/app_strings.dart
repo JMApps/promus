@@ -1,16 +1,17 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:intl/intl.dart';
 
 class AppStrings {
   AppStrings._();
 
   /*
-  git commit -m "Новая версия"
-  git tag v1.0.1
-  git push origin v1.0.1
+  git commit -m "Новая версия 1.0.6"
+  git tag v1.0.6
+  git push origin v1.0.6
    */
 
   static const String appName = 'ПроМус';
-  static const String appVersion = 'v. 1.0.2';
+  static const String appVersion = 'v. 1.0.6';
   static const String appSlogan = 'Посвящается Обладателю величия и Почитаемому';
   static const String licenses = 'Лицензии';
   static const String pro = 'Про';
@@ -107,7 +108,10 @@ class AppStrings {
   static const String sunriseDuha = 'Восход (Духа)';
 
   static const String sunrise = 'Восход';
+  static const String firstThirdNight = '1 треть ночи';
   static const String midnight = 'Полночь';
+  static const String secondThirdNight = '2 треть ночи';
+  static const String thirdThirdNight = '2 треть ночи';
   static const String lastThirdNight = 'Тахаджуд';
 
   static const String daysToRamadan = 'Дней до Рамадана';
@@ -152,6 +156,7 @@ class AppStrings {
   static const String showTranscription = 'Показывать транскрипицю';
   static const String arabicTextSize = 'Размер арабского текста';
   static const String translationTextSize = 'Размер перевода';
+  static const String nextEvent = 'Следующее событие';
 
   static String ayahsCount(int count) => Intl.plural(
     count,
@@ -231,10 +236,10 @@ class AppStrings {
   static const List<String> hijriMonthsList = <String>[
     'мухаррам',
     'сафар',
-    'раби аль-авваль',
-    'раби ас-сани',
-    'джумада аль-уля',
-    'джумада ас-сания',
+    'раби I',
+    'раби II',
+    'джумада I',
+    'джумада II',
     'раджаб',
     'шаабан',
     'рамадан',
@@ -254,6 +259,22 @@ class AppStrings {
     '33',
     '100',
     '1000',
+  ];
+
+  static const nightTimelineLabels = [
+    AppStrings.sunrise,
+    AppStrings.firstThirdNight,
+    AppStrings.midnight,
+    AppStrings.secondThirdNight,
+    AppStrings.thirdThirdNight,
+  ];
+
+  static const nightTimelineIcons = [
+    CupertinoIcons.sunrise_fill,
+    CupertinoIcons.moon,
+    CupertinoIcons.moon_fill,
+    CupertinoIcons.moon_stars_fill,
+    CupertinoIcons.sparkles,
   ];
 
   static String searchByQuery(String query, String matches) => 'По запросу «$query»\n$matches';

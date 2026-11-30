@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_constant_keys.dart';
+import '../../../../core/constants/app_constant_values.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -46,8 +47,8 @@ class ToPageButton extends StatelessWidget {
                             value: pageNumberState.pageNumber.toDouble(),
                             label: '${pageNumberState.pageNumber}',
                             min: 1,
-                            max: AppConstantKeys.totalMushafPageCount.toDouble(),
-                            divisions: AppConstantKeys.totalMushafPageCount - 1,                            onChanged: (double value) {
+                            max: AppConstantValues.totalMushafPageCount.toDouble(),
+                            divisions: AppConstantValues.totalMushafPageCount - 1,                            onChanged: (double value) {
                               pageNumberState.setPageNumber(value.round());
                             },
                             onChangeEnd: (double value) {
