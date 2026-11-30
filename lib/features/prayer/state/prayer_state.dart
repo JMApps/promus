@@ -53,7 +53,6 @@ class PrayerState extends ChangeNotifier with WidgetsBindingObserver {
   late Qibla _qibla;
   late PrayerDay _yesterday, _today, _tomorrow;
   late List<PrayerMoment> _prayers;
-  late List<NightEvent> _events;
 
   // Настройки
   late String _country, _city;
@@ -157,26 +156,6 @@ class PrayerState extends ChangeNotifier with WidgetsBindingObserver {
       for (final p in AppPrayerKeys.fivePrayers) (prayer: p, time: _today.times.timeForPrayer(p)!),
       (prayer: Prayer.fajr, time: _tomorrow.times.fajr),
     ];
-
-    _events = [
-      for (final (day, next) in [(_yesterday, _today), (_today, _tomorrow)]) ...[
-        (
-        name: AppStrings.midnight,
-        time: day.sunnah.middleOfTheNight,
-        anchor: day.times.sunrise,
-        ),
-        (
-        name: AppStrings.lastThirdNight,
-        time: day.sunnah.lastThirdOfTheNight,
-        anchor: day.sunnah.middleOfTheNight,
-        ),
-        (
-        name: AppStrings.sunrise,
-        time: next.times.sunrise,
-        anchor: day.sunnah.lastThirdOfTheNight,
-        ),
-      ],
-    ];
   }
 
   // ---------------------------------------------------------------------------
@@ -222,9 +201,6 @@ class PrayerState extends ChangeNotifier with WidgetsBindingObserver {
   PrayerMoment get _lastPrayer => _prayers.lastWhere((p) => !p.time.isAfter(_dateTime));
 
   PrayerMoment get _nextPrayer => _prayers.firstWhere((p) => p.time.isAfter(_dateTime));
-
-  NightEvent get _nextEvent => _events.firstWhere((e) => e.time.isAfter(_dateTime));
-
   bool get _beforeFajr => _dateTime.isBefore(_today.times.fajr);
 
   /// Расчёт, которому принадлежит текущая (или ближайшая) ночь.

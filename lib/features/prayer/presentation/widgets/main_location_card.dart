@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/core/theme/app_spacing.dart';
 
 import '../../../../core/constants/icon_paths.dart';
 import '../../../../core/routes/names_router.dart';
