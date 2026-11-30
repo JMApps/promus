@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/features/fortress/presentation/widgets/fortress_counter_button.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/font_families.dart';
@@ -36,7 +37,6 @@ class FortressSupplicationItem extends StatelessWidget {
         child: SingleChildScrollView(
           padding: AppPaddings.small,
           child: Column(
-            crossAxisAlignment: .stretch,
             children: [
               if (supplicationModel.hasArabic) ...[
                 Text(
@@ -50,6 +50,10 @@ class FortressSupplicationItem extends StatelessWidget {
                   textDirection: .rtl,
                   textAlign: .center,
                 ),
+                const SizedBox(height: AppSpacing.small),
+              ],
+              if (supplicationModel.hasRepeatCount) ...[
+                FortressCounterButton(count: supplicationModel.countNumber),
                 const SizedBox(height: AppSpacing.small),
               ],
               if (showTranscription && supplicationModel.hasTranscription) ...[

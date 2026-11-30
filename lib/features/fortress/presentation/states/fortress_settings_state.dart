@@ -4,18 +4,11 @@ import 'package:hive_ce/hive.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_constant_keys.dart';
+import '../../../../core/constants/app_constant_values.dart';
 
 /// Настройки чтения крепости: перевод и размеры шрифтов. Хранятся в Hive.
 class FortressSettingsState extends ChangeNotifier {
   FortressSettingsState(this._box);
-
-  static const double minArabicSize = 14;
-  static const double maxArabicSize = 50;
-  static const double defaultArabicSize = 22;
-
-  static const double minTranslationSize = 12;
-  static const double maxTranslationSize = 40;
-  static const double defaultTranslationSize = 17;
 
   static const bool defaultShowTranscription = true;
 
@@ -23,16 +16,16 @@ class FortressSettingsState extends ChangeNotifier {
 
   late double _arabicSize = _readSize(
     AppConstantKeys.keySupplicationArabicTextSize,
-    defaultArabicSize,
-    minArabicSize,
-    maxArabicSize,
+    AppConstantValues.defaultArabicSize,
+    AppConstantValues.minArabicSize,
+    AppConstantValues.maxArabicSize,
   );
 
   late double _translationSize = _readSize(
     AppConstantKeys.keySupplicationTranslationTextSize,
-    defaultTranslationSize,
-    minTranslationSize,
-    maxTranslationSize,
+    AppConstantValues.defaultTranslationSize,
+    AppConstantValues.minTranslationSize,
+    AppConstantValues.maxTranslationSize,
   );
 
   late bool _showTranscription = _box.get(
@@ -45,10 +38,10 @@ class FortressSettingsState extends ChangeNotifier {
   bool get showTranscription => _showTranscription;
 
   /// Всё по умолчанию — кнопка «Сброс» неактивна.
-  bool get isDefault => _arabicSize == defaultArabicSize && _translationSize == defaultTranslationSize && _showTranscription == defaultShowTranscription;
+  bool get isDefault => _arabicSize == AppConstantValues.defaultArabicSize && _translationSize == AppConstantValues.defaultTranslationSize && _showTranscription == defaultShowTranscription;
 
   void setArabicSize(double value) {
-    final v = value.clamp(minArabicSize, maxArabicSize).roundToDouble();
+    final v = value.clamp(AppConstantValues.minArabicSize, AppConstantValues.maxArabicSize).roundToDouble();
     if (v == _arabicSize) return;
     _arabicSize = v;
     unawaited(_box.put(AppConstantKeys.keySupplicationArabicTextSize, v));
@@ -56,7 +49,7 @@ class FortressSettingsState extends ChangeNotifier {
   }
 
   void setTranslationSize(double value) {
-    final v = value.clamp(minTranslationSize, maxTranslationSize).roundToDouble();
+    final v = value.clamp(AppConstantValues.minTranslationSize, AppConstantValues.maxTranslationSize).roundToDouble();
     if (v == _translationSize) return;
     _translationSize = v;
     unawaited(_box.put(AppConstantKeys.keySupplicationTranslationTextSize, v));
@@ -72,12 +65,12 @@ class FortressSettingsState extends ChangeNotifier {
 
   void reset() {
     if (isDefault) return;
-    _arabicSize = defaultArabicSize;
-    _translationSize = defaultTranslationSize;
+    _arabicSize = AppConstantValues.defaultArabicSize;
+    _translationSize = AppConstantValues.defaultTranslationSize;
     _showTranscription = defaultShowTranscription;
     unawaited(_box.putAll({
-      AppConstantKeys.keySupplicationArabicTextSize: defaultArabicSize,
-      AppConstantKeys.keySupplicationTranslationTextSize: defaultTranslationSize,
+      AppConstantKeys.keySupplicationArabicTextSize: AppConstantValues.defaultArabicSize,
+      AppConstantKeys.keySupplicationTranslationTextSize: AppConstantValues.defaultTranslationSize,
       AppConstantKeys.keyFortressTranscriptionShow: defaultShowTranscription,
     }));
     notifyListeners();
