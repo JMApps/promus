@@ -11,6 +11,7 @@ class MonthlyPrayersPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: 0,
         title: const Text(AppStrings.monthlySchedule),
       ),
       body: const Column(

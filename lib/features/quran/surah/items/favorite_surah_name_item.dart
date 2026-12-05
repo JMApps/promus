@@ -6,6 +6,7 @@ import '../../../../../core/constants/font_families.dart';
 import '../../../../../core/theme/app_paddings.dart';
 import '../../../../../core/theme/app_shapes.dart';
 import '../../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/mushaf_page_meta_entity.dart';
 import '../../domain/entities/surah_name_entity.dart';
 import '../../states/favorite_mushaf_page_state.dart';
@@ -83,10 +84,9 @@ class FavoriteSurahNameItem extends StatelessWidget {
           maxLines: 1,
           overflow: .ellipsis,
         ),
-        trailing: Text(
-          '${AppStrings.strShort}\n$page',
-          textAlign: .center,
-          style: AppTextStyles.small.copyWith(color: appColors.secondary),
+        trailing: const Icon(
+          Icons.arrow_forward_ios_rounded,
+          size: AppSpacing.medium,
         ),
       ),
     );
