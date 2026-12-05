@@ -27,7 +27,7 @@ class FortressCounterButton extends StatelessWidget {
             child: IconButton.filledTonal(
               onPressed: state.decrement,
               icon: Padding(
-                padding: AppPaddings.large,
+                padding: AppPaddings.small,
                 child: state.isFinished ? const Icon(Icons.replay, size: 35) : Text('${state.countValue}',
                   style: AppTextStyles.medium.copyWith(
                     fontSize: 35.0,

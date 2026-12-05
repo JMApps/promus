@@ -8,6 +8,7 @@ import '../../domain/entities/fortress_chapter_entity.dart';
 import '../lists/custom_chapters_list.dart';
 import '../lists/fortress_chapter_list.dart';
 import '../states/fortress_chapters_state.dart';
+import '../widgets/favorite_fortress_chapters_sheet.dart';
 import '../widgets/search_chapters_delegate.dart';
 
 class FortressPage extends StatelessWidget {
@@ -58,9 +59,13 @@ class FortressPage extends StatelessWidget {
               SliverAppBar(
                 floating: true,
                 pinned: false,
-                centerTitle: false,
                 title: const Text(AppStrings.titleFortress),
                 actions: [
+                  IconButton.filledTonal(
+                    onPressed: () => FavoriteFortressChaptersSheet.show(context),
+                    tooltip: AppStrings.favoriteChapters,
+                    icon: const Icon(Icons.bookmarks_rounded),
+                  ),
                   IconButton.filledTonal(
                     onPressed: () async {
                       await showSearch(

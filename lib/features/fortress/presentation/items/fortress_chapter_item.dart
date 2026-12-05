@@ -21,12 +21,10 @@ class FortressChapterItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
-    final itemOddColor = appColors.primary.withAlpha(25);
-    final itemEvenColor = appColors.primary.withAlpha(05);
     return Card(
       margin: AppPaddings.withoutTopSmall,
       elevation: 0,
-      color: index.isOdd ? itemEvenColor : itemOddColor,
+      color: appColors.primary.withAlpha(index.isEven ? 25 : 5),
       child: ListTile(
         onTap: () {
           Navigator.pushNamed(
@@ -35,7 +33,7 @@ class FortressChapterItem extends StatelessWidget {
             arguments: fortressChapterModel.chapterId,
           );
         },
-        horizontalTitleGap: 8,
+        horizontalTitleGap: AppSpacing.small,
         shape: AppShapes.medium,
         contentPadding: AppPaddings.hrMedium,
         title: Padding(

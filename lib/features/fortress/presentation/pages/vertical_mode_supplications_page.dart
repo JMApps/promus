@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/features/fortress/presentation/states/fortress_settings_state.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
@@ -7,6 +6,8 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/fortress_chapter_entity.dart';
 import '../../domain/entities/fortress_supplication_entity.dart';
 import '../lists/fortress_supplications_list.dart';
+import '../states/favorite_fortress_chapters_state.dart';
+import '../states/fortress_settings_state.dart';
 import '../widgets/fortress_chapter_header.dart';
 import '../widgets/fortress_settings_button.dart';
 
@@ -16,11 +17,13 @@ class VerticalModeSupplicationsPage extends StatelessWidget {
   const VerticalModeSupplicationsPage({
     super.key,
     required this.chapter,
+    required this.isFavoriteChapter,
     required this.supplications,
     required this.hasError,
   });
 
   final FortressChapterEntity? chapter;
+  final bool isFavoriteChapter;
   final List<FortressSupplicationEntity>? supplications;
   final bool hasError;
   @override
@@ -40,8 +43,16 @@ class VerticalModeSupplicationsPage extends StatelessWidget {
             SliverAppBar(
               floating: true,
               pinned: false,
+              titleSpacing: 0,
               title: Text(chapterModel?.chapterNumber ?? ''),
               actions: [
+                IconButton.filledTonal(
+                  isSelected: isFavoriteChapter,
+                  onPressed: () => context.read<FavoriteFortressChaptersState>().toggle(chapter!.chapterId),
+                  tooltip: AppStrings.favorites,
+                  icon: const Icon(Icons.bookmark_border_rounded),
+                  selectedIcon: const Icon(Icons.bookmark_rounded),
+                ),
                 IconButton.filledTonal(
                   onPressed: () {
                     context.read<FortressSettingsState>().changePageMode();

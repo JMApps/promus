@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constant_keys.dart';
 import '../../domain/entities/fortress_chapter_entity.dart';
 import '../../domain/entities/fortress_supplication_entity.dart';
+import '../states/favorite_fortress_chapters_state.dart';
 import '../states/fortress_chapters_state.dart';
 import '../states/fortress_settings_state.dart';
 import '../states/fortress_supplications_state.dart';
@@ -55,16 +56,21 @@ class _FortressSupplicationsPageState extends State<FortressSupplicationsPage> {
     final hasError = context.select<FortressSupplicationState, bool>(
           (s) => supplications == null && s.error != null && !s.isLoading,
     );
+    final isFavorite = context.select<FavoriteFortressChaptersState, bool>(
+          (s) => s.isFavorite(widget.chapterId),
+    );
     return ChangeNotifierProvider(
       create: (_) => FortressSettingsState(_fortressSettingsBox),
       child: Selector<FortressSettingsState, bool>(
         selector: (_, s) => s.pageMode,
         builder: (context, pageMode, _) => pageMode ? PageModeSupplicationsPage(
-          chapter: chapter,
+          chapter: chapter!,
+          isFavoriteChapter: isFavorite,
           supplications: supplications,
           hasError: hasError,
         ) : VerticalModeSupplicationsPage(
-          chapter: chapter,
+          chapter: chapter!,
+          isFavoriteChapter: isFavorite,
           supplications: supplications,
           hasError: hasError,
         ),

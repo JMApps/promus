@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/features/fortress/presentation/widgets/fortress_counter_button.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/font_families.dart';
@@ -7,6 +6,7 @@ import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/fortress_supplication_entity.dart';
 import '../states/fortress_settings_state.dart';
+import '../widgets/fortress_counter_button.dart';
 import '../widgets/main_html_widget.dart';
 import '../widgets/supplication_option_card.dart';
 

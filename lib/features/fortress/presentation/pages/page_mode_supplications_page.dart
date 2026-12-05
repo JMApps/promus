@@ -9,6 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/fortress_chapter_entity.dart';
 import '../../domain/entities/fortress_supplication_entity.dart';
 import '../lists/fortress_horizontal_supplications_list.dart';
+import '../states/favorite_fortress_chapters_state.dart';
 import '../states/fortress_settings_state.dart';
 import '../widgets/fortress_chapter_header.dart';
 
@@ -18,13 +19,16 @@ class PageModeSupplicationsPage extends StatefulWidget {
   const PageModeSupplicationsPage({
     super.key,
     required this.chapter,
+    required this.isFavoriteChapter,
     required this.supplications,
     required this.hasError,
   });
 
   final FortressChapterEntity? chapter;
+  final bool isFavoriteChapter;
   final List<FortressSupplicationEntity>? supplications;
   final bool hasError;
+
   @override
   State<PageModeSupplicationsPage> createState() => _PageModeSupplicationsPageState();
 }
@@ -45,8 +49,16 @@ class _PageModeSupplicationsPageState extends State<PageModeSupplicationsPage> {
     final supplicationsList = widget.supplications;
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: 0,
         title: Text(chapterModel?.chapterNumber ?? ''),
         actions: [
+          IconButton.filledTonal(
+            isSelected: widget.isFavoriteChapter,
+            onPressed: () => context.read<FavoriteFortressChaptersState>().toggle(widget.chapter!.chapterId),
+            tooltip: AppStrings.favorites,
+            icon: const Icon(Icons.bookmark_border_rounded),
+            selectedIcon: const Icon(Icons.bookmark_rounded),
+          ),
           IconButton.filledTonal(
             onPressed: () {
               context.read<FortressSettingsState>().changePageMode();
