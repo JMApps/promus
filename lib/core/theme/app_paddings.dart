@@ -61,6 +61,11 @@ class AppPaddings {
     horizontal: AppSpacing.small,
     vertical: AppSpacing.medium,
   );
+
+  static const EdgeInsets hrXLargeVrLarge = .symmetric(
+    horizontal: AppSpacing.xLarge,
+    vertical: AppSpacing.large,
+  );
   static const EdgeInsets hrMediumVrXSmall = .symmetric(
     horizontal: AppSpacing.medium,
     vertical: AppSpacing.xSmall,
@@ -82,6 +87,7 @@ class AppPaddings {
     vertical: AppSpacing.xSmall,
   );
   static const EdgeInsets hrMedium = .symmetric(horizontal: AppSpacing.medium);
+  static const EdgeInsets hrXLarge = .symmetric(horizontal: AppSpacing.xLarge);
   static const EdgeInsets hrSmall = .symmetric(horizontal: AppSpacing.small);
   static const EdgeInsets bottomLarge = .only(bottom: AppSpacing.large);
   static const EdgeInsets bottomMedium = .only(bottom: AppSpacing.medium);

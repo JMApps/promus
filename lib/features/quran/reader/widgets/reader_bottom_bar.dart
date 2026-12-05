@@ -1,16 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/core/theme/app_shapes.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_constant_values.dart';
-import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_paddings.dart';
+import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../states/favorite_mushaf_page_state.dart';
 import '../../states/mushaf_page_number_state.dart';
 import '../states/reader_app_bar_state.dart';
 
-class ReaderBottomBar extends StatelessWidget {
+class ReaderBottomBar extends StatefulWidget {
   const ReaderBottomBar({
     super.key,
     required this.pageController,
@@ -19,13 +17,20 @@ class ReaderBottomBar extends StatelessWidget {
   final PageController pageController;
 
   @override
+  State<ReaderBottomBar> createState() => _ReaderBottomBarState();
+}
+
+class _ReaderBottomBarState extends State<ReaderBottomBar> {
+  double? _dragValue;
+
+  @override
   Widget build(BuildContext context) {
     final showBar = context.select<ReaderAppBarState, bool>((s) => s.showAppBar);
-    final pageNumberState = context.watch<MushafPageNumberState>();
-    final isFavorite = context.select<FavoriteMushafPagesState, bool>(
-          (s) => s.isFavorite(pageNumberState.pageNumber),
-    );
+    final page = context.select<MushafPageNumberState, int>((s) => s.pageNumber);
     final appColors = Theme.of(context).colorScheme;
+    final value = _dragValue ?? page.toDouble();
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+
     return AnimatedSlide(
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeInOut,
@@ -39,53 +44,40 @@ class ReaderBottomBar extends StatelessWidget {
             elevation: 0,
             shape: AppShapes.medium,
             child: Padding(
-              padding: AppPaddings.hrSmallVrMedium,
+              padding: AppPaddings.withoutBottomMedium,
               child: Column(
                 mainAxisSize: .min,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Padding(
-                          padding: AppPaddings.hrMediumVrSmall,
-                          child: SliderTheme(
-                            data: SliderTheme.of(context).copyWith(
-                              padding: AppPaddings.hrSmall,
-                              trackHeight: 1.75,
-                              inactiveTrackColor: appColors.secondary.withAlpha(75),
-                              thumbShape: const RoundSliderThumbShape(
-                                enabledThumbRadius: AppSpacing.medium,
-                              ),
-                            ),
-                            child: Directionality(
-                              textDirection: .rtl,
-                              child: Slider(
-                                showValueIndicator: .alwaysVisible,
-                                value: pageNumberState.pageNumber.toDouble(),
-                                label: '${pageNumberState.pageNumber}',
-                                min: 1,
-                                max: AppConstantValues.totalMushafPageCount.toDouble(),
-                                divisions: AppConstantValues.totalMushafPageCount - 1,
-                                onChanged: (value) => pageNumberState.setPageNumber(value.round()),
-                                onChangeEnd: (value) {
-                                  if (pageController.hasClients) {
-                                    pageController.jumpToPage(value.round() - 1);
-                                  }
-                                },
-                              ),
-                            ),
-                          ),
-                        ),
+                  SliderTheme(
+                    data: SliderTheme.of(context).copyWith(
+                      padding: AppPaddings.hrSmall,
+                      trackHeight: 1.75,
+                      inactiveTrackColor: appColors.secondary.withAlpha(75),
+                      thumbShape: const RoundSliderThumbShape(
+                        enabledThumbRadius: AppSpacing.medium,
                       ),
-                      IconButton.filledTonal(
-                        isSelected: isFavorite,
-                        onPressed: () => context.read<FavoriteMushafPagesState>().toggle(pageNumberState.pageNumber),
-                        tooltip: AppStrings.favorites,
-                        icon: const Icon(Icons.bookmark_border_rounded),
-                        selectedIcon: const Icon(Icons.bookmark_rounded),
+                    ),
+                    child: Directionality(
+                      textDirection: .rtl,
+                      child: Slider(
+                        padding: .only(left: AppSpacing.large, bottom: bottomInset, right: AppSpacing.large),
+                        showValueIndicator: .alwaysVisible,
+                        value: value,
+                        label: '${value.round()}',
+                        min: 1,
+                        max: AppConstantValues.totalMushafPageCount.toDouble(),
+                        divisions: AppConstantValues.totalMushafPageCount - 1,
+                        onChanged: (v) => setState(() => _dragValue = v),
+                        onChangeEnd: (v) {
+                          final target = v.round();
+                          context.read<MushafPageNumberState>().setPageNumber(target);
+                          if (widget.pageController.hasClients) {
+                            widget.pageController.jumpToPage(target - 1);
+                          }
+                          setState(() => _dragValue = null);
+                        },
                       ),
-                      const SizedBox(width: AppSpacing.medium),
-                    ],
+                    ),
                   ),
                 ],
               ),
