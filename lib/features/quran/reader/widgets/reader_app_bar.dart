@@ -5,7 +5,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/entities/mushaf_page_meta_entity.dart';
 import '../../domain/entities/surah_name_entity.dart';
-import '../../states/favorite_mushaf_page_state.dart';
+import '../../states/favorite_mushaf_pages_state.dart';
 import '../../states/mushaf_page_meta_state.dart';
 import '../../states/mushaf_page_number_state.dart';
 import '../../surah/states/surah_name_state.dart';

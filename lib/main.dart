@@ -35,7 +35,7 @@ import 'features/quran/data/repositories/mushaf_page_repository_impl.dart';
 import 'features/quran/data/repositories/page_meta_repository_impl.dart';
 import 'features/quran/data/repositories/surah_name_repository_impl.dart';
 import 'features/quran/reader/states/reader_app_bar_state.dart';
-import 'features/quran/states/favorite_mushaf_page_state.dart';
+import 'features/quran/states/favorite_mushaf_pages_state.dart';
 import 'features/quran/states/mushaf_page_meta_state.dart';
 import 'features/quran/states/mushaf_page_number_state.dart';
 import 'features/quran/states/mushaf_page_state.dart';
@@ -76,7 +76,8 @@ void main() async {
     Hive.openBox(AppConstantKeys.keyMainAppSettingsBox),
     Hive.openBox(AppConstantKeys.keySettingsPrayerTimeBox),
     Hive.openBox(AppConstantKeys.keyBookmarksSurahsBox),
-    Hive.openBox(AppConstantKeys.keyBookmarksFortressBox),
+    Hive.openBox(AppConstantKeys.keyFavoriteMushafPagesBox),
+    Hive.openBox(AppConstantKeys.keyFavoriteFortressChaptersBox),
     Hive.openBox(AppConstantKeys.keyMushafSettingsBox),
     Hive.openBox(AppConstantKeys.keyFortressSettingsBox),
     Hive.openBox(AppConstantKeys.keyMainCounterBox),
@@ -86,7 +87,8 @@ void main() async {
   final mainAppSettingsBox = Hive.box(AppConstantKeys.keyMainAppSettingsBox);
   final settingsPrayerTimeBox = Hive.box(AppConstantKeys.keySettingsPrayerTimeBox);
   final bookmarksSurahsBox = Hive.box(AppConstantKeys.keyBookmarksSurahsBox);
-  final bookmarksFortressBox = Hive.box(AppConstantKeys.keyBookmarksFortressBox);
+  final favoriteMushafPagesBox = Hive.box(AppConstantKeys.keyFavoriteMushafPagesBox);
+  final favoriteFortressChaptersBox = Hive.box(AppConstantKeys.keyFavoriteFortressChaptersBox);
   final appCounterBox = Hive.box(AppConstantKeys.keyMainCounterBox);
 
   final FortressDatabaseHelper fortressDatabaseHelper = FortressDatabaseHelper.instance;
@@ -131,7 +133,7 @@ void main() async {
           create: (_) => SurahBookmarkState(bookmarksSurahsBox),
         ),
         ChangeNotifierProvider(
-          create: (_) => FavoriteMushafPagesState(bookmarksSurahsBox),
+          create: (_) => FavoriteMushafPagesState(favoriteMushafPagesBox),
         ),
         ChangeNotifierProvider(
           create: (_) => MushafPageNumberState(),
@@ -165,7 +167,7 @@ void main() async {
           ),
         ),
         ChangeNotifierProvider(
-          create: (_) => FavoriteFortressChaptersState(bookmarksFortressBox),
+          create: (_) => FavoriteFortressChaptersState(favoriteFortressChaptersBox),
         ),
         ChangeNotifierProvider(
           create: (_) => MainCounterState(appCounterBox: appCounterBox),

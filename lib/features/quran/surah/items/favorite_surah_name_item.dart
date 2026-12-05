@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../../core/constants/app_strings.dart';
-import '../../../../../core/constants/font_families.dart';
-import '../../../../../core/theme/app_paddings.dart';
-import '../../../../../core/theme/app_shapes.dart';
-import '../../../../../core/theme/app_text_styles.dart';
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/constants/font_families.dart';
+import '../../../../core/theme/app_paddings.dart';
+import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/entities/mushaf_page_meta_entity.dart';
 import '../../domain/entities/surah_name_entity.dart';
-import '../../states/favorite_mushaf_page_state.dart';
+import '../../states/favorite_mushaf_pages_state.dart';
 
 class FavoriteSurahNameItem extends StatelessWidget {
   const FavoriteSurahNameItem({
@@ -49,9 +49,7 @@ class FavoriteSurahNameItem extends StatelessWidget {
         title: Column(
           crossAxisAlignment: .stretch,
           children: [
-            Semantics(
-              label: surah.nameTranscription,
-              excludeSemantics: true,
+            ExcludeSemantics(
               child: Text(
                 FontFamilies.glyphForSurahNumber(surah.surahNumber),
                 style: TextStyle(

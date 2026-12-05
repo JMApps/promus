@@ -4,7 +4,8 @@ class AppConstantKeys {
   static const String keyMainAppSettingsBox = 'key_main_app_settings_box';
   static const String keySettingsPrayerTimeBox = 'key_settings_prayer_time_box';
   static const String keyBookmarksSurahsBox = 'key_bookmarks_surahs_box';
-  static const String keyBookmarksFortressBox = 'key_bookmarks_fortress_box';
+  static const String keyFavoriteFortressChaptersBox = 'key_favorite_fortress_chapters_box';
+  static const String keyFavoriteMushafPagesBox = 'key_favorite_mushaf_pages_box';
   static const String keyMainCounterBox = 'key_main_counter_box';
   static const String keyMushafSettingsBox = 'key_mushaf_settings_box';
   static const String keyFortressSettingsBox = 'key_fortress_settings_box';

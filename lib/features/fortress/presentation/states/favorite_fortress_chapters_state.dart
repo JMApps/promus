@@ -13,7 +13,7 @@ class FavoriteFortressChaptersState extends ChangeNotifier {
   final Box _box;
   final SplayTreeSet<int> _chapters;
 
-  List<int> get chapters => List.unmodifiable(_chapters.toList().reversed);
+  List<int> get chapters => _chapters.toList().reversed.toList(growable: false);
 
   bool get isEmpty => _chapters.isEmpty;
 

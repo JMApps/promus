@@ -13,7 +13,7 @@ class FavoriteMushafPagesState extends ChangeNotifier {
   final Box _box;
   final SplayTreeSet<int> _pages;
 
-  List<int> get pages => List.unmodifiable(_pages.toList().reversed);
+  List<int> get pages => _pages.toList().reversed.toList(growable: false);
 
   bool get isEmpty => _pages.isEmpty;
 

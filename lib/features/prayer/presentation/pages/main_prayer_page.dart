@@ -61,7 +61,7 @@ class MainPrayerPage extends StatelessWidget {
             tooltip: AppStrings.notifications,
             icon: MainIconItem(
               iconPath: IconPaths.iconPathNotifications,
-              iconColor: appColors.primary,
+              iconColor: appColors.onSurfaceVariant,
             ),
           ),
           const SizedBox(width: AppSpacing.xSmall),
@@ -73,7 +73,7 @@ class MainPrayerPage extends StatelessWidget {
             tooltip: AppStrings.settings,
             icon: MainIconItem(
               iconPath: IconPaths.iconPathSetting,
-              iconColor: appColors.primary,
+              iconColor: appColors.onSurfaceVariant,
             ),
           ),
           const SizedBox(width: AppSpacing.small),
