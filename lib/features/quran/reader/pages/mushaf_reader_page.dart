@@ -2,14 +2,15 @@ import 'dart:async';
 
 import 'package:hive_ce/hive.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/features/quran/reader/states/mushaf_settings_state.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_constant_keys.dart';
 import '../../ayahs/states/ayah_flash_state.dart';
 import '../lists/reader_page_list.dart';
+import '../states/mushaf_settings_state.dart';
 import '../states/reader_app_bar_state.dart';
 import '../widgets/reader_app_bar.dart';
+import '../widgets/reader_bottom_bar.dart';
 
 class MushafReaderPage extends StatefulWidget {
   const MushafReaderPage({
@@ -71,6 +72,7 @@ class _MushafReaderPageState extends State<MushafReaderPage> {
             initialVerseKey: widget.initialVerseKey,
           ),
         ),
+        bottomNavigationBar: ReaderBottomBar(pageController: _pageController),
       ),
     );
   }

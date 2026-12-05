@@ -6,8 +6,9 @@ import '../../../../../core/theme/app_paddings.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/entities/surah_name_entity.dart';
+import '../../reader/widgets/favorite_mushaf_pages_sheet.dart';
 import '../../search/delegates/search_ayahs_delegate.dart';
-import '../lists/favorite_surah_list.dart';
+import '../lists/last_opened_surah_list.dart';
 import '../lists/surah_name_list.dart';
 import '../states/surah_name_state.dart';
 
@@ -59,9 +60,13 @@ class SurahNamePage extends StatelessWidget {
               SliverAppBar(
                 floating: true,
                 pinned: false,
-                centerTitle: false,
                 title: const Text(AppStrings.titleMushaf),
                 actions: [
+                  IconButton.filledTonal(
+                    onPressed: () => FavoriteMushafPagesSheet.show(context),
+                    tooltip: AppStrings.favoritePages,
+                    icon: const Icon(Icons.bookmarks_rounded),
+                  ),
                   IconButton.filledTonal(
                     onPressed: () async {
                       await showSearch<void>(

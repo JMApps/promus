@@ -52,7 +52,6 @@ class MainPrayerPage extends StatelessWidget {
             ],
           ),
         ),
-        centerTitle: false,
         actions: [
           IconButton.filledTonal(
             onPressed: () => Navigator.pushNamed(

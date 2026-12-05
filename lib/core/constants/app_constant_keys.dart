@@ -4,6 +4,7 @@ class AppConstantKeys {
   static const String keyMainAppSettingsBox = 'key_main_app_settings_box';
   static const String keySettingsPrayerTimeBox = 'key_settings_prayer_time_box';
   static const String keyBookmarksSurahsBox = 'key_bookmarks_surahs_box';
+  static const String keyBookmarksFortressBox = 'key_bookmarks_fortress_box';
   static const String keyMainCounterBox = 'key_main_counter_box';
   static const String keyMushafSettingsBox = 'key_mushaf_settings_box';
   static const String keyFortressSettingsBox = 'key_fortress_settings_box';
@@ -22,10 +23,12 @@ class AppConstantKeys {
   static const String keySupplicationTranslationTextSize = 'key_supplication_translation_text_size';
   static const String keyFortressTranscriptionShow = 'key_fortress_transcription_show';
   static const String keyFortressPageMode = 'key_fortress_page_mode';
+  static const String keyFavoriteFortressChapter = 'key_favorite_fortress_chapter';
 
 
   static const String keyMushafArabicTextSize = 'key_mushaf_arabic_text_size';
   static const String keyMushafTranslationTextSize = 'key_mushaf_translation_text_size';
   static const String keyMushafTranslationShow = 'key_mushaf_translation_show';
   static const String keyBookmarkSurahs = 'key_bookmarks_surahs';
+  static const String keyFavoriteMushafPages = 'key_favorite_mushaf_pages';
 }

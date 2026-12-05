@@ -11,7 +11,6 @@ class CounterMainPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        centerTitle: false,
         title: const Text(AppStrings.titleCounter),
         actions: const [
           ResetCurrentCount(),

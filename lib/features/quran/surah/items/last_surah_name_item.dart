@@ -12,8 +12,8 @@ import '../../data/args/reader_args.dart';
 import '../../domain/entities/surah_name_entity.dart';
 import '../../states/mushaf_page_number_state.dart';
 
-class FavoriteSurahNameItem extends StatelessWidget {
-  const FavoriteSurahNameItem({
+class LastSurahNameItem extends StatelessWidget {
+  const LastSurahNameItem({
     super.key,
     required this.surah,
     this.pageNumber,

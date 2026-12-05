@@ -21,7 +21,7 @@ class AppTheme {
       fontFamily: FontFamilies.ptSans,
       colorScheme: colorScheme,
       appBarTheme: const AppBarTheme(
-        centerTitle: true,
+        centerTitle: false,
       ),
       bottomSheetTheme: const BottomSheetThemeData(
         dragHandleSize: Size(100, 4),

@@ -25,14 +25,11 @@ class SurahNameItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
-    final itemOddColor = appColors.primary.withAlpha(25);
-    final itemEvenColor = appColors.primary.withAlpha(05);
     return Card(
       margin: AppPaddings.withoutTopSmall,
       elevation: 0,
-      color: index.isOdd ? itemEvenColor : itemOddColor,
+      color: appColors.primary.withAlpha(index.isEven ? 25 : 5),
       child: ListTile(
-        // Последнюю страницу записывает сам ReaderPageList при открытии.
         onTap: () {
           context.read<MushafPageNumberState>().setPageNumber(surah.startPageNumber);
           Navigator.pushNamed(

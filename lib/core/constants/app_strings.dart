@@ -159,9 +159,12 @@ class AppStrings {
   static const String showTranscription = 'Показывать транскрипицю';
   static const String arabicTextSize = 'Размер арабского текста';
   static const String translationTextSize = 'Размер перевода';
-  static const String currentEvent = 'Текущее событие';
   static const String nextEvent = 'Следующее событие';
-  static const String untilEvent = 'до начала';
+  static const String favorites = 'Избранное';
+  static const String favoritePages = 'Избранные страницы';
+  static const String favoriteChapters = 'Избранные главы';
+  static const String noFavoritePages = 'Избранных страниц нет';
+  static const String noFavoriteChapters = 'Избранных глав нет';
 
   static String ayahsCount(int count) => Intl.plural(
     count,

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/features/quran/reader/widgets/mushaf_settings_button.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
@@ -10,7 +9,7 @@ import '../../states/mushaf_page_meta_state.dart';
 import '../../states/mushaf_page_number_state.dart';
 import '../../surah/states/surah_name_state.dart';
 import '../states/reader_app_bar_state.dart';
-import 'to_page_button.dart';
+import 'mushaf_settings_button.dart';
 
 class ReaderAppBar extends StatelessWidget {
   const ReaderAppBar({super.key, required this.pageController});
@@ -48,9 +47,8 @@ class ReaderAppBar extends StatelessWidget {
                 ),
               ],
             ),
-            actions: [
-              ToPageButton(pageController: pageController),
-              const MushafSettingsButton(),
+            actions: const [
+              MushafSettingsButton(),
             ],
           ),
         ),
