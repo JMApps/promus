@@ -240,33 +240,43 @@ class PrayerState extends ChangeNotifier with WidgetsBindingObserver {
     );
   }
 
-  /// Цикл фаджр → восход → 1/3 → полночь → 2/3 → 3/3 (следующий фаджр).
-  /// [current] — событие, к которому идём; его отрезок сейчас заполняется.
-  ({int current, double progress, String name, String time, String timeLeft}) get nightTimeline {
-    final (day, nextDay) = _beforeFajr ? (_yesterday, _today) : (_today, _tomorrow);
+  List<DateTime> get _nightMarks {
+    // День меняется на восходе, а не на фаджре.
+    final beforeSunrise = _dateTime.isBefore(_today.times.sunrise);
+    final (day, nextDay) = beforeSunrise ? (_yesterday, _today) : (_today, _tomorrow);
 
     final maghrib = day.times.maghrib;
-    final fajr = nextDay.times.fajr;
-    final night = fajr.difference(maghrib);
+    final night = nextDay.times.fajr.difference(maghrib);
 
-    final marks = [
-      day.times.fajr, // начало цикла
-      day.times.sunrise,
-      maghrib.add(night ~/ 3),
-      day.sunnah.middleOfTheNight,
-      day.sunnah.lastThirdOfTheNight,
-      fajr,
+    return [
+      day.times.sunrise,             // Восход
+      maghrib,                       // Первая треть
+      maghrib.add(night ~/ 3),       // Вторая треть
+      maghrib.add(night ~/ 2),       // Полночь
+      maghrib.add(night * 2 ~/ 3),   // Последняя треть
+      nextDay.times.sunrise,         // конец цикла
     ];
+  }
 
-    final current = marks.indexWhere((t) => t.isAfter(_dateTime)) - 1;
+  /// Время начала каждого отрезка, в порядке AppStrings.nightTimelineLabels.
+  List<String> get nightTimelineTimes => [
+    for (final t in _nightMarks.take(5)) formatTime(t),
+  ];
+
+  ({int current, double progress, String name, String startTime, String time, String timeLeft}) get nightTimeline {
+    final marks = _nightMarks;
     final labels = AppStrings.nightTimelineLabels;
 
+    final current = (marks.indexWhere((t) => t.isAfter(_dateTime)) - 1).clamp(0, labels.length - 1);
+    final next = (current + 1) % labels.length;
+
     return (
-      current: current,
-      progress: (current + _fraction(marks[current], marks[current + 1])) / labels.length,
-      name: labels[current],
-      time: formatTime(marks[current + 1]),
-      timeLeft: _hhmm(marks[current + 1].difference(_dateTime)),
+    current: current,
+    progress: (current + _fraction(marks[current], marks[current + 1])) / labels.length,
+    name: labels[next],
+    startTime: formatTime(marks[current]),   // начало текущего события
+    time: formatTime(marks[current + 1]),    // начало следующего события
+    timeLeft: _hhmm(marks[current + 1].difference(_dateTime)),
     );
   }
 

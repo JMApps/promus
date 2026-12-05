@@ -160,6 +160,7 @@ class AppStrings {
   static const String arabicTextSize = 'Размер арабского текста';
   static const String translationTextSize = 'Размер перевода';
   static const String nextEvent = 'Следующее событие';
+  static const nowLabel = 'Сейчас';
   static const String favorites = 'Избранное';
   static const String favoritePages = 'Избранные страницы';
   static const String favoriteChapters = 'Избранные главы';
@@ -272,8 +273,8 @@ class AppStrings {
   static const nightTimelineLabels = [
     AppStrings.sunrise,
     AppStrings.firstThirdNight,
-    AppStrings.midnight,
     AppStrings.secondThirdNight,
+    AppStrings.midnight,
     AppStrings.thirdThirdNight,
   ];
 

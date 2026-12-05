@@ -8,114 +8,131 @@ import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../state/prayer_state.dart';
+import '../lists/day_events_sheet.dart';
 
 class NextEventCountdownCard extends StatelessWidget {
   const NextEventCountdownCard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final (:current, :progress, :name, :time, :timeLeft) = context.select<PrayerState, ({int current, double progress, String name, String time, String timeLeft})>((s) => s.nightTimeline);
-
+    final (:current, :progress, :name, :startTime, :time, :timeLeft) = context.select<PrayerState, ({int current, double progress, String name, String startTime, String time, String timeLeft})>((s) => s.nightTimeline);
     const eventLabels = AppStrings.nightTimelineLabels;
     const eventIcons = AppStrings.nightTimelineIcons;
     final appColors = Theme.of(context).colorScheme;
     final mutedColor = appColors.onSurfaceVariant;
-
     return Card(
       shape: AppShapes.medium,
-      child: Padding(
-        padding: AppPaddings.medium,
-        child: Column(
-          crossAxisAlignment: .stretch,
-          children: [
-            Row(
-              crossAxisAlignment: .start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: .start,
-                    children: [
-                      Text(
-                        AppStrings.nextEvent.toUpperCase(),
-                        style: AppTextStyles.small.copyWith(
-                          color: mutedColor,
-                          fontSize: 11.0,
-                          fontWeight: .w600,
-                          letterSpacing: 1.2,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        name,
-                        maxLines: 2,
-                        overflow: .ellipsis,
-                        style: AppTextStyles.medium.copyWith(
-                          fontSize: 22.0,
-                          fontWeight: .w700,
-                          height: 1.15,
-                          letterSpacing: -0.2,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.medium),
-                Column(
-                  crossAxisAlignment: .end,
-                  children: [
-                    Text(
-                      '-$timeLeft',
-                      style: AppTextStyles.small.copyWith(
-                        color: mutedColor,
-                        letterSpacing: 0.4,
-                      ),
-                    ),
-                    Text(
-                      time,
-                      style: AppTextStyles.medium.copyWith(
-                        fontSize: 34.0,
-                        height: 1.0,
-                        letterSpacing: -0.5,
-                        color: appColors.tertiary,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.small),
-            const Divider(),
-            Row(
-              spacing: AppSpacing.small,
-              children: [
-                for (var i = 0; i < eventLabels.length; i++)
+      clipBehavior: .antiAlias,
+      child: InkWell(
+        child: Padding(
+          padding: AppPaddings.medium,
+          child: Column(
+            crossAxisAlignment: .stretch,
+            children: [
+              Row(
+                spacing: AppSpacing.medium,
+                children: [
                   Expanded(
-                    child: Column(
-                      spacing: 8,
-                      children: [
-                        Icon(
-                          eventIcons[i],
-                          color: i == current ? appColors.tertiary : i < current ? appColors.primary : mutedColor.withValues(alpha: 0.4),
+                    child: TextButton.icon(
+                      onPressed: null,
+                      style: TextButton.styleFrom(
+                        padding: .zero,
+                        minimumSize: .zero,
+                        tapTargetSize: .shrinkWrap,
+                        alignment: .centerLeft,
+                        disabledForegroundColor: appColors.tertiary,
+                      ),
+                      label: Text(
+                        eventLabels[current],
+                        style: AppTextStyles.medium.copyWith(
+                          color: appColors.tertiary,
                         ),
-                        LinearProgressIndicator(
-                          value: (progress * eventLabels.length - i).clamp(
-                            0.0,
-                            1.0,
-                          ),
-                          minHeight: 6,
-                          borderRadius: AppRadius.medium,
-                          color: i == current ? appColors.tertiary : appColors.primary,
-                          backgroundColor: appColors.primary.withValues(
-                            alpha: 0.12,
-                          ),
-                        ),
-                      ],
+                        maxLines: 1,
+                        overflow: .ellipsis,
+                      ),
+                      icon: Icon(
+                        Icons.radio_button_checked,
+                        color: appColors.tertiary,
+                      ),
+                      iconAlignment: .start,
                     ),
                   ),
-              ],
-            ),
-          ],
+                  Text(
+                    startTime,
+                    style: TextStyle(
+                      color: appColors.tertiary,
+                      fontSize: AppSpacing.large,
+                      fontWeight: .bold,
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                spacing: AppSpacing.medium,
+                children: [
+                  Expanded(
+                    child: TextButton.icon(
+                      onPressed: () => DayEventsSheet.show(context),
+                      style: TextButton.styleFrom(
+                        padding: .zero,
+                        minimumSize: .zero,
+                        tapTargetSize: .shrinkWrap,
+                        alignment: .centerLeft,
+                        disabledForegroundColor: appColors.onSurface.withAlpha(125),
+                      ),
+                      label: Text(
+                        name,
+                        style: AppTextStyles.medium.copyWith(
+                          color: appColors.onSurface.withAlpha(125),
+                          decoration: .underline,
+                        ),
+                        maxLines: 1,
+                        overflow: .ellipsis,
+                      ),
+                      icon: Icon(
+                        Icons.arrow_forward_rounded,
+                        color: appColors.onSurface.withAlpha(125),
+                      ),
+                      iconAlignment: .start,
+                    ),
+                  ),
+                  Text(
+                    '-$timeLeft',
+                    style: TextStyle(
+                      color: appColors.onSurface.withAlpha(125),
+                      fontWeight: .bold,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.medium),
+              Row(
+                spacing: AppSpacing.small,
+                children: [
+                  for (var i = 0; i < eventLabels.length; i++)
+                    Expanded(
+                      child: Column(
+                        spacing: 6,
+                        children: [
+                          Icon(
+                            eventIcons[i],
+                            size: 22.0,
+                            color: i == current ? appColors.tertiary : i < current ? appColors.primary : mutedColor.withValues(alpha: 0.4),
+                          ),
+                          LinearProgressIndicator(
+                            value: (progress * eventLabels.length - i).clamp(0.0, 1.0),
+                            minHeight: 5,
+                            borderRadius: AppRadius.medium,
+                            color: i == current ? appColors.tertiary : appColors.primary,
+                            backgroundColor: appColors.primary.withValues(alpha: 0.12),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
