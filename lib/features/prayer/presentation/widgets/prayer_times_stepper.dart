@@ -3,10 +3,10 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_stepper/easy_stepper.dart';
 import 'package:flutter/material.dart' as fm;
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/core/constants/font_families.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/constants/font_families.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../state/prayer_state.dart';
 
@@ -16,8 +16,12 @@ class PrayerTimesStepper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (:times, :step, use24: _) = context.select<PrayerState, ({PrayerTimes times, int step, bool use24})>(
-          (s) => (times: s.prayerTimes, step: s.currentPrayerStep, use24: s.use24HourFormat),
-    );
+          (s) => (
+            times: s.prayerTimes,
+            step: s.currentPrayerStep,
+            use24: s.use24HourFormat,
+          ),
+        );
     final prayerState = context.read<PrayerState>();
     final appColors = Theme.of(context).colorScheme;
 
@@ -32,6 +36,7 @@ class PrayerTimesStepper extends StatelessWidget {
             dimension: AppSpacing.large * 2,
             child: Icon(
               icon,
+              size: AppSpacing.large,
               color: index < step ? appColors.onPrimary : index == step ? appColors.primaryContainer : appColors.secondaryContainer,
             ),
           ),
@@ -76,11 +81,36 @@ class PrayerTimesStepper extends StatelessWidget {
           finishedLineColor: appColors.primary,
         ),
         steps: [
-          stepOf(0, Prayer.fajr, CupertinoIcons.sparkles, AppStrings.prayerFajr),
-          stepOf(1, Prayer.dhuhr, CupertinoIcons.sun_max_fill, AppStrings.prayerDhuhr),
-          stepOf(2, Prayer.asr, CupertinoIcons.sun_min_fill, AppStrings.prayerAsr),
-          stepOf(3, Prayer.maghrib, CupertinoIcons.sunset_fill, AppStrings.prayerMaghrib),
-          stepOf(4, Prayer.isha, CupertinoIcons.moon_stars_fill, AppStrings.prayerIsha),
+          stepOf(
+            0,
+            Prayer.fajr,
+            CupertinoIcons.sparkles,
+            AppStrings.prayerFajr,
+          ),
+          stepOf(
+            1,
+            Prayer.dhuhr,
+            CupertinoIcons.sun_max_fill,
+            AppStrings.prayerDhuhr,
+          ),
+          stepOf(
+            2,
+            Prayer.asr,
+            CupertinoIcons.sun_min_fill,
+            AppStrings.prayerAsr,
+          ),
+          stepOf(
+            3,
+            Prayer.maghrib,
+            CupertinoIcons.sunset_fill,
+            AppStrings.prayerMaghrib,
+          ),
+          stepOf(
+            4,
+            Prayer.isha,
+            CupertinoIcons.moon_stars_fill,
+            AppStrings.prayerIsha,
+          ),
         ],
       ),
     );

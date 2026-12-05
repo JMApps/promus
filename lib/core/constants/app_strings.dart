@@ -159,7 +159,9 @@ class AppStrings {
   static const String showTranscription = 'Показывать транскрипицю';
   static const String arabicTextSize = 'Размер арабского текста';
   static const String translationTextSize = 'Размер перевода';
+  static const String currentEvent = 'Текущее событие';
   static const String nextEvent = 'Следующее событие';
+  static const String untilEvent = 'до начала';
 
   static String ayahsCount(int count) => Intl.plural(
     count,

@@ -15,10 +15,10 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  syncfusion_localizations: ^35.2.13
+  syncfusion_localizations: ^35.2.15
 
   cupertino_icons: 2.0.0
-  material_ui: ^1.11.1
+  material_ui: ^1.12.0
   cupertino_ui: ^1.1.7
 
   adhan:
@@ -52,7 +52,7 @@ dev_dependencies:
     sdk: flutter
 
   flutter_lints: ^6.0.0
-  very_good_analysis: ^11.0.0
+  very_good_analysis: ^11.1.0
 
 flutter:
 

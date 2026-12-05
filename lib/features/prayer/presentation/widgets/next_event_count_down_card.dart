@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_radius.dart';
+import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../state/prayer_state.dart';
@@ -13,73 +14,101 @@ class NextEventCountdownCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (:current, :progress, :name, :time, :timeLeft) = context.select<PrayerState, ({int current, double progress, String name, String time, String timeLeft})>((s) => s.nightTimeline);    const eventLabels = AppStrings.nightTimelineLabels;
+    final (:current, :progress, :name, :time, :timeLeft) = context.select<PrayerState, ({int current, double progress, String name, String time, String timeLeft})>((s) => s.nightTimeline);
+
+    const eventLabels = AppStrings.nightTimelineLabels;
+    const eventIcons = AppStrings.nightTimelineIcons;
     final appColors = Theme.of(context).colorScheme;
+    final mutedColor = appColors.onSurfaceVariant;
+
     return Card(
+      shape: AppShapes.medium,
       child: Padding(
         padding: AppPaddings.medium,
         child: Column(
           crossAxisAlignment: .stretch,
           children: [
-            const Text(AppStrings.nextEvent),
             Row(
-              crossAxisAlignment: .end,
+              crossAxisAlignment: .start,
               children: [
                 Expanded(
-                  child: Text(
-                    name,
-                    maxLines: 1,
-                    overflow: .ellipsis,
-                    style: AppTextStyles.medium.copyWith(
-                      fontSize: 21.0,
-                      fontWeight: .bold,
-                    ),
+                  child: Column(
+                    crossAxisAlignment: .start,
+                    children: [
+                      Text(
+                        AppStrings.nextEvent.toUpperCase(),
+                        style: AppTextStyles.small.copyWith(
+                          color: mutedColor,
+                          fontSize: 11.0,
+                          fontWeight: .w600,
+                          letterSpacing: 1.2,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        name,
+                        maxLines: 2,
+                        overflow: .ellipsis,
+                        style: AppTextStyles.medium.copyWith(
+                          fontSize: 22.0,
+                          fontWeight: .w700,
+                          height: 1.15,
+                          letterSpacing: -0.2,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(width: AppSpacing.small),
+                const SizedBox(width: AppSpacing.medium),
                 Column(
                   crossAxisAlignment: .end,
                   children: [
                     Text(
-                      time,
-                      style: AppTextStyles.medium.copyWith(
-                        color: appColors.secondary,
-                        fontWeight: .bold,
+                      '-$timeLeft',
+                      style: AppTextStyles.small.copyWith(
+                        color: mutedColor,
+                        letterSpacing: 0.4,
                       ),
                     ),
                     Text(
-                      '–$timeLeft',
-                      style: AppTextStyles.small,
+                      time,
+                      style: AppTextStyles.medium.copyWith(
+                        fontSize: 34.0,
+                        height: 1.0,
+                        letterSpacing: -0.5,
+                        color: appColors.tertiary,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                     ),
                   ],
                 ),
               ],
             ),
             const SizedBox(height: AppSpacing.small),
+            const Divider(),
             Row(
               spacing: AppSpacing.small,
               children: [
-                for (final (i, value) in [
-                  for (var i = 0; i < eventLabels.length; i++)
-                    (i, (progress * eventLabels.length - i).clamp(0.0, 1.0)),
-                ])
+                for (var i = 0; i < eventLabels.length; i++)
                   Expanded(
-                    child: Stack(
-                      alignment: .center,
+                    child: Column(
+                      spacing: 8,
                       children: [
-                        LinearProgressIndicator(
-                          value: value,
-                          minHeight: 28,
-                          color: i == current ? appColors.tertiary : appColors.primary,
-                          borderRadius: AppRadius.medium,
-                          backgroundColor: appColors.primary.withValues(
-                            alpha: 0.15,
-                          ),
-                        ),
                         Icon(
-                          AppStrings.nightTimelineIcons[i],
-                          size: AppSpacing.medium * 1.25,
-                          color: i < current ? appColors.primaryContainer : i == current ? (value < 0.5 ? appColors.onSurface : appColors.tertiaryContainer) : appColors.onSurface,
+                          eventIcons[i],
+                          color: i == current ? appColors.tertiary : i < current ? appColors.primary : mutedColor.withValues(alpha: 0.4),
+                        ),
+                        LinearProgressIndicator(
+                          value: (progress * eventLabels.length - i).clamp(
+                            0.0,
+                            1.0,
+                          ),
+                          minHeight: 6,
+                          borderRadius: AppRadius.medium,
+                          color: i == current ? appColors.tertiary : appColors.primary,
+                          backgroundColor: appColors.primary.withValues(
+                            alpha: 0.12,
+                          ),
                         ),
                       ],
                     ),
