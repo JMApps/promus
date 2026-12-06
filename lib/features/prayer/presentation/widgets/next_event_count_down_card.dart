@@ -40,19 +40,19 @@ class NextEventCountdownCard extends StatelessWidget {
                         minimumSize: .zero,
                         tapTargetSize: .shrinkWrap,
                         alignment: .centerLeft,
-                        disabledForegroundColor: appColors.tertiary,
+                        disabledForegroundColor: appColors.primary,
                       ),
                       label: Text(
                         eventLabels[current],
                         style: AppTextStyles.medium.copyWith(
-                          color: appColors.tertiary,
+                          color: appColors.primary,
                         ),
                         maxLines: 1,
                         overflow: .ellipsis,
                       ),
                       icon: Icon(
                         Icons.radio_button_checked,
-                        color: appColors.tertiary,
+                        color: appColors.primary,
                       ),
                       iconAlignment: .start,
                     ),
@@ -60,8 +60,8 @@ class NextEventCountdownCard extends StatelessWidget {
                   Text(
                     startTime,
                     style: TextStyle(
-                      color: appColors.tertiary,
-                      fontSize: AppSpacing.large,
+                      color: appColors.primary,
+                      fontSize: AppSpacing.medium,
                       fontWeight: .bold,
                     ),
                   ),
@@ -78,12 +78,12 @@ class NextEventCountdownCard extends StatelessWidget {
                         minimumSize: .zero,
                         tapTargetSize: .shrinkWrap,
                         alignment: .centerLeft,
-                        disabledForegroundColor: appColors.onSurface.withAlpha(125),
+                        disabledForegroundColor: appColors.tertiary,
                       ),
                       label: Text(
                         name,
                         style: AppTextStyles.medium.copyWith(
-                          color: appColors.onSurface.withAlpha(125),
+                          color: appColors.tertiary,
                           decoration: .underline,
                         ),
                         maxLines: 1,
@@ -91,7 +91,7 @@ class NextEventCountdownCard extends StatelessWidget {
                       ),
                       icon: Icon(
                         Icons.arrow_forward_rounded,
-                        color: appColors.onSurface.withAlpha(125),
+                        color: appColors.tertiary,
                       ),
                       iconAlignment: .start,
                     ),
@@ -99,8 +99,7 @@ class NextEventCountdownCard extends StatelessWidget {
                   Text(
                     '-$timeLeft',
                     style: TextStyle(
-                      color: appColors.onSurface.withAlpha(125),
-                      fontWeight: .bold,
+                      color: appColors.tertiary,
                     ),
                   ),
                 ],

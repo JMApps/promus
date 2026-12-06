@@ -254,13 +254,14 @@ class PrayerState extends ChangeNotifier with WidgetsBindingObserver {
       maghrib.add(night ~/ 3),       // Вторая треть
       maghrib.add(night ~/ 2),       // Полночь
       maghrib.add(night * 2 ~/ 3),   // Последняя треть
+      nextDay.times.fajr.add(const Duration(minutes: 15)),         // конец цикла
       nextDay.times.sunrise,         // конец цикла
     ];
   }
 
   /// Время начала каждого отрезка, в порядке AppStrings.nightTimelineLabels.
   List<String> get nightTimelineTimes => [
-    for (final t in _nightMarks.take(5)) formatTime(t),
+    for (final t in _nightMarks.take(6)) formatTime(t),
   ];
 
   ({int current, double progress, String name, String startTime, String time, String timeLeft}) get nightTimeline {
