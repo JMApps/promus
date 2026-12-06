@@ -11,6 +11,7 @@ class MainCounterButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
     final onCount = context.read<MainCounterState>().onCountClick;
+    final icon = context.select<MainCounterState, IconData>((s) => s.icon);
     return LayoutBuilder(
       builder: (context, constraints) {
         final side = constraints.biggest.shortestSide;
@@ -34,7 +35,7 @@ class MainCounterButton extends StatelessWidget {
                   ],
                 ).createShader(bounds),
                 child: Icon(
-                  Icons.fingerprint_rounded,
+                  icon,
                   size: side * 0.99,
                   color: appColors.primary,
                 ),

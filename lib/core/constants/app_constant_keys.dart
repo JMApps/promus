@@ -19,6 +19,9 @@ class AppConstantKeys {
   static const String keyCountFeedbackState = 'key_count_feedback_state';
   static const String keyCountLabelIsShow = 'key_count_label_is_show';
   static const String keyCounterMode = 'key_counter_mode';
+  static const keyCounterIcon = 'counter_icon';
+  static const keyCountVibrateEvery = 'count_vibrate_every';
+  static const keyCountVibrateEveryEnabled = 'count_vibrate_every_enabled';
 
   static const String keySupplicationArabicTextSize = 'key_supplication_arabic_text_size';
   static const String keySupplicationTranslationTextSize = 'key_supplication_translation_text_size';

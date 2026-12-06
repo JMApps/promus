@@ -24,6 +24,9 @@ class AppStrings {
   static const String titleMushaf = 'Мусхаф';
   static const String titleFortress = 'Крепость';
   static const String titleCounter = 'Счётчик';
+  static const counterIcon = 'Иконка счётчика';
+  static const vibrateEvery = 'Вибрировать каждые';
+  static const vibrateEveryHint = 'Работает, даже если вибрация при нажатии выключена';
 
   static const String settings = 'Настройки';
   static const String params = 'Параметры';
@@ -109,6 +112,7 @@ class AppStrings {
   static const String prayerMaghrib = 'Магриб';
   static const String prayerIsha = '\'Иша';
   static const String sunriseDuha = 'Восход (Духа)';
+  static const String dawn = 'Рассвет';
 
   static const String sunrise = 'Восход';
   static const String firstThirdNight = 'Первая треть ночи';
@@ -276,14 +280,16 @@ class AppStrings {
     AppStrings.secondThirdNight,
     AppStrings.midnight,
     AppStrings.thirdThirdNight,
+    AppStrings.dawn,
   ];
 
   static const nightTimelineIcons = [
     CupertinoIcons.sunrise_fill,
-    CupertinoIcons.moon,
     CupertinoIcons.moon_fill,
     CupertinoIcons.moon_stars_fill,
+    CupertinoIcons.circle_lefthalf_fill,
     CupertinoIcons.sparkles,
+    CupertinoIcons.sun_min_fill,
   ];
 
   static String searchByQuery(String query, String matches) => 'По запросу «$query»\n$matches';

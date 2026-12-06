@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -19,31 +20,36 @@ class DayEventsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final state = context.watch<PrayerState>();
-    final current = state.nightTimeline.current;
-    final times = state.nightTimelineTimes;
     const labels = AppStrings.nightTimelineLabels;
     const icons = AppStrings.nightTimelineIcons;
 
-    return ListView.separated(
-      padding: .only(
-        left: AppSpacing.small,
-        bottom: MediaQuery.paddingOf(context).bottom,
-        right: AppSpacing.small,
-      ),
-      shrinkWrap: true,
-      itemCount: labels.length,
-      separatorBuilder: (_, _) => const Divider(
-        indent: AppSpacing.medium,
-        endIndent: AppSpacing.medium,
-      ),
-      itemBuilder: (_, i) => DayEventItem(
-        icon: icons[i],
-        title: labels[i],
-        time: times[i],
-        isCurrent: i == current,
-        isPast: i < current,
-      ),
+    return Selector<PrayerState, (int, List<String>)>(
+      selector: (_, s) => (s.nightTimeline.current, s.nightTimelineTimes),
+      shouldRebuild: (a, b) => a.$1 != b.$1 || !listEquals(a.$2, b.$2),
+      builder: (context, data, _) {
+        final (current, times) = data;
+
+        return ListView.separated(
+          padding: .only(
+            left: AppSpacing.small,
+            bottom: MediaQuery.paddingOf(context).bottom,
+            right: AppSpacing.small,
+          ),
+          shrinkWrap: true,
+          itemCount: labels.length,
+          separatorBuilder: (_, _) => const Divider(
+            indent: AppSpacing.medium,
+            endIndent: AppSpacing.medium,
+          ),
+          itemBuilder: (_, i) => DayEventItem(
+            icon: icons[i],
+            title: labels[i],
+            time: times[i],
+            isCurrent: i == current,
+            isPast: i < current,
+          ),
+        );
+      },
     );
   }
 }
