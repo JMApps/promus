@@ -28,10 +28,14 @@ class PrayerTimesStepper extends StatelessWidget {
     EasyStep stepOf(int index, Prayer prayer, IconData icon, String name) {
       final time = times.timeForPrayer(prayer)!;
       return EasyStep(
-        customStep: Tooltip(
-          message: prayerState.prayerTimeLeftText(prayer),
-          triggerMode: TooltipTriggerMode.tap,
-          showDuration: const Duration(seconds: 3),
+        customStep: Selector<PrayerState, String>(
+          selector: (_, s) => s.prayerTimeLeftText(prayer),
+          builder: (_, timeLeft, child) => Tooltip(
+            message: timeLeft,
+            triggerMode: TooltipTriggerMode.tap,
+            showDuration: const Duration(seconds: 3),
+            child: child,
+          ),
           child: SizedBox.square(
             dimension: AppSpacing.large * 2,
             child: Icon(
