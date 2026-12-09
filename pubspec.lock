@@ -108,10 +108,10 @@ packages:
     dependency: "direct main"
     description:
       name: cupertino_ui
-      sha256: c3eaf7f5bdfee36deb0b14a4cbf7602f1b6b8d8b8576b81f38fc08c25881c94c
+      sha256: "97e193a476a8aae209594f9378dfffe4912ab9a4fe9616a8caacdcb788a8133f"
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.7"
+    version: "1.1.8"
   dbus:
     dependency: transitive
     description:
@@ -120,30 +120,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.8.1"
-  device_info_plus:
-    dependency: transitive
-    description:
-      name: device_info_plus
-      sha256: ade1c36f8355d6284c98e4a47992ea263887ed3d1acb281e37635dd45f04c4aa
-      url: "https://pub.dev"
-    source: hosted
-    version: "13.3.0"
-  device_info_plus_platform_interface:
-    dependency: transitive
-    description:
-      name: device_info_plus_platform_interface
-      sha256: "04b173a92e2d9161dfead145667037c8d834db725ce2e7b942bfe18fd2f45a46"
-      url: "https://pub.dev"
-    source: hosted
-    version: "8.1.0"
   easy_stepper:
     dependency: "direct main"
     description:
       name: easy_stepper
-      sha256: "4e66c75b437417981b75754128aeac6e321fd57d8f00d474949f16517e9767e8"
+      sha256: "9e09bd1521ba6a8ba9e073072016aa3c2b2f05593fc89ccbb0a425f80a06cc54"
       url: "https://pub.dev"
     source: hosted
-    version: "1.2.0"
+    version: "1.2.1"
   equatable:
     dependency: "direct main"
     description:
@@ -472,10 +456,10 @@ packages:
     dependency: "direct main"
     description:
       name: material_ui
-      sha256: "222670e8b0340f8dd873b21e7a5fcc7fd1872402faa3b21848cd6d96366a3c88"
+      sha256: a18af9f26adffed477925df0217e9a34e0ec932c5a67cc5588a7fa1e21e1cad7
       url: "https://pub.dev"
     source: hosted
-    version: "1.12.0"
+    version: "1.13.0"
   meta:
     dependency: transitive
     description:
@@ -773,18 +757,18 @@ packages:
     dependency: transitive
     description:
       name: syncfusion_flutter_core
-      sha256: "959c51ff87bbcc62aa81741250e639449fdf9910cd2ee74d153b1ce613fcb908"
+      sha256: "729dae30962f9fe83711d6dbd270281876fa90cc2df1f6ec3218279599e22aec"
       url: "https://pub.dev"
     source: hosted
-    version: "35.2.15"
+    version: "35.2.17"
   syncfusion_localizations:
     dependency: "direct main"
     description:
       name: syncfusion_localizations
-      sha256: "6323ae6c86ca252e7cda083cc89138f7838e5ae2bfe80c75e0ce5b890ae68497"
+      sha256: c97bb556d1903f8db7a7a37b87cfb5e7b298af0e5736f67626a0c3312bbcf583
       url: "https://pub.dev"
     source: hosted
-    version: "35.2.15"
+    version: "35.2.17"
   synchronized:
     dependency: transitive
     description:
@@ -885,18 +869,18 @@ packages:
     dependency: "direct main"
     description:
       name: vibration
-      sha256: "3424f7856b971a2ce94d22be3a3abfb5b9b5984562fdedd621f4e67574be7254"
+      sha256: "6907992e941fd5bf6ddc3d96e689e5af9767abc77da2b3e1bef623d5be1beb70"
       url: "https://pub.dev"
     source: hosted
-    version: "3.2.1"
+    version: "3.3.0"
   vibration_platform_interface:
     dependency: transitive
     description:
       name: vibration_platform_interface
-      sha256: "258c273268f8aa40c88d29741137c536874a738779b92ddb8aa32ed093721ec5"
+      sha256: "1fb02a1874f5f77e6c524d1ddf2f40f7e978daa94d8e5475993bd5ba9f0d13da"
       url: "https://pub.dev"
     source: hosted
-    version: "0.1.2"
+    version: "0.2.0"
   vm_service:
     dependency: transitive
     description:
@@ -937,14 +921,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.4.0"
-  win32_registry:
-    dependency: transitive
-    description:
-      name: win32_registry
-      sha256: "73b1d78920a9d6e03f8b4e43e612b87bf3152a0e5c5e5150267762b7c4116904"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.0.3"
   xdg_directories:
     dependency: transitive
     description:

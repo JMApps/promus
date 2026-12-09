@@ -63,7 +63,7 @@ class PrayerTimesStepper extends StatelessWidget {
         direction: .vertical,
         showTitle: true,
         enableStepTapping: true,
-        showLoadingAnimation: false,
+        showLoadingAnimation: true,
         stepRadius: AppSpacing.large,
         finishedStepBackgroundColor: appColors.primary,
         activeStepBackgroundColor: appColors.tertiary,

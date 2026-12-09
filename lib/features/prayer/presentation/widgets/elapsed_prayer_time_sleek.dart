@@ -24,6 +24,7 @@ class ElapsedPrayerTimeSleek extends StatelessWidget {
         startAngle: 270,
         angleRange: 360,
         counterClockwise: false,
+        animationEnabled: false,
         customWidths: CustomSliderWidths(
           progressBarWidth: AppSpacing.medium,
           shadowWidth: 0,
