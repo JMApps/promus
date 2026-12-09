@@ -7,7 +7,7 @@ import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/fortress_chapter_entity.dart';
 import '../../domain/entities/fortress_supplication_entity.dart';
-import '../lists/fortress_horizontal_supplications_list.dart';
+import '../items/fortress_supplication_item.dart';
 import '../states/favorite_fortress_chapters_state.dart';
 import '../states/fortress_settings_state.dart';
 import '../widgets/fortress_chapter_header.dart';
@@ -21,13 +21,11 @@ class PageModeSupplicationsPage extends StatefulWidget {
     required this.chapter,
     required this.isFavoriteChapter,
     required this.supplications,
-    required this.hasError,
   });
 
-  final FortressChapterEntity? chapter;
+  final FortressChapterEntity chapter;
   final bool isFavoriteChapter;
-  final List<FortressSupplicationEntity>? supplications;
-  final bool hasError;
+  final List<FortressSupplicationEntity> supplications;
 
   @override
   State<PageModeSupplicationsPage> createState() => _PageModeSupplicationsPageState();
@@ -45,16 +43,17 @@ class _PageModeSupplicationsPageState extends State<PageModeSupplicationsPage> {
   @override
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
+    final mqPadding = MediaQuery.paddingOf(context).bottom;
     final chapterModel = widget.chapter;
     final supplicationsList = widget.supplications;
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
-        title: Text(chapterModel?.chapterNumber ?? ''),
+        title: Text(chapterModel.chapterNumber),
         actions: [
           IconButton.filledTonal(
             isSelected: widget.isFavoriteChapter,
-            onPressed: () => context.read<FavoriteFortressChaptersState>().toggle(widget.chapter!.chapterId),
+            onPressed: () => context.read<FavoriteFortressChaptersState>().toggle(widget.chapter.chapterId),
             tooltip: AppStrings.favorites,
             icon: const Icon(Icons.bookmark_border_rounded),
             selectedIcon: const Icon(Icons.bookmark_rounded),
@@ -71,16 +70,26 @@ class _PageModeSupplicationsPageState extends State<PageModeSupplicationsPage> {
       body: Column(
         crossAxisAlignment: .stretch,
         children: [
-          if (chapterModel != null) FortressChapterHeader(chapterTitle: chapterModel.chapterTitle),
-          if (supplicationsList != null) ...[
+          FortressChapterHeader(chapterTitle: chapterModel.chapterTitle),
+          ...[
             Expanded(
-              child: FortressHorizontalSupplicationsList(
+              child: PageView.builder(
                 controller: _pageController,
-                fortressChapterSupplications: supplicationsList,
+                itemCount: supplicationsList.length,
+                itemBuilder: (context, index) {
+                  final supplication = supplicationsList[index];
+                  return FortressSupplicationItem(
+                    supplicationModel: supplication,
+                    supplicationsLength: supplicationsList.length,
+                    index: index,
+                  );
+                },
               ),
             ),
             Padding(
-              padding: AppPaddings.withoutTopMedium,
+              padding: AppPaddings.withoutTopMedium.copyWith(
+                bottom: mqPadding,
+              ),
               child: Center(
                 child: SmoothPageIndicator(
                   controller: _pageController,
@@ -94,12 +103,7 @@ class _PageModeSupplicationsPageState extends State<PageModeSupplicationsPage> {
                 ),
               ),
             ),
-          ] else
-            Expanded(
-              child: Center(
-                child: widget.hasError ? const Text(AppStrings.errorLoadData) : const CircularProgressIndicator.adaptive(),
-              ),
-            ),
+          ],
         ],
       ),
     );

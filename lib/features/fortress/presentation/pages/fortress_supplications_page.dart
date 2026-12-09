@@ -3,6 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_constant_keys.dart';
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/database/fortress_database_helper.dart';
+import '../../../../core/theme/app_paddings.dart';
+import '../../data/repositories/fortress_supplication_repository_impl.dart';
 import '../../domain/entities/fortress_chapter_entity.dart';
 import '../../domain/entities/fortress_supplication_entity.dart';
 import '../states/favorite_fortress_chapters_state.dart';
@@ -33,47 +37,73 @@ class _FortressSupplicationsPageState extends State<FortressSupplicationsPage> {
   final _fortressSettingsBox = Hive.box(AppConstantKeys.keyFortressSettingsBox);
 
   @override
-  void initState() {
-    super.initState();
-    final state = context.read<FortressSupplicationState>();
-    if (state.cachedSupplicationsByChapter(widget.chapterId) != null) return;
-
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (!mounted) return;
-      await state.loadSupplicationsByChapter(widget.chapterId);
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final chapter = context.select<FortressChapterState, FortressChapterEntity?>(
-          (s) => s.chapterById(widget.chapterId),
-    );
-    final supplications = context.select<FortressSupplicationState, List<FortressSupplicationEntity>?>(
-          (s) => s.cachedSupplicationsByChapter(widget.chapterId),
-    );
-    // Ошибку показываем, только если данных нет и загрузка уже закончилась.
-    final hasError = context.select<FortressSupplicationState, bool>(
-          (s) => supplications == null && s.error != null && !s.isLoading,
-    );
-    final isFavorite = context.select<FavoriteFortressChaptersState, bool>(
-          (s) => s.isFavorite(widget.chapterId),
-    );
-    return ChangeNotifierProvider(
-      create: (_) => FortressSettingsState(_fortressSettingsBox),
-      child: Selector<FortressSettingsState, bool>(
-        selector: (_, s) => s.pageMode,
-        builder: (context, pageMode, _) => pageMode ? PageModeSupplicationsPage(
-          chapter: chapter!,
-          isFavoriteChapter: isFavorite,
-          supplications: supplications,
-          hasError: hasError,
-        ) : VerticalModeSupplicationsPage(
-          chapter: chapter!,
-          isFavoriteChapter: isFavorite,
-          supplications: supplications,
-          hasError: hasError,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => FortressSupplicationState(
+            FortressSupplicationRepositoryImpl(FortressDatabaseHelper.instance),
+            chapterId: widget.chapterId,
+          ),
         ),
+        ChangeNotifierProvider(
+          create: (_) => FortressSettingsState(_fortressSettingsBox),
+        ),
+      ],
+      child: Builder(
+        builder: (context) {
+          final appColors = Theme.of(context).colorScheme;
+          final chapter = context.select<FortressChapterState, FortressChapterEntity?>(
+                (s) => s.chapterById(widget.chapterId),
+          );
+          final isLoading = context.select<FortressSupplicationState, bool>(
+            (s) => s.isLoading,
+          );
+          final error = context.select<FortressSupplicationState, Object?>(
+            (s) => s.error,
+          );
+          final supplications = context.select<FortressSupplicationState, List<FortressSupplicationEntity>?>(
+                (s) => s.cachedSupplicationsByChapter(widget.chapterId),
+          );
+          final pageMode = context.select<FortressSettingsState, bool>(
+            (s) => s.pageMode,
+          );
+          final isFavorite = context.select<FavoriteFortressChaptersState, bool>(
+                (s) => s.isFavorite(widget.chapterId),
+          );
+
+          if (chapter == null) {
+            return Scaffold(
+              appBar: AppBar(title: const Text(AppStrings.titleFortress)),
+              body: const Center(child: CircularProgressIndicator.adaptive()),
+            );
+          }
+
+          return switch ((isLoading, supplications, error)) {
+            (true, _, _) || (_, null, null) => const Scaffold(
+              body: Center(child: CircularProgressIndicator.adaptive()),
+            ),
+            (_, null, final e?) => Scaffold(
+              appBar: AppBar(title: const Text(AppStrings.titleFortress)),
+              body: Padding(
+                padding: AppPaddings.medium,
+                child: Center(
+                  child: Text('$e', style: TextStyle(color: appColors.error)),
+                ),
+              ),
+            ),
+            (_, final list?, _) =>
+              pageMode ? PageModeSupplicationsPage(
+                chapter: chapter,
+                isFavoriteChapter: isFavorite,
+                supplications: list,
+              ) : VerticalModeSupplicationsPage(
+                chapter: chapter,
+                isFavoriteChapter: isFavorite,
+                supplications: list,
+              ),
+          };
+        },
       ),
     );
   }

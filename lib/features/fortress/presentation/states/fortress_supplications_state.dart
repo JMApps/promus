@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../../../../core/constants/app_strings.dart';
@@ -5,7 +7,9 @@ import '../../domain/entities/fortress_supplication_entity.dart';
 import '../../domain/repositories/fortress_supplication_repository.dart';
 
 class FortressSupplicationState extends ChangeNotifier {
-  FortressSupplicationState(this._supplicationRepository);
+  FortressSupplicationState(this._supplicationRepository, {required int chapterId}) {
+    unawaited(loadSupplicationsByChapter(chapterId));
+  }
 
   final FortressSupplicationRepository _supplicationRepository;
 
