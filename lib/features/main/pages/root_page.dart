@@ -3,18 +3,19 @@ import 'dart:io';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/core/database/city_database_helper.dart';
-import 'package:promus/core/database/fortress_database_helper.dart';
-import 'package:promus/features/main/pages/home_page.dart';
 import 'package:provider/provider.dart';
 import 'package:syncfusion_localizations/syncfusion_localizations.dart';
 
 import '../../../core/constants/app_strings.dart';
+import '../../../core/database/city_database_helper.dart';
+import '../../../core/database/fortress_database_helper.dart';
 import '../../../core/database/mushaf_database_helper.dart';
 import '../../../core/database/service/database_gate.dart';
+import '../../../core/database/service/sfq_database_helper.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../state/main_settings_state.dart';
+import 'home_page.dart';
 
 class RootPage extends StatelessWidget {
   const RootPage({super.key});
@@ -59,6 +60,7 @@ class RootPage extends StatelessWidget {
           MushafDatabaseHelper.instance,
           FortressDatabaseHelper.instance,
           CityDatabaseHelper.instance,
+          SFQDatabaseHelper.instance,
         ],
         child: const HomePage(),
       ),

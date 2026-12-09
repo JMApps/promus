@@ -14,6 +14,13 @@ class CustomChaptersList extends StatelessWidget {
     return Column(
       crossAxisAlignment: .stretch,
       children: [
+        CustomChapterCardItem(
+          icon: CupertinoIcons.book_fill,
+          title: AppStrings.sfQ,
+          chapterNumber: 000,
+          cardColor: appColors.tertiary,
+        ),
+        const SizedBox(height: AppSpacing.small),
         Row(
           children: [
             Expanded(

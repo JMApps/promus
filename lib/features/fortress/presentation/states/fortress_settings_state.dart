@@ -33,7 +33,7 @@ class FortressSettingsState extends ChangeNotifier {
 
   late bool _pageMode = _box.get(
     AppConstantKeys.keyFortressPageMode,
-    defaultValue: AppConstantValues.defaultFortressPageListMode,
+    defaultValue: AppConstantValues.defaultPageListMode,
   ) as bool;
 
   double get arabicSize => _arabicSize;

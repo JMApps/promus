@@ -6,6 +6,7 @@ class TableNames {
   static const String fortressDatabaseName = 'fortress_of_the_muslim.db';
   static const String cityDatabaseName = 'cities_database.db';
   static const String customCityDatabaseName = 'custom_cities_database.db';
+  static const String sFQDatabaseName = 'sfq_database.db';
 
   static const String tableOfSurahs = 'Table_of_surah';
   static const String tableOfJuz = 'Table_of_juz';
@@ -23,4 +24,6 @@ class TableNames {
   static const String tableOfFortressFootnotes = 'Table_of_footnotes';
 
   static const String tableOfCityCoordinates = 'Table_of_cities_coordinates';
+
+  static const String tableOfSFQ = 'Table_of_SFQ';
 }

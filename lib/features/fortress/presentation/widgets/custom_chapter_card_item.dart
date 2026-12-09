@@ -38,11 +38,18 @@ class CustomChapterCardItem extends StatelessWidget {
       child: InkWell(
         borderRadius: AppRadius.medium,
         onTap: () async {
-          await Navigator.pushNamed(
-            context,
-            NamesRouter.fortressSupplicationsPage,
-            arguments: chapterNumber,
-          );
+          if (chapterNumber != 000) {
+            await Navigator.pushNamed(
+              context,
+              NamesRouter.fortressSupplicationsPage,
+              arguments: chapterNumber,
+            );
+          } else {
+            await Navigator.pushNamed(
+              context,
+              NamesRouter.sfQPage,
+            );
+          }
         },
         child: Padding(
           padding: AppPaddings.small,

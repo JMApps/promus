@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/features/fortress/presentation/widgets/fortress_settings_button.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -12,6 +11,7 @@ import '../lists/fortress_horizontal_supplications_list.dart';
 import '../states/favorite_fortress_chapters_state.dart';
 import '../states/fortress_settings_state.dart';
 import '../widgets/fortress_chapter_header.dart';
+import '../widgets/fortress_settings_button.dart';
 
 /// Мольбы главы постранично. Только отображение: данные приходят
 /// из FortressSupplicationsPage.
@@ -89,7 +89,7 @@ class _PageModeSupplicationsPageState extends State<PageModeSupplicationsPage> {
                     maxVisibleDots: 5,
                     activeDotColor: appColors.primary,
                     dotHeight: AppSpacing.medium,
-                    dotWidth: AppSpacing.medium,
+                    dotWidth: AppSpacing.small,
                   ),
                 ),
               ),

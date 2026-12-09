@@ -18,6 +18,7 @@ class AppConstantValues {
   static const int counter1000Value = 1000;
 
   static const bool defaultShowTranscription = true;
+  static const bool defaultShowTranslation = true;
 
-  static const bool defaultFortressPageListMode = false;
+  static const bool defaultPageListMode = false;
 }

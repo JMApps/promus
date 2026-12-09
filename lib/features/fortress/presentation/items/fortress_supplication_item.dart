@@ -31,7 +31,6 @@ class FortressSupplicationItem extends StatelessWidget {
     return Card(
       margin: AppPaddings.withoutTopSmallBottomMedium,
       color: appColors.surface,
-      elevation: 3,
       clipBehavior: .antiAlias,
       child: Center(
         child: SingleChildScrollView(

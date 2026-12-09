@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/constants/app_constant_values.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_shapes.dart';
@@ -55,9 +56,9 @@ class MushafSettingsSheet extends StatelessWidget {
           Slider(
             padding: AppPaddings.hrSmall,
             value: settings.arabicSize,
-            min: MushafSettingsState.minArabicSize,
-            max: MushafSettingsState.maxArabicSize,
-            divisions: (MushafSettingsState.maxArabicSize - MushafSettingsState.minArabicSize).round(),
+            min: AppConstantValues.minArabicSize,
+            max: AppConstantValues.maxArabicSize,
+            divisions: (AppConstantValues.maxArabicSize - AppConstantValues.minArabicSize).round(),
             onChanged: settings.setArabicSize,
           ),
           const Divider(height: 0),
@@ -83,9 +84,9 @@ class MushafSettingsSheet extends StatelessWidget {
           Slider(
             padding: AppPaddings.hrSmall,
             value: settings.translationSize,
-            min: MushafSettingsState.minTranslationSize,
-            max: MushafSettingsState.maxTranslationSize,
-            divisions: (MushafSettingsState.maxTranslationSize - MushafSettingsState.minTranslationSize).round(),
+            min: AppConstantValues.minTranslationSize,
+            max: AppConstantValues.maxTranslationSize,
+            divisions: (AppConstantValues.maxTranslationSize - AppConstantValues.minTranslationSize).round(),
             onChanged: settings.showTranslation ? settings.setTranslationSize : null,
           ),
           const Divider(height: 0),

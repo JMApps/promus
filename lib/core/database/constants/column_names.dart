@@ -35,6 +35,7 @@ class ColumnNames {
   static const String lastWordId = 'last_word_id';
   static const String isCentered = 'is_centered';
   static const String ayahRuKuliev = 'ayah_ru_kuliev';
+  static const String ayahSource = 'ayah_source';
 
   static const String location = 'location';
   static const String wordNumber = 'word_number';

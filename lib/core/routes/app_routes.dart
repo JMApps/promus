@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/fortress/presentation/pages/fortress_supplications_page.dart';
+import '../../features/fortress/presentation/pages/sfq_page.dart';
 import '../../features/main/pages/main_notifications_page.dart';
 import '../../features/main/pages/main_settings_page.dart';
 import '../../features/prayer/presentation/pages/monthly_prayers_page.dart';
@@ -52,6 +53,9 @@ class AppRoutes {
     },
     NamesRouter.monthlyPrayersPage: (context, args) {
       return const MonthlyPrayersPage();
+    },
+    NamesRouter.sfQPage: (context, args) {
+      return const SFQPage();
     },
   };
 }
