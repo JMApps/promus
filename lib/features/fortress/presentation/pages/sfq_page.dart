@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_constant_keys.dart';
 import '../../../../core/constants/app_strings.dart';
-import '../../../../core/database/service/sfq_database_helper.dart';
+import '../../../../core/database/sfq_database_helper.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../../quran/reader/states/mushaf_settings_state.dart';
 import '../../data/repositories/sfq_repository_impl.dart';

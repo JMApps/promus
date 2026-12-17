@@ -65,4 +65,12 @@ class ColumnNames {
   static const String iso = 'iso3';
   static const String latitude = 'latitude';
   static const String longitude = 'longitude';
+
+  static const String contentNumber = 'content_number';
+  static const String contentTitle = 'content_title';
+  static const String content = 'content';
+  static const String nameArabic = 'name_arabic';
+  static const String clarificationTitle = 'clarification_title';
+  static const String clarificationContent = 'clarification_content';
+  static const String sortedBy = 'corted_by';
 }

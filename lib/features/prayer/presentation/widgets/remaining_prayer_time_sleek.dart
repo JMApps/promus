@@ -24,6 +24,7 @@ class RemainingPrayerTimeSleek extends StatelessWidget {
         startAngle: 270,
         angleRange: 360,
         counterClockwise: true,
+        animationEnabled: false,
         customWidths: CustomSliderWidths(
           progressBarWidth: AppSpacing.medium,
           shadowWidth: 0,

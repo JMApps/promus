@@ -5,6 +5,7 @@ import '../../../../core/constants/icon_paths.dart';
 import '../../../../core/routes/names_router.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../main/lists/main_gallery_list.dart';
 import '../lists/week_days_row.dart';
 import '../widgets/adhkar_reminder_section.dart';
 import '../widgets/days_to_holidays.dart';
@@ -102,6 +103,8 @@ class MainPrayerPage extends StatelessWidget {
             NextEventCountdownCard(),
             SizedBox(height: AppSpacing.medium),
             DaysToHolidays(),
+            SizedBox(height: AppSpacing.medium),
+            MainGalleryList(),
             SizedBox(height: AppSpacing.medium * 1.85),
           ],
         ),

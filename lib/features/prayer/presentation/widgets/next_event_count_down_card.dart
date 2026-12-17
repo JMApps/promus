@@ -111,12 +111,15 @@ class NextEventCountdownCard extends StatelessWidget {
                   for (var i = 0; i < eventLabels.length; i++)
                     Expanded(
                       child: Column(
-                        spacing: 6,
+                        spacing: AppSpacing.small,
                         children: [
-                          Icon(
-                            eventIcons[i],
-                            size: 22.0,
-                            color: i == current ? appColors.tertiary : i < current ? appColors.primary : mutedColor.withValues(alpha: 0.4),
+                          Tooltip(
+                            message: '${eventLabels[i]}\n${context.read<PrayerState>().nightTimelineTimes[i]}',
+                            textAlign: .center,
+                            child: Icon(
+                              eventIcons[i],
+                              color: i == current ? appColors.tertiary : i < current ? appColors.primary : mutedColor.withValues(alpha: 0.4),
+                            ),
                           ),
                           LinearProgressIndicator(
                             value: (progress * eventLabels.length - i).clamp(0.0, 1.0),

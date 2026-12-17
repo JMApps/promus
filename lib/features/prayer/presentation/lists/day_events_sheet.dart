@@ -28,7 +28,6 @@ class DayEventsSheet extends StatelessWidget {
       shouldRebuild: (a, b) => a.$1 != b.$1 || !listEquals(a.$2, b.$2),
       builder: (context, data, _) {
         final (current, times) = data;
-
         return ListView.separated(
           padding: .only(
             left: AppSpacing.small,

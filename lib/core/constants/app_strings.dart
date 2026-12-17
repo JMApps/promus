@@ -7,14 +7,14 @@ class AppStrings {
   /*
   # сначала поднять version в pubspec.yaml
   git add -A
-  git commit -m "Новая версия 1.1.0"
-  git tag v1.1.0
+  git commit -m "Новая версия 1.1.1"
+  git tag v1.1.1
   git push origin main
-  git push origin v1.1.0
+  git push origin v1.1.1
    */
 
   static const String appName = 'ПроМус';
-  static const String appVersion = 'v. 1.0.9';
+  static const String appVersion = 'v. 1.1.1';
   static const String appSlogan = 'Посвящается Обладателю величия и Почитаемому';
   static const String licenses = 'Лицензии';
   static const String pro = 'Про';
@@ -272,6 +272,12 @@ class AppStrings {
     '33',
     '100',
     '1000',
+  ];
+
+  static const List<String> galleryLabels = [
+    'Имена\nАллаха',
+    'Мольбы\nиз Корана',
+    'Жемчужины\nТарифи',
   ];
 
   static const nightTimelineLabels = [

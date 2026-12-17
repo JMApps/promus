@@ -21,14 +21,11 @@ class ReaderBottomBar extends StatefulWidget {
 }
 
 class _ReaderBottomBarState extends State<ReaderBottomBar> {
-  double? _dragValue;
-
   @override
   Widget build(BuildContext context) {
     final showBar = context.select<ReaderAppBarState, bool>((s) => s.showAppBar);
-    final page = context.select<MushafPageNumberState, int>((s) => s.pageNumber);
+    final currentPage = context.select<MushafPageNumberState, int>((s) => s.pageNumber);
     final appColors = Theme.of(context).colorScheme;
-    final value = _dragValue ?? page.toDouble();
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return AnimatedSlide(
@@ -44,7 +41,7 @@ class _ReaderBottomBarState extends State<ReaderBottomBar> {
             elevation: 0,
             shape: AppShapes.medium,
             child: Padding(
-              padding: AppPaddings.withoutBottomMedium,
+              padding: AppPaddings.medium,
               child: Column(
                 mainAxisSize: .min,
                 children: [
@@ -60,21 +57,26 @@ class _ReaderBottomBarState extends State<ReaderBottomBar> {
                     child: Directionality(
                       textDirection: .rtl,
                       child: Slider(
-                        padding: .only(left: AppSpacing.large, bottom: bottomInset, right: AppSpacing.large),
+                        padding: .only(
+                          left: AppSpacing.medium,
+                          bottom: bottomInset,
+                          right: AppSpacing.medium,
+                        ),
                         showValueIndicator: .alwaysVisible,
-                        value: value,
-                        label: '${value.round()}',
+                        value: currentPage.toDouble(),
+                        label: '${currentPage.round()}',
                         min: 1,
                         max: AppConstantValues.totalMushafPageCount.toDouble(),
                         divisions: AppConstantValues.totalMushafPageCount - 1,
-                        onChanged: (v) => setState(() => _dragValue = v),
+                        onChanged: (v) => {
+                          context.read<MushafPageNumberState>().setPageNumber(v.round()),
+                        },
                         onChangeEnd: (v) {
                           final target = v.round();
                           context.read<MushafPageNumberState>().setPageNumber(target);
                           if (widget.pageController.hasClients) {
                             widget.pageController.jumpToPage(target - 1);
                           }
-                          setState(() => _dragValue = null);
                         },
                       ),
                     ),

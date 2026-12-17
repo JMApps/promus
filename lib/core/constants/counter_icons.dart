@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 abstract final class CounterIcons {
-  static const defaultKey = 'touch_app';
+  static const defaultKey = 'fingerprint';
 
   static const Map<String, IconData> all = {
     'fingerprint': Icons.fingerprint_rounded,

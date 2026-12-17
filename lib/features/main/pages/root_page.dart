@@ -10,8 +10,9 @@ import '../../../core/constants/app_strings.dart';
 import '../../../core/database/city_database_helper.dart';
 import '../../../core/database/fortress_database_helper.dart';
 import '../../../core/database/mushaf_database_helper.dart';
+import '../../../core/database/names_of_database_helper.dart';
 import '../../../core/database/service/database_gate.dart';
-import '../../../core/database/service/sfq_database_helper.dart';
+import '../../../core/database/sfq_database_helper.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../state/main_settings_state.dart';
@@ -61,6 +62,7 @@ class RootPage extends StatelessWidget {
           FortressDatabaseHelper.instance,
           CityDatabaseHelper.instance,
           SFQDatabaseHelper.instance,
+          NamesOfDatabaseHelper.instance,
         ],
         child: const HomePage(),
       ),

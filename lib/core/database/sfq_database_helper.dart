@@ -1,5 +1,5 @@
-import '../constants/table_names.dart';
-import 'asset_database.dart';
+import 'constants/table_names.dart';
+import 'service/asset_database.dart';
 
 class SFQDatabaseHelper extends AssetDatabase {
   SFQDatabaseHelper._() : super(

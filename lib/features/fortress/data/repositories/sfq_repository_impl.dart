@@ -1,6 +1,6 @@
 import '../../../../core/database/constants/column_names.dart';
 import '../../../../core/database/constants/table_names.dart';
-import '../../../../core/database/service/sfq_database_helper.dart';
+import '../../../../core/database/sfq_database_helper.dart';
 import '../../domain/entities/sfq_entity.dart';
 import '../../domain/repositories/sfq_repository.dart';
 import '../mappers/sfq_mapper.dart';
