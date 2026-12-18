@@ -57,6 +57,7 @@ class _ReaderBottomBarState extends State<ReaderBottomBar> {
                     child: Directionality(
                       textDirection: .rtl,
                       child: Slider(
+                        allowedInteraction: .slideThumb,
                         padding: .only(
                           left: AppSpacing.medium,
                           bottom: bottomInset,
