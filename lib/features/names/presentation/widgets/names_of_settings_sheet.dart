@@ -28,7 +28,7 @@ class NamesOfSettingsSheet extends StatelessWidget {
             children: [
               const Expanded(
                 child: Text(
-                  AppStrings.translationTextSize,
+                  AppStrings.textSize,
                   style: AppTextStyles.medium,
                 ),
               ),

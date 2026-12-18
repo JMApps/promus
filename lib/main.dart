@@ -80,6 +80,7 @@ void main() async {
     Hive.openBox(AppConstantKeys.keyFortressSettingsBox),
     Hive.openBox(AppConstantKeys.keyMainCounterBox),
     Hive.openBox(AppConstantKeys.keyNamesOfSettingsBox),
+    Hive.openBox(AppConstantKeys.keyGemsSettingsBox),
   ]);
 
   final mainNotificationsBox = Hive.box(NotificationKeys.keyMainNotificationsBox);

@@ -73,4 +73,6 @@ class ColumnNames {
   static const String clarificationTitle = 'clarification_title';
   static const String clarificationContent = 'clarification_content';
   static const String sortedBy = 'sorted_by';
+
+  static const String citation = 'citation';
 }

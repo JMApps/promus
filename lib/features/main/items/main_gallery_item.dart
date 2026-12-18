@@ -37,7 +37,7 @@ class MainGalleryItem extends StatelessWidget {
               borderRadius: AppRadius.medium,
               side: BorderSide(
                 color: appColors.primary,
-                width: 1.5,
+                width: .75,
               ),
             ),
           ),
@@ -49,7 +49,7 @@ class MainGalleryItem extends StatelessWidget {
                   borderRadius: const .all(.circular(11)),
                   side: BorderSide(
                     color: appColors.primary.withValues(alpha: 0.6),
-                    width: 0.8,
+                    width: 0.35,
                   ),
                 ),
               ),

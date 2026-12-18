@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/fortress/presentation/pages/fortress_supplications_page.dart';
 import '../../features/fortress/presentation/pages/sfq_page.dart';
+import '../../features/gems/presentation/pages/gems_page.dart';
 import '../../features/main/pages/main_notifications_page.dart';
 import '../../features/main/pages/main_settings_page.dart';
 import '../../features/names/presentation/pages/names_of_page.dart';
@@ -60,6 +61,9 @@ class AppRoutes {
     },
     NamesRouter.sfQPage: (context, args) {
       return const SFQPage();
+    },
+    NamesRouter.gemsPage: (context, args) {
+      return const GemsPage();
     },
   };
 }

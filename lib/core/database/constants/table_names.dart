@@ -8,6 +8,7 @@ class TableNames {
   static const String customCityDatabaseName = 'custom_cities_database.db';
   static const String sFQDatabaseName = 'sfq_database.db';
   static const String namesOfDatabaseName = 'names_of.db';
+  static const String gemsDatabaseName = 'gems_database.db';
 
   static const String tableOfSurahs = 'Table_of_surah';
   static const String tableOfJuz = 'Table_of_juz';
@@ -32,4 +33,6 @@ class TableNames {
   static const String tableOfAyahs = 'Table_of_ayahs';
   static const String tableOfClarifications = 'Table_of_clarifications';
   static const String tableOfContents = 'Table_of_contents';
+
+  static const String tableOfGems = 'Table_of_gems';
 }

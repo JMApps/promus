@@ -27,6 +27,7 @@ class AppStrings {
   static const String sfQ = 'Мольбы из Корана';
   static const String namesOf = 'Имена Аллаха';
   static const String gemsTarifi = 'Жемчужины Тарифи';
+  static const String tarifi = 'Шейх \'Абду-ль-\'Азиз ат-Тарифи';
   static const vibrateEvery = 'Вибрировать каждые';
   static const vibrateEveryHint = 'Работает, даже если вибрация при нажатии выключена';
 
@@ -48,6 +49,7 @@ class AppStrings {
   static const String close = 'Закрыть';
 
   static const String searchByChapters = 'Поиск по главам';
+  static const String searchByCitations = 'Поиск по цитатам';
   static const String startSearch = 'Начните поиск';
   static const String searchAyahs = 'Поиск аятов';
   static const String strShort = 'Стр.';
@@ -165,6 +167,7 @@ class AppStrings {
   static const String showTranscription = 'Показывать транскрипицю';
   static const String arabicTextSize = 'Размер арабского текста';
   static const String translationTextSize = 'Размер перевода';
+  static const String textSize = 'Размер текста';
   static const String nextEvent = 'Следующее событие';
   static const nowLabel = 'Сейчас';
   static const String favorites = 'Избранное';

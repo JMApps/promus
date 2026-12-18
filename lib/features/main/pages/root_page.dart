@@ -9,6 +9,7 @@ import 'package:syncfusion_localizations/syncfusion_localizations.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/database/city_database_helper.dart';
 import '../../../core/database/fortress_database_helper.dart';
+import '../../../core/database/gems_database_helper.dart';
 import '../../../core/database/mushaf_database_helper.dart';
 import '../../../core/database/names_of_database_helper.dart';
 import '../../../core/database/service/database_gate.dart';
@@ -63,6 +64,7 @@ class RootPage extends StatelessWidget {
           CityDatabaseHelper.instance,
           SFQDatabaseHelper.instance,
           NamesOfDatabaseHelper.instance,
+          GemsDatabaseHelper.instance,
         ],
         child: const HomePage(),
       ),
