@@ -64,6 +64,18 @@ class NamesOfState extends ChangeNotifier {
     notifyListeners();
   }
 
+  late int _lastNamesOfPage = _settingsBox.get(
+    AppConstantKeys.keyNamesOfLastPage,
+    defaultValue: 0,
+  );
+
+  int get lastNamesOfPage => _lastNamesOfPage;
+
+  void setLastPage(int page) {
+    _lastNamesOfPage = page;
+    unawaited(_settingsBox.put(AppConstantKeys.keyNamesOfLastPage, _lastNamesOfPage));
+  }
+
   Future<void> _loadAll() async {
     try {
       final (names, clarifications, contents) = await (

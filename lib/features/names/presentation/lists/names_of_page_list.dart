@@ -12,15 +12,32 @@ import '../widgets/names_of_view_data.dart';
 import 'names_of_ayahs_list.dart';
 import 'names_of_list.dart';
 
-class NamesOfPageList extends StatelessWidget {
+class NamesOfPageList extends StatefulWidget {
   const NamesOfPageList({
     super.key,
-    required this.pageController,
     required this.data,
   });
 
-  final PageController pageController;
   final NamesOfViewData data;
+
+  @override
+  State<NamesOfPageList> createState() => _NamesOfPageListState();
+}
+
+class _NamesOfPageListState extends State<NamesOfPageList> {
+  late final PageController _pageController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(initialPage: widget.data.lastNamesOfPage);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,13 +48,14 @@ class NamesOfPageList extends StatelessWidget {
       children: [
         Expanded(
           child: PageView.builder(
-            controller: pageController,
-            itemCount: data.names.length,
+            controller: _pageController,
+            itemCount: widget.data.names.length,
             itemBuilder: (context, index) {
-              final clarification = data.clarifications[index];
+              final clarification = widget.data.clarifications[index];
               final clarificationId = clarification.clarificationId;
-              final namesByClarification = data.names[clarificationId]!;
-              final ayahsByClarification = data.ayahs[clarificationId] ?? const [];
+              final namesByClarification = widget.data.names[clarificationId]!;
+              final ayahsByClarification =
+                  widget.data.ayahs[clarificationId] ?? const [];
               return SingleChildScrollView(
                 padding: AppPaddings.withoutTopSmall,
                 child: Column(
@@ -68,6 +86,9 @@ class NamesOfPageList extends StatelessWidget {
                 ),
               );
             },
+            onPageChanged: (int page) {
+              context.read<NamesOfState>().setLastPage(page);
+            },
           ),
         ),
         Padding(
@@ -76,8 +97,8 @@ class NamesOfPageList extends StatelessWidget {
           ),
           child: Center(
             child: SmoothPageIndicator(
-              controller: pageController,
-              count: data.clarifications.length,
+              controller: _pageController,
+              count: widget.data.clarifications.length,
               effect: ScrollingDotsEffect(
                 maxVisibleDots: 5,
                 activeDotColor: appColors.primary,

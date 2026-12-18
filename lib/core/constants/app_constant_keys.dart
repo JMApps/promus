@@ -39,6 +39,7 @@ class AppConstantKeys {
   static const String keyFavoriteMushafPages = 'key_favorite_mushaf_pages';
 
   static const String keyNamesOfTextSize = 'key_names_of_text_size';
+  static const String keyNamesOfLastPage = 'key_names_of_last_page';
   static const String keyGemTextSize = 'key_gem_text_size';
   static const String keyGemPageMode = 'key_gem_page_mode';
   static const String keyGemLastPage = 'key_gem_last_page';

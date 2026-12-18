@@ -9,4 +9,5 @@ typedef NamesOfViewData = ({
   Map<int, List<NameOfEntity>> names,
   Map<int, List<NameOfAyahEntity>> ayahs,
   List<NameOfClarificationEntity> clarifications,
+  int lastNamesOfPage,
 });

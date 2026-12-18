@@ -22,13 +22,6 @@ class NamesOfPage extends StatefulWidget {
 
 class _NamesOfPageState extends State<NamesOfPage> {
   final Box _namesOfSettingsBox = Hive.box(AppConstantKeys.keyNamesOfSettingsBox);
-  final PageController _pageController = PageController();
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +38,7 @@ class _NamesOfPageState extends State<NamesOfPage> {
           names: state.namesByClarification,
           ayahs: state.ayahsByClarification,
           clarifications: state.clarifications,
+          lastNamesOfPage: state.lastNamesOfPage,
         ),
         builder: (context, data, _) {
           if (data.isLoading) {
@@ -89,10 +83,8 @@ class _NamesOfPageState extends State<NamesOfPage> {
                 Builder(
                   builder: (buttonContext) => IconButton.filledTonal(
                     onPressed: () async {
-                      // Номер страницы берём в момент нажатия.
-                      final index = _pageController.hasClients ? (_pageController.page?.round() ?? 0) : 0;
 
-                      final clarification = data.clarifications[index];
+                      final clarification = data.clarifications[context.read<NamesOfState>().lastNamesOfPage];
                       final clarificationId = clarification.clarificationId;
                       final ayahs = data.ayahs[clarificationId] ?? const [];
                       final names = data.names[clarificationId]!;
@@ -104,7 +96,7 @@ class _NamesOfPageState extends State<NamesOfPage> {
                           [n.nameArabic, n.nameTranscription, n.nameTranslation].map((s) => s.trim()).where((s) => s.isNotEmpty).join('\n'),
                         for (final a in ayahs)
                           [a.ayahArabic, a.ayahTranslation, a.ayahSource].map((s) => s.trim()).where((s) => s.isNotEmpty).join('\n'),
-                        if (clarificationText.isNotEmpty) clarificationText,
+                        clarificationText,
                       ].join('\n\n');
 
                       final box = buttonContext.findRenderObject() as RenderBox?;
@@ -140,7 +132,6 @@ class _NamesOfPageState extends State<NamesOfPage> {
               ],
             ),
             body: NamesOfPageList(
-              pageController: _pageController,
               data: data,
             ),
           );
