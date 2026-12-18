@@ -46,6 +46,7 @@ class GemsList extends StatelessWidget {
                           ),
                         );
                       },
+                      tooltip: AppStrings.searchByCitations,
                       icon: const Icon(Icons.search),
                     );
                   },
@@ -54,6 +55,7 @@ class GemsList extends StatelessWidget {
                   onPressed: () {
                     context.read<GemsState>().changePageMode();
                   },
+                  tooltip: AppStrings.listMode,
                   icon: const Icon(Icons.swap_horizontal_circle_rounded),
                 ),
                 const GemSettingsButton(),

@@ -57,6 +57,7 @@ class _SFQListPageState extends State<SFQListPage> {
                   onPressed: () {
                     context.read<MushafSettingsState>().changePageMode();
                   },
+                  tooltip: AppStrings.listMode,
                   icon: const Icon(Icons.swap_horizontal_circle_rounded),
                 ),
                 const MushafSettingsButton(),

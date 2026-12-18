@@ -54,6 +54,7 @@ class _GemsPageListState extends State<GemsPageList> {
             onPressed: () {
               context.read<GemsState>().changePageMode();
             },
+            tooltip: AppStrings.pageMode,
             icon: const Icon(Icons.swap_vertical_circle_rounded),
           ),
           const GemSettingsButton(),

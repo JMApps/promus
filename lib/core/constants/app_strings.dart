@@ -162,6 +162,8 @@ class AppStrings {
   static const String tomorrowWhiteDays = 'Завтра начинаются белые дни: 13-14-15';
   static const String notificationsEndingSoon = 'Уведомления скоро закончатся';
   static const String openAppToExtendNotifications = 'Откройте приложение, чтобы перепланировались уведомления для молитв.';
+  static const String listMode = 'Режим списка';
+  static const String pageMode = 'Режим страниц';
 
   static const String showTranslation = 'Показывать перевод';
   static const String showTranscription = 'Показывать транскрипицю';
