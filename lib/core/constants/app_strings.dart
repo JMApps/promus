@@ -7,14 +7,14 @@ class AppStrings {
   /*
   # сначала поднять version в pubspec.yaml
   git add -A
-  git commit -m "Новая версия 1.1.1"
-  git tag v1.1.1
+  git commit -m "Новая версия 1.1.2"
+  git tag v1.1.2
   git push origin main
-  git push origin v1.1.1
+  git push origin v1.1.2
    */
 
   static const String appName = 'ПроМус';
-  static const String appVersion = 'v. 1.1.1';
+  static const String appVersion = 'v. 1.1.2';
   static const String appSlogan = 'Посвящается Обладателю величия и Почитаемому';
   static const String licenses = 'Лицензии';
   static const String pro = 'Про';
