@@ -17,6 +17,7 @@ extension MushafPageMapper on MushafPageModel {
       glyph: glyph,
       word: word,
       ayahId: ayahId,
+      tafseerKey: tafseerKey,
       arabicAyah: arabicAyah,
       translation: translation,
     );

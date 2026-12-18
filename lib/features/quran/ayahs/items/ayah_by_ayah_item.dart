@@ -7,6 +7,7 @@ import '../../../../../core/theme/app_radius.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/mushaf_page_entity.dart';
 import '../../reader/states/mushaf_settings_state.dart';
+import '../../tafseer/presentation/widgets/tafseer_button.dart';
 import '../widgets/ayah_item_option.dart';
 
 class AyahByAyahItem extends StatelessWidget {
@@ -58,15 +59,26 @@ class AyahByAyahItem extends StatelessWidget {
           child: Column(
             crossAxisAlignment: .start,
             children: [
-              Container(
-                width: 65,
-                padding: AppPaddings.small,
-                alignment: .center,
-                decoration: BoxDecoration(
-                  color: appColors.secondaryContainer.withAlpha(155),
-                  borderRadius: AppRadius.small,
-                ),
-                child: Text(verseKey),
+              Row(
+                children: [
+                  Container(
+                    width: 65,
+                    padding: AppPaddings.small,
+                    alignment: .center,
+                    decoration: BoxDecoration(
+                      color: appColors.secondaryContainer.withAlpha(155),
+                      borderRadius: AppRadius.small,
+                    ),
+                    child: Text(verseKey),
+                  ),
+                  if (row.tafseerKey != null) ...[
+                    const SizedBox(width: AppSpacing.medium),
+                    TafseerButton(
+                      tafseerKey: row.tafseerKey!,
+                      verseKey: verseKey,
+                    ),
+                  ],
+                ],
               ),
               if (row.arabicAyah != null && row.arabicAyah!.isNotEmpty) ...[
                 const SizedBox(height: AppSpacing.medium),

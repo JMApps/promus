@@ -5,7 +5,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/citation_entity.dart';
 import '../items/gem_item.dart';
-import '../states/gems_state.dart';
+import '../state/gems_state.dart';
 import '../widgets/gem_settings_button.dart';
 import '../widgets/search_gems_delegate.dart';
 

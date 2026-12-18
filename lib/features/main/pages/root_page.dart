@@ -14,6 +14,7 @@ import '../../../core/database/mushaf_database_helper.dart';
 import '../../../core/database/names_of_database_helper.dart';
 import '../../../core/database/service/database_gate.dart';
 import '../../../core/database/sfq_database_helper.dart';
+import '../../../core/database/tafseer_database_helper.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../state/main_settings_state.dart';
@@ -65,6 +66,7 @@ class RootPage extends StatelessWidget {
           SFQDatabaseHelper.instance,
           NamesOfDatabaseHelper.instance,
           GemsDatabaseHelper.instance,
+          TafseerDatabaseHelper.instance,
         ],
         child: const HomePage(),
       ),

@@ -4,7 +4,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/citation_entity.dart';
 import '../lists/search_gems_list.dart';
-import '../states/gems_state.dart';
+import '../state/gems_state.dart';
 
 class SearchGemsDelegate extends SearchDelegate<void> {
   SearchGemsDelegate({required this.gemsState}) : super(

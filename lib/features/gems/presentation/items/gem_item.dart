@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/constants/font_families.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../domain/entities/citation_entity.dart';
-import '../states/gems_state.dart';
+import '../state/gems_state.dart';
 import '../widgets/gem_option_card.dart';
 
 class GemItem extends StatelessWidget {

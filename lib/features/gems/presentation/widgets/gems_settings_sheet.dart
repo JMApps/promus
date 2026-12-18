@@ -6,7 +6,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
-import '../states/gems_state.dart';
+import '../state/gems_state.dart';
 
 /// Шторка настроек чтения цитат.
 class GemsSettingsSheet extends StatelessWidget {

@@ -16,6 +16,7 @@ class MushafPageEntity extends Equatable {
   final String? glyph;
   final String? word;
   final int? ayahId;
+  final String? tafseerKey;
   final String? arabicAyah;
   final String? translation;
 
@@ -33,6 +34,7 @@ class MushafPageEntity extends Equatable {
     this.glyph,
     this.word,
     this.ayahId,
+    this.tafseerKey,
     this.arabicAyah,
     this.translation,
   });
@@ -52,6 +54,7 @@ class MushafPageEntity extends Equatable {
     glyph,
     word,
     ayahId,
+    tafseerKey,
     arabicAyah,
     translation,
   ];

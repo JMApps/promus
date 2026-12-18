@@ -5,7 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_constant_keys.dart';
+import '../../../../core/database/tafseer_database_helper.dart';
 import '../../ayahs/states/ayah_flash_state.dart';
+import '../../tafseer/data/repositories/tafseer_repository_impl.dart';
+import '../../tafseer/presentation/state/tafseer_state.dart';
 import '../lists/reader_page_list.dart';
 import '../states/mushaf_settings_state.dart';
 import '../states/reader_app_bar_state.dart';
@@ -54,6 +57,11 @@ class _MushafReaderPageState extends State<MushafReaderPage> {
         ),
         ChangeNotifierProvider(
           create: (_) => MushafSettingsState(mushafSettingsBox),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => TafseerState(
+            TafseerRepositoryImpl(TafseerDatabaseHelper.instance),
+          ),
         ),
       ],
       child: Scaffold(

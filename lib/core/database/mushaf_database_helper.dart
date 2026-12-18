@@ -5,7 +5,7 @@ class MushafDatabaseHelper extends AssetDatabase {
   MushafDatabaseHelper._() : super(
     assetPath: '${TableNames.databasesPath}${TableNames.mushafDatabaseName}',
     fileName: TableNames.mushafDatabaseName,
-    version: 1,
+    version: 2,
   );
 
   static final MushafDatabaseHelper instance = MushafDatabaseHelper._();

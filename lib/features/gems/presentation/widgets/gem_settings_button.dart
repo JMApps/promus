@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
-import '../states/gems_state.dart';
+import '../state/gems_state.dart';
 import 'gems_settings_sheet.dart';
 
 class GemSettingsButton extends StatelessWidget {

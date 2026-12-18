@@ -67,6 +67,8 @@ class AppStrings {
   static const String juz = 'джуз';
   static const String searchIsEmpty = 'По вашему запросу ничего не найдено';
   static const String errorLoadData = 'Ошибка загрузки данных';
+  static const String tafseerNotFound = 'Тафсир не найден';
+  static const String tafseerLoadError = 'Не удалось загрузить тафсир';
   static const String reset = 'Сброс';
   static const String vibration = 'Вибрация';
   static const String showCountLabel = 'Показать количество';

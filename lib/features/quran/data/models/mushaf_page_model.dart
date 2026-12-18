@@ -15,6 +15,7 @@ class MushafPageModel {
   final String? glyph;
   final String? word;
   final int? ayahId;
+  final String? tafseerKey;
   final String? arabicAyah;
   final String? translation;
 
@@ -32,6 +33,7 @@ class MushafPageModel {
     this.glyph,
     this.word,
     this.ayahId,
+    this.tafseerKey,
     this.arabicAyah,
     this.translation,
   });
@@ -51,6 +53,7 @@ class MushafPageModel {
       glyph: map[ColumnNames.glyph] as String?,
       word: map[ColumnNames.word] as String?,
       ayahId: map[ColumnNames.ayahId] as int?,
+      tafseerKey: map[ColumnNames.tafseerKey] as String?,
       arabicAyah: map['arabic_ayah'] as String?,
       translation: map['translation'] as String?,
     );

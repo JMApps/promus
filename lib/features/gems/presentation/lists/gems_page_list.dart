@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/features/gems/presentation/widgets/gem_settings_button.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -10,7 +9,8 @@ import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/citation_entity.dart';
 import '../items/gem_item.dart';
-import '../states/gems_state.dart';
+import '../state/gems_state.dart';
+import '../widgets/gem_settings_button.dart';
 
 class GemsPageList extends StatefulWidget {
   const GemsPageList({

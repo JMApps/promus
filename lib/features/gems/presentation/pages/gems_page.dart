@@ -8,7 +8,7 @@ import '../../../../core/database/gems_database_helper.dart';
 import '../../data/repositories/citation_repository_impl.dart';
 import '../lists/gems_list.dart';
 import '../lists/gems_page_list.dart';
-import '../states/gems_state.dart';
+import '../state/gems_state.dart';
 import '../widgets/gems_view_data.dart';
 
 class GemsPage extends StatefulWidget {

@@ -37,7 +37,13 @@ class ColumnNames {
   static const String ayahRuKuliev = 'ayah_ru_kuliev';
   static const String ayahSource = 'ayah_source';
 
-  static const String location = 'location';
+  static const String tafseerId = 'tafseer_id';
+  static const String ayahKey = 'ayah_key';
+  static const String fromAyah = 'from_ayah';
+  static const String tafseer = 'tafseer';
+  static const String tafseerKey = 'tafseer_key';
+
+
   static const String wordNumber = 'word_number';
   static const String glyph = 'glyph';
   static const String word = 'word';

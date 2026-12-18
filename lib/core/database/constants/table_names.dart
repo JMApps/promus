@@ -9,6 +9,7 @@ class TableNames {
   static const String sFQDatabaseName = 'sfq_database.db';
   static const String namesOfDatabaseName = 'names_of.db';
   static const String gemsDatabaseName = 'gems_database.db';
+  static const String tafseerSaadiDatabaseName = 'tafseer_saadi_database.db';
 
   static const String tableOfSurahs = 'Table_of_surah';
   static const String tableOfJuz = 'Table_of_juz';
@@ -17,6 +18,7 @@ class TableNames {
   static const String tableOfTranslations = 'Table_of_translation';
   static const String tableOfLayout = 'Table_of_layout';
   static const String tableOfGlyph = 'Table_of_glyph';
+  static const String tableOfTafseer = 'Table_of_tafseer';
 
   static const String ftsArabicTable = 'fts_ayahs_arabic';
   static const String ftsTranslationsTable = 'fts_translations';
