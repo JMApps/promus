@@ -36,15 +36,15 @@ class NamesOfPageList extends StatelessWidget {
             itemBuilder: (context, index) {
               final clarification = data.clarifications[index];
               final clarificationId = clarification.clarificationId;
-              final names = data.names[clarificationId]!;
-              final ayahs = data.ayahs[clarificationId] ?? const [];
+              final namesByClarification = data.names[clarificationId]!;
+              final ayahsByClarification = data.ayahs[clarificationId] ?? const [];
               return SingleChildScrollView(
                 padding: AppPaddings.withoutTopSmall,
                 child: Column(
                   children: [
-                    NamesOfList(names: names),
-                    if (ayahs.isNotEmpty)
-                      NamesOfAyahsList(ayahs: ayahs),
+                    NamesOfList(namesByClarification: namesByClarification),
+                    if (ayahsByClarification.isNotEmpty)
+                      NamesOfAyahsList(ayahs: ayahsByClarification),
                     Card(
                       child: Selector<NamesOfState, double>(
                         selector: (_, state) => state.textSize,

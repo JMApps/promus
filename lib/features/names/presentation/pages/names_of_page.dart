@@ -1,5 +1,6 @@
 import 'package:hive_ce/hive.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/features/names/presentation/lists/all_names_of_list.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -40,6 +41,7 @@ class _NamesOfPageState extends State<NamesOfPage> {
         selector: (_, state) => (
           isLoading: state.isLoading,
           error: state.error,
+          allNames: state.names,
           names: state.namesByClarification,
           ayahs: state.ayahsByClarification,
           clarifications: state.clarifications,
@@ -68,6 +70,22 @@ class _NamesOfPageState extends State<NamesOfPage> {
               titleSpacing: 0,
               title: const Text(AppStrings.namesOf),
               actions: [
+                IconButton.filledTonal(
+                  onPressed: () {
+                    final state = context.read<NamesOfState>();
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      useSafeArea: true,
+                      builder: (_) => ChangeNotifierProvider.value(
+                        value: state,
+                        child: AllNamesOfList(allNames: data.allNames),
+                      ),
+                    );
+                  },
+                  tooltip: AppStrings.namesOf,
+                  icon: const Icon(Icons.format_list_numbered_rtl_rounded),
+                ),
                 Builder(
                   builder: (buttonContext) => IconButton.filledTonal(
                     onPressed: () async {
@@ -98,6 +116,7 @@ class _NamesOfPageState extends State<NamesOfPage> {
                         ),
                       );
                     },
+                    tooltip: AppStrings.share,
                     icon: const Icon(Icons.ios_share_rounded),
                   ),
                 ),

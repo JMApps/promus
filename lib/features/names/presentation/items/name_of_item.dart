@@ -32,7 +32,7 @@ class NameOfItem extends StatelessWidget {
               borderRadius: const .all(.circular(11)),
               side: BorderSide(
                 color: appColors.primary,
-                width: 1.5,
+                width: 0.75,
               ),
             ),
           ),
@@ -44,7 +44,7 @@ class NameOfItem extends StatelessWidget {
                   borderRadius: const .all(.circular(8)),
                   side: BorderSide(
                     color: appColors.primary,
-                    width: 0.5,
+                    width: 0.35,
                   ),
                 ),
               ),
