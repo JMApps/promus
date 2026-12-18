@@ -6,6 +6,7 @@ import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../quran/reader/states/mushaf_settings_state.dart';
 import '../../domain/entities/sfq_entity.dart';
+import '../widgets/sfq_option_card.dart';
 
 class SFQSupplicationItem extends StatelessWidget {
   const SFQSupplicationItem({
@@ -67,7 +68,12 @@ class SFQSupplicationItem extends StatelessWidget {
                 ),
                 textAlign: .center,
               ),
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: AppSpacing.medium),
+              SFQOptionCard(
+                sfQModel: supplicationModel,
+                sfQLength: supplicationsLength,
+                index: index + 1,
+              ),
             ],
           ),
         ),

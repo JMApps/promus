@@ -72,7 +72,7 @@ class FortressSupplicationItem extends StatelessWidget {
                 fontSize: translationSize,
                 textAlign: .center,
               ),
-              const SizedBox(height: AppSpacing.small),
+              const SizedBox(height: AppSpacing.medium),
               SupplicationOptionCard(
                 supplicationModel: supplicationModel,
                 supplicationsLength: supplicationsLength,
