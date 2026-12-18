@@ -9,6 +9,7 @@ class AppConstantKeys {
   static const String keyMainCounterBox = 'key_main_counter_box';
   static const String keyMushafSettingsBox = 'key_mushaf_settings_box';
   static const String keyFortressSettingsBox = 'key_fortress_settings_box';
+  static const String keyNamesOfSettingsBox = 'key_names_of_settings_box';
 
 
   static const String keyFreeCounterValue = 'key_free_counter_value';
@@ -35,4 +36,7 @@ class AppConstantKeys {
   static const String keyMushafTranslationShow = 'key_mushaf_translation_show';
   static const String keyBookmarkSurahs = 'key_bookmarks_surahs';
   static const String keyFavoriteMushafPages = 'key_favorite_mushaf_pages';
+
+  static const String keyNamesOfTextSize = 'key_names_of_text_size';
+
 }

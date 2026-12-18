@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -43,7 +45,7 @@ class _PageModeSupplicationsPageState extends State<PageModeSupplicationsPage> {
   @override
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
-    final mqPadding = MediaQuery.paddingOf(context).bottom;
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final chapterModel = widget.chapter;
     final supplicationsList = widget.supplications;
     return Scaffold(
@@ -87,8 +89,8 @@ class _PageModeSupplicationsPageState extends State<PageModeSupplicationsPage> {
               ),
             ),
             Padding(
-              padding: AppPaddings.withoutTopMedium.copyWith(
-                bottom: mqPadding,
+              padding: AppPaddings.medium.copyWith(
+                bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium,
               ),
               child: Center(
                 child: SmoothPageIndicator(

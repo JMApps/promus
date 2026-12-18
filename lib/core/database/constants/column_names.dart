@@ -72,5 +72,5 @@ class ColumnNames {
   static const String nameArabic = 'name_arabic';
   static const String clarificationTitle = 'clarification_title';
   static const String clarificationContent = 'clarification_content';
-  static const String sortedBy = 'corted_by';
+  static const String sortedBy = 'sorted_by';
 }

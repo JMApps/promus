@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -33,7 +35,7 @@ class _SFQPageListPageState extends State<SFQPageListPage> {
 
   @override
   Widget build(BuildContext context) {
-    final mqPadding = MediaQuery.paddingOf(context).bottom;
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final appColors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
@@ -64,8 +66,8 @@ class _SFQPageListPageState extends State<SFQPageListPage> {
             ),
           ),
           Padding(
-            padding: AppPaddings.withoutTopMedium.copyWith(
-              bottom: mqPadding
+            padding: AppPaddings.medium.copyWith(
+              bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium,
             ),
             child: Center(
               child: SmoothPageIndicator(

@@ -25,6 +25,8 @@ class AppStrings {
   static const String titleFortress = 'Крепость';
   static const String titleCounter = 'Счётчик';
   static const String sfQ = 'Мольбы из Корана';
+  static const String namesOf = 'Имена Аллаха';
+  static const String gemsTarifi = 'Жемчужины Тарифи';
   static const vibrateEvery = 'Вибрировать каждые';
   static const vibrateEveryHint = 'Работает, даже если вибрация при нажатии выключена';
 
