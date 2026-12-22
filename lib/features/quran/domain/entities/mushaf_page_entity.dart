@@ -18,7 +18,8 @@ class MushafPageEntity extends Equatable {
   final int? ayahId;
   final String? tafseerKey;
   final String? arabicAyah;
-  final String? translation;
+  final String? translationKuliev;
+  final String? translationAbuAdel;
 
   const MushafPageEntity({
     required this.lineNumber,
@@ -36,7 +37,8 @@ class MushafPageEntity extends Equatable {
     this.ayahId,
     this.tafseerKey,
     this.arabicAyah,
-    this.translation,
+    this.translationKuliev,
+    this.translationAbuAdel,
   });
 
   @override
@@ -56,6 +58,7 @@ class MushafPageEntity extends Equatable {
     ayahId,
     tafseerKey,
     arabicAyah,
-    translation,
+    translationKuliev,
+    translationAbuAdel,
   ];
 }

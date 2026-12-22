@@ -19,7 +19,7 @@ class MainGalleryList extends StatelessWidget {
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: crossAxisCount,
             crossAxisSpacing: AppSpacing.small,
-            childAspectRatio: 2,
+            childAspectRatio: 1.75,
           ),
           itemCount: 3,
           itemBuilder: (context, index) {

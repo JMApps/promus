@@ -17,7 +17,8 @@ class MushafPageModel {
   final int? ayahId;
   final String? tafseerKey;
   final String? arabicAyah;
-  final String? translation;
+  final String? translationKuliev;
+  final String? translationAbuAdel;
 
   const MushafPageModel({
     required this.lineNumber,
@@ -35,7 +36,8 @@ class MushafPageModel {
     this.ayahId,
     this.tafseerKey,
     this.arabicAyah,
-    this.translation,
+    this.translationKuliev,
+    this.translationAbuAdel,
   });
 
   factory MushafPageModel.fromMap(Map<String, Object?> map) {
@@ -55,7 +57,8 @@ class MushafPageModel {
       ayahId: map[ColumnNames.ayahId] as int?,
       tafseerKey: map[ColumnNames.tafseerKey] as String?,
       arabicAyah: map['arabic_ayah'] as String?,
-      translation: map['translation'] as String?,
+      translationKuliev: map['translation_kuliev'] as String?,
+      translationAbuAdel: map['translation_abu_adel'] as String?,
     );
   }
 }

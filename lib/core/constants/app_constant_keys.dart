@@ -35,6 +35,7 @@ class AppConstantKeys {
   static const String keyMushafArabicTextSize = 'key_mushaf_arabic_text_size';
   static const String keyMushafTranslationTextSize = 'key_mushaf_translation_text_size';
   static const String keyMushafTranslationShow = 'key_mushaf_translation_show';
+  static const String keyMushafTranslationAbuAdelShow = 'key_mushaf_translation_abu_adel_show';
   static const String keyBookmarkSurahs = 'key_bookmarks_surahs';
   static const String keyFavoriteMushafPages = 'key_favorite_mushaf_pages';
 

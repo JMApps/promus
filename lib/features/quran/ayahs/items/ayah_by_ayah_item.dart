@@ -5,6 +5,7 @@ import '../../../../../core/constants/font_families.dart';
 import '../../../../../core/theme/app_paddings.dart';
 import '../../../../../core/theme/app_radius.dart';
 import '../../../../../core/theme/app_spacing.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../domain/entities/mushaf_page_entity.dart';
 import '../../reader/states/mushaf_settings_state.dart';
 import '../../tafseer/presentation/widgets/tafseer_button.dart';
@@ -24,8 +25,8 @@ class AyahByAyahItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
 
-    final (arabicSize, translationSize, showTranslation) = context.select<MushafSettingsState, (double, double, bool)>(
-          (s) => (s.arabicSize, s.translationSize, s.showTranslation),
+    final (arabicSize, translationSize, showTranslationKuliev, showTranslationAbuAdel) = context.select<MushafSettingsState, (double, double, bool, bool)>(
+          (s) => (s.arabicSize, s.translationSize, s.showTranslationKuliev, s.showTranslationAbuAdel),
     );
 
     final surahNumber = row.glyphSurahNumber ?? row.surahNumber;
@@ -40,7 +41,7 @@ class AyahByAyahItem extends StatelessWidget {
             context: context,
             builder: (ctx) => AyahItemOption(
               ayahId: row.ayahId!,
-              wholeAyah: '${row.arabicAyah}\n\n${row.translation}',
+              wholeAyah: '${row.arabicAyah}\n\n${row.translationKuliev}',
               verseKey: verseKey,
               ayahIndex: index,
             ),
@@ -75,6 +76,7 @@ class AyahByAyahItem extends StatelessWidget {
                     const SizedBox(width: AppSpacing.medium),
                     TafseerButton(
                       tafseerKey: row.tafseerKey!,
+                      tafseerTextSize: translationSize,
                       verseKey: verseKey,
                     ),
                   ],
@@ -96,10 +98,38 @@ class AyahByAyahItem extends StatelessWidget {
                   ),
                 ),
               ],
-              if (showTranslation && row.translation != null && row.translation!.isNotEmpty) ...[
+              if (showTranslationKuliev && row.translationKuliev != null && row.translationKuliev!.isNotEmpty) ...[
                 const SizedBox(height: AppSpacing.medium),
+                if (showTranslationKuliev && showTranslationAbuAdel) ...[
+                  Text(
+                    '[${AppStrings.kuliev}]',
+                    style: TextStyle(
+                      fontSize: 7.0,
+                      color: appColors.secondary,
+                    ),
+                  ),
+                ],
                 Text(
-                  row.translation!,
+                  row.translationKuliev!,
+                  style: TextStyle(
+                    fontSize: translationSize,
+                    fontFamily: FontFamilies.ptSans,
+                  ),
+                ),
+              ],
+              if (showTranslationAbuAdel && row.translationAbuAdel != null && row.translationAbuAdel!.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.medium),
+                if (showTranslationKuliev && showTranslationAbuAdel) ...[
+                  Text(
+                    '[${AppStrings.abuAdel}]',
+                    style: TextStyle(
+                      fontSize: 7.0,
+                      color: appColors.secondary,
+                    ),
+                  ),
+                ],
+                Text(
+                  row.translationAbuAdel!,
                   style: TextStyle(
                     fontSize: translationSize,
                     fontFamily: FontFamilies.ptSans,

@@ -167,7 +167,11 @@ class AppStrings {
   static const String listMode = 'Режим списка';
   static const String pageMode = 'Режим страниц';
 
-  static const String showTranslation = 'Показывать перевод';
+  static const String kuliev = 'Э. Кулиев';
+  static const String abuAdel = 'Абу Адель';
+  static const String tafseerAsSaadi = 'Тафсир ас-Са\'ади';
+  static const String showTranslationKuliev = 'Перевод Э. Кулиева';
+  static const String showTranslationAbuAdel = 'Перевод Абу Аделя';
   static const String showTranscription = 'Показывать транскрипицю';
   static const String arabicTextSize = 'Размер арабского текста';
   static const String translationTextSize = 'Размер перевода';

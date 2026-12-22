@@ -24,7 +24,7 @@ class SFQSupplicationItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
     final (arabicSize, translationSize, showTranscription) = context.select<MushafSettingsState, (double, double, bool)>(
-          (s) => (s.arabicSize, s.translationSize, s.showTranslation),
+          (s) => (s.arabicSize, s.translationSize, s.showTranslationKuliev),
     );
     return Card(
       margin: AppPaddings.withoutTopSmallBottomMedium,

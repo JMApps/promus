@@ -14,7 +14,7 @@ class MushafPageRepositoryImpl implements MushafPageRepository {
   const MushafPageRepositoryImpl(this._databaseHelper);
 
   @override
-  Future<List<MushafPageEntity>> fetchMushafPageData({required int pageNumber, required String translationColumn}) async {
+  Future<List<MushafPageEntity>> fetchMushafPageData({required int pageNumber}) async {
     final db = await _databaseHelper.db;
 
     final result = await db.rawQuery(
@@ -47,7 +47,8 @@ class MushafPageRepositoryImpl implements MushafPageRepository {
           ab.${ColumnNames.ayahId} AS ayah_id,
           ab.${ColumnNames.tafseerKey} AS tafseer_key,
           ab.${ColumnNames.ayah} AS arabic_ayah,
-          t.$translationColumn AS translation
+          t.ayah_ru_kuliev AS translation_kuliev,
+          t.ayah_ru_adel AS translation_abu_adel
         FROM page_layout pl
         LEFT JOIN ${TableNames.tableOfGlyph} g ON (
           pl.${ColumnNames.firstWordId} IS NOT NULL

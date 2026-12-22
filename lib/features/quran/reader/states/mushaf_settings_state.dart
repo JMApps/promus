@@ -26,9 +26,14 @@ class MushafSettingsState extends ChangeNotifier {
     AppConstantValues.maxTranslationSize,
   );
 
-  late bool _showTranslation = _box.get(
+  late bool _showTranslationKuliev = _box.get(
     AppConstantKeys.keyMushafTranslationShow,
     defaultValue: AppConstantValues.defaultShowTranslation,
+  ) as bool;
+
+  late bool _showTranslationAbuAdel = _box.get(
+    AppConstantKeys.keyMushafTranslationAbuAdelShow,
+    defaultValue: AppConstantValues.defaultShowTranslationAbuAdel,
   ) as bool;
 
   late bool _pageMode = _box.get(
@@ -38,12 +43,13 @@ class MushafSettingsState extends ChangeNotifier {
 
   double get arabicSize => _arabicSize;
   double get translationSize => _translationSize;
-  bool get showTranslation => _showTranslation;
+  bool get showTranslationKuliev => _showTranslationKuliev;
+  bool get showTranslationAbuAdel => _showTranslationAbuAdel;
 
   bool get pageMode => _pageMode;
 
   /// Всё по умолчанию — кнопка «Сброс» неактивна.
-  bool get isDefault => _arabicSize == AppConstantValues.defaultArabicSize && _translationSize == AppConstantValues.defaultTranslationSize && _showTranslation == AppConstantValues.defaultShowTranslation;
+  bool get isDefault => _arabicSize == AppConstantValues.defaultArabicSize && _translationSize == AppConstantValues.defaultTranslationSize && _showTranslationKuliev == AppConstantValues.defaultShowTranslation && _showTranslationAbuAdel == AppConstantValues.defaultShowTranslationAbuAdel;
 
   void setArabicSize(double value) {
     final v = value.clamp(AppConstantValues.minArabicSize, AppConstantValues.maxArabicSize).roundToDouble();
@@ -61,10 +67,17 @@ class MushafSettingsState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setShowTranslation(bool value) {
-    if (value == _showTranslation) return;
-    _showTranslation = value;
+  void setShowTranslationKuliev(bool value) {
+    if (value == _showTranslationKuliev) return;
+    _showTranslationKuliev = value;
     unawaited(_box.put(AppConstantKeys.keyMushafTranslationShow, value));
+    notifyListeners();
+  }
+
+  void setShowTranslationAbuAdel(bool value) {
+    if (value == _showTranslationAbuAdel) return;
+    _showTranslationAbuAdel = value;
+    unawaited(_box.put(AppConstantKeys.keyMushafTranslationAbuAdelShow, value));
     notifyListeners();
   }
 
@@ -78,11 +91,13 @@ class MushafSettingsState extends ChangeNotifier {
     if (isDefault) return;
     _arabicSize = AppConstantValues.defaultArabicSize;
     _translationSize = AppConstantValues.defaultTranslationSize;
-    _showTranslation = AppConstantValues.defaultShowTranslation;
+    _showTranslationKuliev = AppConstantValues.defaultShowTranslation;
+    _showTranslationAbuAdel = AppConstantValues.defaultShowTranslationAbuAdel;
     unawaited(_box.putAll({
-      AppConstantKeys.keyMushafArabicTextSize: AppConstantValues.defaultArabicSize,
-      AppConstantKeys.keyMushafTranslationTextSize: AppConstantValues.defaultTranslationSize,
-      AppConstantKeys.keyMushafTranslationShow: AppConstantValues.defaultShowTranslation,
+      AppConstantKeys.keyMushafArabicTextSize: _arabicSize,
+      AppConstantKeys.keyMushafTranslationTextSize: _translationSize,
+      AppConstantKeys.keyMushafTranslationShow: _showTranslationKuliev,
+      AppConstantKeys.keyMushafTranslationAbuAdelShow: _showTranslationAbuAdel,
     }));
     notifyListeners();
   }

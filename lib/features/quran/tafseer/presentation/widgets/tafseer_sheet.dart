@@ -11,9 +11,14 @@ import '../../../../../core/theme/app_text_styles.dart';
 import '../state/tafseer_state.dart';
 
 class TafseerSheet extends StatelessWidget {
-  const TafseerSheet({super.key, required this.verseKey});
+  const TafseerSheet({
+    super.key,
+    required this.verseKey,
+    required this.tafseerTextSize,
+  });
 
   final String verseKey;
+  final double tafseerTextSize;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +42,9 @@ class TafseerSheet extends StatelessWidget {
           : Scrollbar(
               child: SingleChildScrollView(
                 padding: AppPaddings.withoutTopMedium.copyWith(
-                  bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium
+                  bottom: Platform.isAndroid
+                      ? bottomPadding
+                      : AppSpacing.medium,
                 ),
                 child: Column(
                   crossAxisAlignment: .start,
@@ -55,7 +62,9 @@ class TafseerSheet extends StatelessWidget {
                     const SizedBox(height: AppSpacing.medium),
                     SelectableText(
                       text,
-                      style: AppTextStyles.medium,
+                      style: AppTextStyles.medium.copyWith(
+                        fontSize: tafseerTextSize,
+                      ),
                     ),
                   ],
                 ),

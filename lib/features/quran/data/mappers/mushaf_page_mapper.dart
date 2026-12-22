@@ -19,7 +19,8 @@ extension MushafPageMapper on MushafPageModel {
       ayahId: ayahId,
       tafseerKey: tafseerKey,
       arabicAyah: arabicAyah,
-      translation: translation,
+      translationKuliev: translationKuliev,
+      translationAbuAdel: translationAbuAdel,
     );
   }
 }

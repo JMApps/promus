@@ -29,11 +29,22 @@ class MushafSettingsSheet extends StatelessWidget {
             contentPadding: AppPaddings.hrSmall,
             shape: AppShapes.small,
             title: const Text(
-              AppStrings.showTranslation,
+              AppStrings.showTranslationKuliev,
               style: AppTextStyles.medium,
             ),
-            value: settings.showTranslation,
-            onChanged: settings.setShowTranslation,
+            value: settings.showTranslationKuliev,
+            onChanged: settings.setShowTranslationKuliev,
+          ),
+          const Divider(height: 0),
+          SwitchListTile(
+            contentPadding: AppPaddings.hrSmall,
+            shape: AppShapes.small,
+            title: const Text(
+              AppStrings.showTranslationAbuAdel,
+              style: AppTextStyles.medium,
+            ),
+            value: settings.showTranslationAbuAdel,
+            onChanged: settings.setShowTranslationAbuAdel,
           ),
           const Divider(height: 0),
           Row(
@@ -68,14 +79,14 @@ class MushafSettingsSheet extends StatelessWidget {
                 child: Text(
                   AppStrings.translationTextSize,
                   style: AppTextStyles.medium.copyWith(
-                    color: settings.showTranslation ? null : appColors.onSurface.withAlpha(97),
+                    color: settings.showTranslationKuliev ? null : appColors.onSurface.withAlpha(97),
                   ),
                 ),
               ),
               Text(
                 '${settings.translationSize.round()}',
                 style: AppTextStyles.medium.copyWith(
-                  color: settings.showTranslation ? appColors.primary : appColors.onSurface.withAlpha(97),
+                  color: settings.showTranslationKuliev ? appColors.primary : appColors.onSurface.withAlpha(97),
                   fontWeight: .bold,
                 ),
               ),
@@ -87,7 +98,7 @@ class MushafSettingsSheet extends StatelessWidget {
             min: AppConstantValues.minTranslationSize,
             max: AppConstantValues.maxTranslationSize,
             divisions: (AppConstantValues.maxTranslationSize - AppConstantValues.minTranslationSize).round(),
-            onChanged: settings.showTranslation ? settings.setTranslationSize : null,
+            onChanged: settings.showTranslationKuliev && settings.showTranslationAbuAdel ? settings.setTranslationSize : null,
           ),
           const Divider(height: 0),
           OutlinedButton(

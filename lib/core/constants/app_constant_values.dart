@@ -19,6 +19,7 @@ class AppConstantValues {
 
   static const bool defaultShowTranscription = true;
   static const bool defaultShowTranslation = true;
+  static const bool defaultShowTranslationAbuAdel = false;
 
   static const bool defaultPageListMode = false;
 }
