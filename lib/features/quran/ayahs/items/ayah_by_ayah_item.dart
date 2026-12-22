@@ -41,7 +41,13 @@ class AyahByAyahItem extends StatelessWidget {
             context: context,
             builder: (ctx) => AyahItemOption(
               ayahId: row.ayahId!,
-              wholeAyah: '${row.arabicAyah}\n\n${row.translationKuliev}',
+              wholeAyah: [
+                row.arabicAyah,
+                if (showTranslationKuliev)
+                  '${showTranslationAbuAdel ? '[${AppStrings.kuliev}]\n' : ''}${row.translationKuliev}',
+                if (showTranslationAbuAdel)
+                  '${showTranslationKuliev ? '[${AppStrings.abuAdel}]\n' : ''}${row.translationAbuAdel}',
+              ].join('\n\n'),
               verseKey: verseKey,
               ayahIndex: index,
             ),
@@ -74,10 +80,13 @@ class AyahByAyahItem extends StatelessWidget {
                   ),
                   if (row.tafseerKey != null) ...[
                     const SizedBox(width: AppSpacing.medium),
-                    TafseerButton(
-                      tafseerKey: row.tafseerKey!,
-                      tafseerTextSize: translationSize,
-                      verseKey: verseKey,
+                    Tooltip(
+                      message: AppStrings.tafseerAsSaadi,
+                      child: TafseerButton(
+                        tafseerKey: row.tafseerKey!,
+                        tafseerTextSize: translationSize,
+                        verseKey: verseKey,
+                      ),
                     ),
                   ],
                 ],
