@@ -1,8 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:intl/intl.dart';
 
-class AppStrings {
-  AppStrings._();
+abstract final class AppStrings {
 
   /*
   # сначала поднять version в pubspec.yaml
@@ -173,6 +172,7 @@ class AppStrings {
   static const String showTranslationKuliev = 'Перевод Э. Кулиева';
   static const String showTranslationAbuAdel = 'Перевод Абу Аделя';
   static const String showTranscription = 'Показывать транскрипицю';
+  static const String showTranslation = 'Показывать перевод';
   static const String arabicTextSize = 'Размер арабского текста';
   static const String translationTextSize = 'Размер перевода';
   static const String textSize = 'Размер текста';

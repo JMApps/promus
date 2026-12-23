@@ -7,10 +7,10 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../quran/reader/states/mushaf_settings_state.dart';
-import '../../../quran/reader/widgets/mushaf_settings_button.dart';
 import '../../domain/entities/sfq_entity.dart';
 import '../items/sfq_supplication_item.dart';
+import '../states/sfq_state.dart';
+import '../widgets/sfq_settings_button.dart';
 
 class SFQPageListPage extends StatefulWidget {
   const SFQPageListPage({
@@ -44,12 +44,12 @@ class _SFQPageListPageState extends State<SFQPageListPage> {
         actions: [
           IconButton.filledTonal(
             onPressed: () {
-              context.read<MushafSettingsState>().changePageMode();
+              context.read<SFQState>().changePageMode();
             },
-            tooltip: AppStrings.pageMode,
+            tooltip: AppStrings.listMode,
             icon: const Icon(Icons.swap_vertical_circle_rounded),
           ),
-          const MushafSettingsButton(),
+          const SFQSettingsButton(),
         ],
       ),
       body: Column(

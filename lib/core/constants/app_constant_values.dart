@@ -1,5 +1,4 @@
-class AppConstantValues {
-  AppConstantValues._();
+abstract final class AppConstantValues {
 
   static const int totalMushafPageCount = 604;
   static const int maxStoredPages = 10;

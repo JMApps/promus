@@ -1,5 +1,4 @@
-class AppConstantKeys {
-  AppConstantKeys._();
+abstract final class AppConstantKeys {
 
   static const String keyMainAppSettingsBox = 'key_main_app_settings_box';
   static const String keySettingsPrayerTimeBox = 'key_settings_prayer_time_box';
@@ -9,6 +8,7 @@ class AppConstantKeys {
   static const String keyMainCounterBox = 'key_main_counter_box';
   static const String keyMushafSettingsBox = 'key_mushaf_settings_box';
   static const String keyFortressSettingsBox = 'key_fortress_settings_box';
+  static const String keySFQSettingsBox = 'key_sfq_settings_box';
   static const String keyNamesOfSettingsBox = 'key_names_of_settings_box';
   static const String keyGemsSettingsBox = 'key_gems_settings_box';
 
@@ -21,9 +21,9 @@ class AppConstantKeys {
   static const String keyCountFeedbackState = 'key_count_feedback_state';
   static const String keyCountLabelIsShow = 'key_count_label_is_show';
   static const String keyCounterMode = 'key_counter_mode';
-  static const keyCounterIcon = 'counter_icon';
-  static const keyCountVibrateEvery = 'count_vibrate_every';
-  static const keyCountVibrateEveryEnabled = 'count_vibrate_every_enabled';
+  static const String keyCounterIcon = 'counter_icon';
+  static const String keyCountVibrateEvery = 'count_vibrate_every';
+  static const String keyCountVibrateEveryEnabled = 'count_vibrate_every_enabled';
 
   static const String keySupplicationArabicTextSize = 'key_supplication_arabic_text_size';
   static const String keySupplicationTranslationTextSize = 'key_supplication_translation_text_size';
@@ -31,6 +31,10 @@ class AppConstantKeys {
   static const String keyFortressPageMode = 'key_fortress_page_mode';
   static const String keyFavoriteFortressChapter = 'key_favorite_fortress_chapter';
 
+  static const String keySFQPageMode = 'key_sfq_page_mode';
+  static const String keySFQArabicTextSize = 'key_sfq_arabic_text_size';
+  static const String keySFQTranslationTextSize = 'key_sfq_translation_text_size';
+  static const String keySFQTranslationShow = 'key_sfq_translation_show';
 
   static const String keyMushafArabicTextSize = 'key_mushaf_arabic_text_size';
   static const String keyMushafTranslationTextSize = 'key_mushaf_translation_text_size';
@@ -44,5 +48,4 @@ class AppConstantKeys {
   static const String keyGemTextSize = 'key_gem_text_size';
   static const String keyGemPageMode = 'key_gem_page_mode';
   static const String keyGemLastPage = 'key_gem_last_page';
-
 }

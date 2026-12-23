@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-class AppSettingKeys {
-  AppSettingKeys._();
-
+abstract final class AppSettingKeys {
   static const MaterialColor defaultThemeColor = Colors.amber;
 
   static const String keyThemeMode = 'key_theme_mode';

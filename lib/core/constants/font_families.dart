@@ -1,6 +1,4 @@
-class FontFamilies {
-  FontFamilies._();
-
+abstract final class FontFamilies {
   static const String ptSans = 'PT Sans';
   static const String uthmanic = 'Uthmanic';
   static const String surahHeader = 'Surah name v4';

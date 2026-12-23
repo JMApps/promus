@@ -4,8 +4,8 @@ import 'package:provider/provider.dart';
 import '../../../../core/constants/font_families.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../quran/reader/states/mushaf_settings_state.dart';
 import '../../domain/entities/sfq_entity.dart';
+import '../states/sfq_state.dart';
 import '../widgets/sfq_option_card.dart';
 
 class SFQSupplicationItem extends StatelessWidget {
@@ -23,8 +23,8 @@ class SFQSupplicationItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
-    final (arabicSize, translationSize, showTranscription) = context.select<MushafSettingsState, (double, double, bool)>(
-          (s) => (s.arabicSize, s.translationSize, s.showTranslationKuliev),
+    final (arabicSize, translationSize, showTranscription) = context.select<SFQState, (double, double, bool)>(
+          (s) => (s.arabicSize, s.translationSize, s.showTranslation),
     );
     return Card(
       margin: AppPaddings.withoutTopSmallBottomMedium,

@@ -3,10 +3,10 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../quran/reader/states/mushaf_settings_state.dart';
-import '../../../quran/reader/widgets/mushaf_settings_button.dart';
 import '../../domain/entities/sfq_entity.dart';
 import '../items/sfq_supplication_item.dart';
+import '../states/sfq_state.dart';
+import '../widgets/sfq_settings_button.dart';
 
 class SFQListPage extends StatefulWidget {
   const SFQListPage({
@@ -55,12 +55,12 @@ class _SFQListPageState extends State<SFQListPage> {
               actions: [
                 IconButton.filledTonal(
                   onPressed: () {
-                    context.read<MushafSettingsState>().changePageMode();
+                    context.read<SFQState>().changePageMode();
                   },
-                  tooltip: AppStrings.listMode,
+                  tooltip: AppStrings.pageMode,
                   icon: const Icon(Icons.swap_horizontal_circle_rounded),
                 ),
-                const MushafSettingsButton(),
+                const SFQSettingsButton(),
               ],
             ),
             SliverPadding(

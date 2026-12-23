@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 
 import 'app_strings.dart';
 
-class AppPrayerKeys {
+abstract final class AppPrayerKeys {
   static const String keyFajrAdjustment = 'key_fajr_adjustment';
   static const String keySunriseAdjustment = 'key_sunrise_adjustment';
   static const String keyDhuhrAdjustment = 'key_dhuhr_adjustment';

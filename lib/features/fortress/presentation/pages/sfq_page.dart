@@ -6,64 +6,45 @@ import '../../../../core/constants/app_constant_keys.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/database/sfq_database_helper.dart';
 import '../../../../core/theme/app_paddings.dart';
-import '../../../quran/reader/states/mushaf_settings_state.dart';
 import '../../data/repositories/sfq_repository_impl.dart';
-import '../../domain/entities/sfq_entity.dart';
 import '../states/sfq_state.dart';
 import 'sfq_list_page.dart';
 import 'sfq_page_list_page.dart';
 
-class SFQPage extends StatefulWidget {
+class SFQPage extends StatelessWidget {
   const SFQPage({super.key});
 
   @override
-  State<SFQPage> createState() => _SFQPageState();
-}
-
-class _SFQPageState extends State<SFQPage> {
-  final _mushafSettingsBox = Hive.box(AppConstantKeys.keyMushafSettingsBox);
-
-  @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(
-          create: (_) => SFQState(
-            SFQRepositoryImpl(SFQDatabaseHelper.instance),
+    return ChangeNotifierProvider(
+      create: (_) => SFQState(
+        SFQRepositoryImpl(SFQDatabaseHelper.instance),
+        Hive.box(AppConstantKeys.keySFQSettingsBox),
+      ),
+      builder: (context, _) {
+        final (isLoading, error, supplications, pageMode) = context.select(
+              (SFQState s) => (s.isLoading, s.error, s.allSupplications, s.pageMode),
+        );
+
+        return switch ((isLoading, error)) {
+          (true, _) => const Scaffold(
+            body: Center(child: CircularProgressIndicator.adaptive()),
           ),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => MushafSettingsState(_mushafSettingsBox),
-        ),
-      ],
-      child: Builder(
-        builder: (context) {
-          final appColors = Theme.of(context).colorScheme;
-          final isLoading = context.select<SFQState, bool>((s) => s.isLoading);
-          final error = context.select<SFQState, Object?>((s) => s.error);
-          final allSupplications = context.select<SFQState, List<SFQEntity>?>(
-                (s) => s.allSupplications,
-          );
-          final pageMode = context.select<MushafSettingsState, bool>(
-                (s) => s.pageMode,
-          );
-          return switch ((isLoading, allSupplications, error)) {
-            (true, _, _) || (_, null, null) => const Scaffold(
-              body: Center(child: CircularProgressIndicator.adaptive()),
-            ),
-            (_, null, final e?) => Scaffold(
-              appBar: AppBar(title: const Text(AppStrings.sfQ)),
-              body: Padding(
-                padding: AppPaddings.medium,
-                child: Center(
-                  child: Text('$e', style: TextStyle(color: appColors.error)),
+          (false, final e?) => Scaffold(
+            appBar: AppBar(title: const Text(AppStrings.sfQ)),
+            body: Padding(
+              padding: AppPaddings.medium,
+              child: Center(
+                child: Text(
+                  '$e',
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               ),
             ),
-            (_, final list?, _) => pageMode ? SFQPageListPage(allSupplications: list) : SFQListPage(allSupplications: list),
-          };
-        },
-      ),
+          ),
+          (false, null) => pageMode ? SFQPageListPage(allSupplications: supplications) : SFQListPage(allSupplications: supplications),
+        };
+      },
     );
   }
 }
