@@ -32,6 +32,8 @@ class MushafLine extends StatelessWidget {
           Positioned.fill(
             child: Image.asset(
               IconPaths.iconMainFrame,
+              color: appColors.primary,
+              colorBlendMode: .srcIn,
               fit: .fill,
             ),
           ),
@@ -45,7 +47,7 @@ class MushafLine extends StatelessWidget {
                 ),
                 style: TextStyle(
                   fontFamily: FontFamilies.surahNameV2,
-                  color: appColors.onSurface,
+                  color: appColors.primary,
                   fontSize: fontSize * 1.75,
                   height: 1,
                 ),
