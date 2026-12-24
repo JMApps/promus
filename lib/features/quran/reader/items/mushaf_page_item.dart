@@ -1,8 +1,9 @@
+import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/core/theme/app_paddings.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/entities/mushaf_page_entity.dart';
 import '../../domain/entities/mushaf_page_meta_entity.dart';
@@ -69,12 +70,21 @@ class MushafPageItem extends StatelessWidget {
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
-                final isOpeningPage = pageNumber <= 2;
+                const linesPerPage = 15;
+                const fontRatio = 0.0636; // fontSize / width
+                const maxLineRatio = 0.1325; // lineHeight / width, как на телефоне
+                const minLineRatio = 0.11; // насколько можно уплотнить на планшете
 
-                final width = constraints.maxWidth / 1.075;
-                final baseHeight = constraints.maxHeight / 17;
-                final lineHeight = baseHeight * (isOpeningPage ? 0.85 : 1.0);
-                final fontSize = baseHeight * 0.48 * (isOpeningPage ? 0.85 : 1.0);
+                final scale = pageNumber <= 2 ? 0.85 : 1.0;
+
+                final width = math.min(
+                  constraints.maxWidth / 1.075,
+                  constraints.maxHeight / (linesPerPage * minLineRatio),
+                );
+                final lineHeight = math.min(
+                  width * maxLineRatio,
+                  constraints.maxHeight / linesPerPage,
+                );
 
                 return Column(
                   mainAxisAlignment: .center,
@@ -82,11 +92,11 @@ class MushafPageItem extends StatelessWidget {
                     for (final words in lines.values)
                       SizedBox(
                         width: width,
-                        height: lineHeight,
+                        height: lineHeight * scale,
                         child: MushafLine(
                           words: words,
                           width: width,
-                          fontSize: fontSize,
+                          fontSize: width * fontRatio * scale,
                           fontFamily: QcfFontLoader.family(pageNumber),
                         ),
                       ),
