@@ -42,6 +42,7 @@ abstract final class AppConstantKeys {
   static const String keyMushafTranslationAbuAdelShow = 'key_mushaf_translation_abu_adel_show';
   static const String keyBookmarkSurahs = 'key_bookmarks_surahs';
   static const String keyFavoriteMushafPages = 'key_favorite_mushaf_pages';
+  static const String keyMushafMode = 'key_mushaf_mode';
 
   static const String keyNamesOfTextSize = 'key_names_of_text_size';
   static const String keyNamesOfLastPage = 'key_names_of_last_page';

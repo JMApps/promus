@@ -13,4 +13,5 @@ abstract final class IconPaths {
   static const String iconPathHands = 'assets/icons/hands.png';
   static const String iconPathNotifications = 'assets/icons/notifications.png';
   static const String iconDocs = 'assets/icons/docs.png';
+  static const String iconMainFrame = 'assets/icons/mainframe.png';
 }

@@ -2,11 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../core/constants/app_strings.dart';
-import '../../../../../core/constants/font_families.dart';
 import '../../../../../core/routes/names_router.dart';
 import '../../../../../core/theme/app_paddings.dart';
 import '../../../../../core/theme/app_shapes.dart';
 import '../../../../../core/theme/app_text_styles.dart';
+import '../../../../core/constants/font_families.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../data/args/reader_args.dart';
 import '../../domain/entities/surah_name_entity.dart';
@@ -57,7 +57,7 @@ class SurahNameItem extends StatelessWidget {
               FontFamilies.glyphForSurahNumber(surah.surahNumber),
               style: TextStyle(
                 color: appColors.primary,
-                fontFamily: FontFamilies.surahHeader,
+                fontFamily: FontFamilies.surahNameV4,
                 fontSize: 25.0,
                 height: 1,
               ),

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/constants/app_constant_values.dart';
 import '../domain/entities/mushaf_page_entity.dart';
 import '../domain/repositories/mushaf_page_repository.dart';
+import '../reader/widgets/Qcf_font_loader.dart';
 import 'mushaf_page_load_state.dart';
 
 class MushafPageState extends ChangeNotifier {
@@ -78,6 +79,7 @@ class MushafPageState extends ChangeNotifier {
     notifyListeners();
 
     try {
+      await QcfFontLoader.load(page);
       final data = await _pageRepository.fetchMushafPageData(pageNumber: page);
 
       if (!_activeWindow.contains(page)) return;

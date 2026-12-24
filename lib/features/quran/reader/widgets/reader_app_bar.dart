@@ -5,10 +5,10 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/entities/mushaf_page_meta_entity.dart';
 import '../../domain/entities/surah_name_entity.dart';
-import '../../states/favorite_mushaf_pages_state.dart';
 import '../../states/mushaf_page_meta_state.dart';
 import '../../states/mushaf_page_number_state.dart';
 import '../../surah/states/surah_name_state.dart';
+import '../states/mushaf_settings_state.dart';
 import '../states/reader_app_bar_state.dart';
 import 'mushaf_settings_button.dart';
 
@@ -19,12 +19,20 @@ class ReaderAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final showAppBar = context.select<ReaderAppBarState, bool>((s) => s.showAppBar);
-    final page = context.select<MushafPageNumberState, int>((s) => s.pageNumber);
-    final pageMeta = context.select<MushafPageMetaState, MushafPageMetaEntity?>((s) => s.metaByPageNumber(page));
-    final surahName = context.select<SurahNameState, SurahNameEntity?>((s) => pageMeta == null ? null : s.surahByNumber(surahNumber: pageMeta.surahNumber));
-    final isFavorite = context.select<FavoriteMushafPagesState, bool>(
-          (s) => s.isFavorite(page),
+    final showAppBar = context.select<ReaderAppBarState, bool>(
+      (s) => s.showAppBar,
+    );
+    final page = context.select<MushafPageNumberState, int>(
+      (s) => s.pageNumber,
+    );
+    final pageMeta = context.select<MushafPageMetaState, MushafPageMetaEntity?>(
+      (s) => s.metaByPageNumber(page),
+    );
+    final surahName = context.select<SurahNameState, SurahNameEntity?>(
+      (s) => pageMeta == null ? null : s.surahByNumber(surahNumber: pageMeta.surahNumber),
+    );
+    final mushafMode = context.select<MushafSettingsState, bool>(
+      (s) => s.mushafMode,
     );
     return AnimatedSlide(
       duration: const Duration(milliseconds: 250),
@@ -52,14 +60,15 @@ class ReaderAppBar extends StatelessWidget {
               ],
             ),
             actions: [
+              mushafMode ? const MushafSettingsButton() : const SizedBox(),
               IconButton.filledTonal(
-                isSelected: isFavorite,
-                onPressed: () => context.read<FavoriteMushafPagesState>().toggle(page),
-                tooltip: AppStrings.favorites,
-                icon: const Icon(Icons.bookmark_border_rounded),
-                selectedIcon: const Icon(Icons.bookmark_rounded),
+                onPressed: () {
+                  context.read<MushafSettingsState>().toggleMushafMode();
+                },
+                icon: Icon(
+                  mushafMode ? Icons.menu_book_rounded : Icons.language_rounded,
+                ),
               ),
-              const MushafSettingsButton(),
             ],
           ),
         ),

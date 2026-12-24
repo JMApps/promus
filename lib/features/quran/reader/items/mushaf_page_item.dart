@@ -1,0 +1,106 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:promus/core/theme/app_paddings.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../domain/entities/mushaf_page_entity.dart';
+import '../../domain/entities/mushaf_page_meta_entity.dart';
+import '../../domain/entities/surah_name_entity.dart';
+import '../../states/mushaf_page_meta_state.dart';
+import '../../surah/states/surah_name_state.dart';
+import '../widgets/Qcf_font_loader.dart';
+import '../widgets/mushaf_line.dart';
+
+class MushafPageItem extends StatelessWidget {
+  const MushafPageItem({
+    super.key,
+    required this.rows,
+    required this.pageNumber,
+  });
+
+  final List<MushafPageEntity> rows;
+  final int pageNumber;
+
+  @override
+  Widget build(BuildContext context) {
+    final appColors = Theme.of(context).colorScheme;
+    final pageMeta = context.select<MushafPageMetaState, MushafPageMetaEntity?>(
+      (s) => s.metaByPageNumber(pageNumber),
+    );
+    final surahName = context.select<SurahNameState, SurahNameEntity?>(
+      (s) => pageMeta == null
+          ? null
+          : s.surahByNumber(surahNumber: pageMeta.surahNumber),
+    );
+    final sortedRows = [...rows]
+      ..sort((a, b) {
+        final lineCompare = a.lineNumber.compareTo(b.lineNumber);
+        if (lineCompare != 0) return lineCompare;
+
+        return (a.glyphId ?? 0).compareTo(b.glyphId ?? 0);
+      });
+
+    final lines = <int, List<MushafPageEntity>>{};
+    for (final row in sortedRows) {
+      (lines[row.lineNumber] ??= []).add(row);
+    }
+
+    return Padding(
+      padding: const .symmetric(horizontal: 12, vertical: 8),
+      child: Column(
+        children: [
+          Padding(
+            padding: AppPaddings.hrSmallVrMedium,
+            child: Row(
+              mainAxisAlignment: .spaceBetween,
+              children: [
+                Text(
+                  '${AppStrings.juz.toLowerCase()} ${pageMeta!.juzNumber}',
+                  style: AppTextStyles.small.copyWith(color: appColors.onSurfaceVariant),
+                ),
+                Text(
+                  '${AppStrings.surah} ${surahName?.nameTranscription ?? ''}',
+                  style: AppTextStyles.small.copyWith(color: appColors.onSurfaceVariant),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final isOpeningPage = pageNumber <= 2;
+
+                final width = constraints.maxWidth / 1.075;
+                final baseHeight = constraints.maxHeight / 17;
+                final lineHeight = baseHeight * (isOpeningPage ? 0.85 : 1.0);
+                final fontSize = baseHeight * 0.48 * (isOpeningPage ? 0.85 : 1.0);
+
+                return Column(
+                  mainAxisAlignment: .center,
+                  children: [
+                    for (final words in lines.values)
+                      SizedBox(
+                        width: width,
+                        height: lineHeight,
+                        child: MushafLine(
+                          words: words,
+                          width: width,
+                          fontSize: fontSize,
+                          fontFamily: QcfFontLoader.family(pageNumber),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ),
+          Text(
+            pageNumber.toString(),
+            style: AppTextStyles.small.copyWith(color: appColors.onSurfaceVariant),
+          ),
+        ],
+      ),
+    );
+  }
+}

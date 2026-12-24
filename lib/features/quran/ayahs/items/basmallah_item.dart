@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/theme/app_paddings.dart';
+import '../../../../core/constants/font_families.dart';
 
 class BasmallahItem extends StatelessWidget {
   const BasmallahItem({super.key});
@@ -14,7 +15,7 @@ class BasmallahItem extends StatelessWidget {
         textDirection: .ltr,
         style: TextStyle(
           fontSize: 25.0,
-          fontFamily: 'QCF_BSML',
+          fontFamily: FontFamilies.Qcf_BSML,
           height: 1,
         ),
         textAlign: .center,

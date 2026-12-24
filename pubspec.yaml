@@ -15,7 +15,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  syncfusion_localizations: ^36.1.28
+  syncfusion_localizations: ^36.1.30
 
   cupertino_icons: 2.0.0
   material_ui: ^1.14.0
@@ -29,14 +29,14 @@ dependencies:
   scrollable_positioned_list: ^0.3.8
   flutter_material_color_picker: ^1.2.0
   home_widget: ^0.11.0
-  sqflite: ^2.4.7
+  sqflite: ^2.4.8
   hijri: ^3.0.1
   intl: ^0.20.3
   timezone: ^0.11.2
   wakelock_plus: ^1.8.2
   vibration: ^3.3.0
   flutter_local_notifications: ^23.2.0
-  hive_ce: ^2.25.0
+  hive_ce: ^2.26.2
   path_provider: ^2.1.7
   equatable: ^3.0.0
   provider: ^6.1.6
@@ -47,6 +47,7 @@ dependencies:
   html: ^0.15.8
   flutter_timezone: ^5.1.1
   smooth_page_indicator: ^3.0.0
+  arabic_justified_text: ^1.0.4
 
 dev_dependencies:
   flutter_test:
@@ -64,6 +65,7 @@ flutter:
     - assets/icons/
     - assets/databases/
     - assets/licenses/
+    - assets/qpc_v4/
 
   fonts:
     - family: Uthmanic
@@ -81,6 +83,9 @@ flutter:
     - family: Surah name v4
       fonts:
         - asset: assets/fonts/surah_name_v4.ttf
+    - family: Surah name v2
+      fonts:
+        - asset: assets/fonts/surah_name_v2.woff
     - family: Noto Naskh
       fonts:
         - asset: assets/fonts/noto_naskh.ttf

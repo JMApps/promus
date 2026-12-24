@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/core/constants/icon_paths.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_constant_values.dart';
@@ -59,61 +60,78 @@ class _ReaderPageListState extends State<ReaderPageList> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    unawaited(
+      precacheImage(const AssetImage(IconPaths.iconMainFrame), context),
+    );
+  }
+  @override
   Widget build(BuildContext context) {
-    return PageView.builder(
-      controller: widget.pageController,
-      reverse: true,
-      itemCount: AppConstantValues.totalMushafPageCount,
-      onPageChanged: (index) async {
-        _jumpVerseKey = null;
+    return NotificationListener<ScrollEndNotification>(
+      onNotification: (notification) {
+        if (notification.depth != 0) return false; // не внутренние списки
 
-        final page = index + 1;
-        if (_currentPage == page) return;
-        _currentPage = page;
-
-        _pageNumberState.setPageNumber(page);
-        unawaited(_bookmarkState.addLastOpenedPage(page));
-        await _mushafPageState.loadWindow(page);
+        final page = widget.pageController.page!.round() + 1;
+        unawaited(_mushafPageState.loadWindow(page));
+        return false;
       },
-      itemBuilder: (context, index) {
-        final page = index + 1;
-        return Selector<MushafPageState, MushafPageLoadState>(
-          selector: (_, mushafPageState) => mushafPageState.getPageState(page),
-          builder: (context, pageState, _) {
-            if (pageState.error != null) {
-              return Center(
-                child: Padding(
-                  padding: AppPaddings.medium,
-                  child: Column(
-                    mainAxisSize: .min,
-                    children: [
-                      const Text(
-                        AppStrings.errorLoadData,
-                        style: AppTextStyles.medium,
-                        textAlign: .center,
-                      ),
-                      const SizedBox(height: AppSpacing.medium),
-                      FilledButton.tonal(
-                        onPressed: () => unawaited(_mushafPageState.loadPage(page)),
-                        child: const Text(AppStrings.retry),
-                      ),
-                    ],
+      child: PageView.builder(
+        controller: widget.pageController,
+        reverse: true,
+        allowImplicitScrolling: true,
+        itemCount: AppConstantValues.totalMushafPageCount,
+        onPageChanged: (index) async {
+          _jumpVerseKey = null;
+
+          final page = index + 1;
+          if (_currentPage == page) return;
+          _currentPage = page;
+
+          _pageNumberState.setPageNumber(page);
+          unawaited(_bookmarkState.addLastOpenedPage(page));
+        },
+        itemBuilder: (context, index) {
+          final page = index + 1;
+          return Selector<MushafPageState, MushafPageLoadState>(
+            selector: (_, mushafPageState) => mushafPageState.getPageState(page),
+            builder: (context, pageState, _) {
+              if (pageState.error != null) {
+                return Center(
+                  child: Padding(
+                    padding: AppPaddings.medium,
+                    child: Column(
+                      mainAxisSize: .min,
+                      children: [
+                        const Text(
+                          AppStrings.errorLoadData,
+                          style: AppTextStyles.medium,
+                          textAlign: .center,
+                        ),
+                        const SizedBox(height: AppSpacing.medium),
+                        FilledButton.tonal(
+                          onPressed: () => unawaited(_mushafPageState.loadPage(page)),
+                          child: const Text(AppStrings.retry),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
+                );
+              }
+              if (!pageState.loaded) {
+                return const Center(
+                  child: CircularProgressIndicator.adaptive(),
+                );
+              }
+              return ReadItem(
+                rows: pageState.data!,
+                scrollToVerseKey: page == widget.pageNumber ? _jumpVerseKey : null,
+                pageNumber: page,
               );
-            }
-            if (!pageState.loaded) {
-              return const Center(
-                child: CircularProgressIndicator.adaptive(),
-              );
-            }
-            return ReadItem(
-              rows: pageState.data!,
-              scrollToVerseKey: page == widget.pageNumber ? _jumpVerseKey : null,
-            );
-          },
-        );
-      },
+            },
+          );
+        },
+      ),
     );
   }
 }

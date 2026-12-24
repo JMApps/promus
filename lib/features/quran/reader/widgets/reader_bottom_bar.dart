@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_constant_values.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../states/favorite_mushaf_pages_state.dart';
 import '../../states/mushaf_page_number_state.dart';
 import '../states/reader_app_bar_state.dart';
 
@@ -23,11 +25,17 @@ class ReaderBottomBar extends StatefulWidget {
 class _ReaderBottomBarState extends State<ReaderBottomBar> {
   @override
   Widget build(BuildContext context) {
-    final showBar = context.select<ReaderAppBarState, bool>((s) => s.showAppBar);
-    final currentPage = context.select<MushafPageNumberState, int>((s) => s.pageNumber);
+    final showBar = context.select<ReaderAppBarState, bool>(
+      (s) => s.showAppBar,
+    );
+    final currentPage = context.select<MushafPageNumberState, int>(
+      (s) => s.pageNumber,
+    );
     final appColors = Theme.of(context).colorScheme;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
-
+    final isFavorite = context.select<FavoriteMushafPagesState, bool>(
+      (s) => s.isFavorite(currentPage),
+    );
     return AnimatedSlide(
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeInOut,
@@ -41,46 +49,55 @@ class _ReaderBottomBarState extends State<ReaderBottomBar> {
             elevation: 0,
             shape: AppShapes.medium,
             child: Padding(
-              padding: AppPaddings.medium,
+              padding: AppPaddings.medium.copyWith(
+                bottom: bottomInset,
+              ),
               child: Column(
                 mainAxisSize: .min,
                 children: [
-                  SliderTheme(
-                    data: SliderTheme.of(context).copyWith(
-                      padding: AppPaddings.hrSmall,
-                      trackHeight: 1.75,
-                      inactiveTrackColor: appColors.secondary.withAlpha(75),
-                      thumbShape: const RoundSliderThumbShape(
-                        enabledThumbRadius: AppSpacing.medium,
-                      ),
-                    ),
-                    child: Directionality(
-                      textDirection: .rtl,
-                      child: Slider(
-                        allowedInteraction: .slideThumb,
-                        padding: .only(
-                          left: AppSpacing.medium,
-                          bottom: bottomInset,
-                          right: AppSpacing.medium,
+                  Row(
+                    children: [
+                      SliderTheme(
+                        data: SliderTheme.of(context).copyWith(
+                          trackHeight: 1.75,
+                          inactiveTrackColor: appColors.secondary.withAlpha(75),
+                          thumbShape: const RoundSliderThumbShape(
+                            enabledThumbRadius: AppSpacing.medium,
+                          ),
                         ),
-                        showValueIndicator: .alwaysVisible,
-                        value: currentPage.toDouble(),
-                        label: '${currentPage.round()}',
-                        min: 1,
-                        max: AppConstantValues.totalMushafPageCount.toDouble(),
-                        divisions: AppConstantValues.totalMushafPageCount - 1,
-                        onChanged: (v) => {
-                          context.read<MushafPageNumberState>().setPageNumber(v.round()),
-                        },
-                        onChangeEnd: (v) {
-                          final target = v.round();
-                          context.read<MushafPageNumberState>().setPageNumber(target);
-                          if (widget.pageController.hasClients) {
-                            widget.pageController.jumpToPage(target - 1);
-                          }
-                        },
+                        child: Directionality(
+                          textDirection: .rtl,
+                          child: Flexible(
+                            child: Slider(
+                              allowedInteraction: .slideThumb,
+                              showValueIndicator: .alwaysVisible,
+                              value: currentPage.toDouble(),
+                              label: '${currentPage.round()}',
+                              min: 1,
+                              max: AppConstantValues.totalMushafPageCount.toDouble(),
+                              divisions: AppConstantValues.totalMushafPageCount - 1,
+                              onChanged: (v) => {
+                                context.read<MushafPageNumberState>().setPageNumber(v.round()),
+                              },
+                              onChangeEnd: (v) {
+                                final target = v.round();
+                                context.read<MushafPageNumberState>().setPageNumber(target);
+                                if (widget.pageController.hasClients) {
+                                  widget.pageController.jumpToPage(target - 1);
+                                }
+                              },
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
+                      IconButton.filledTonal(
+                        isSelected: isFavorite,
+                        onPressed: () => context.read<FavoriteMushafPagesState>().toggle(currentPage),
+                        tooltip: AppStrings.favorites,
+                        icon: const Icon(Icons.bookmark_border_rounded),
+                        selectedIcon: const Icon(Icons.bookmark_rounded),
+                      ),
+                    ],
                   ),
                 ],
               ),

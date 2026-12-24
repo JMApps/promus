@@ -70,7 +70,7 @@ class LastSurahNameItem extends StatelessWidget {
                   FontFamilies.glyphForSurahNumber(surah.surahNumber),
                   style: TextStyle(
                     color: appColors.primary,
-                    fontFamily: FontFamilies.surahHeader,
+                    fontFamily: FontFamilies.surahNameV4,
                     fontSize: 25.0,
                     height: 1,
                   ),

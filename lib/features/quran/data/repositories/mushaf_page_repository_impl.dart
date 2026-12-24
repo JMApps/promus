@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 import '../../../../core/database/constants/column_names.dart';
 import '../../../../core/database/constants/table_names.dart';
 import '../../../../core/database/mushaf_database_helper.dart';

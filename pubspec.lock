@@ -8,14 +8,22 @@ packages:
       relative: true
     source: path
     version: "2.0.0+1"
+  arabic_justified_text:
+    dependency: "direct main"
+    description:
+      name: arabic_justified_text
+      sha256: "4b4cd719950551e15a2df6ab93d998b52e626a48756641476abe696f28a22a99"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.4"
   archive:
     dependency: transitive
     description:
       name: archive
-      sha256: "2fda90592c0afd219c5e285618a98da835cd10df38372666093d25dfe457a2d0"
+      sha256: "57670d6054bd89d25a1ad52c56ffb8e126e2bef28302e0d36c9a1368a7e74cce"
       url: "https://pub.dev"
     source: hosted
-    version: "4.7.1"
+    version: "4.8.0"
   args:
     dependency: transitive
     description:
@@ -288,10 +296,10 @@ packages:
     dependency: "direct main"
     description:
       name: hive_ce
-      sha256: b984d9ddc473b908de099d902d6b87cd34411a4e0142cb51fafed21a978e449b
+      sha256: "819e229ef6136ddd34709072b8d69a67613e81bee0c0cd4c48ef30804cad805a"
       url: "https://pub.dev"
     source: hosted
-    version: "2.25.1"
+    version: "2.26.2"
   home_widget:
     dependency: "direct main"
     description:
@@ -765,18 +773,18 @@ packages:
     dependency: transitive
     description:
       name: syncfusion_flutter_core
-      sha256: "880c3048a82a80d34b38970c502b8229c3b2f44286ca959b7a97f4ba83ea6cc7"
+      sha256: a0553888f618fed66b7c703422f4a800e2134140ca18832d4494a6f84fdb4f71
       url: "https://pub.dev"
     source: hosted
-    version: "36.1.28"
+    version: "36.1.30"
   syncfusion_localizations:
     dependency: "direct main"
     description:
       name: syncfusion_localizations
-      sha256: "0e33831970ca07afab9777f3c85a3e6ff488befb97290360c41145c128bd324c"
+      sha256: "60d23a6dbb205cdea1c53d4948cc1fbbc54a85bebc96aa8057defa7feda2fb98"
       url: "https://pub.dev"
     source: hosted
-    version: "36.1.28"
+    version: "36.1.30"
   synchronized:
     dependency: transitive
     description:
