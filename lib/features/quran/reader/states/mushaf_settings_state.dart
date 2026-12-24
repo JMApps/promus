@@ -12,6 +12,11 @@ class MushafSettingsState extends ChangeNotifier {
 
   final Box _box;
 
+  late bool _mushafMode = _box.get(
+    AppConstantKeys.keyMushafMode,
+    defaultValue: AppConstantValues.defaultPageListMode,
+  ) as bool;
+
   late double _arabicSize = _readSize(
     AppConstantKeys.keyMushafArabicTextSize,
     AppConstantValues.defaultArabicSize,
@@ -45,8 +50,8 @@ class MushafSettingsState extends ChangeNotifier {
   double get translationSize => _translationSize;
   bool get showTranslationKuliev => _showTranslationKuliev;
   bool get showTranslationAbuAdel => _showTranslationAbuAdel;
-
   bool get pageMode => _pageMode;
+  bool get mushafMode => _mushafMode;
 
   /// Всё по умолчанию — кнопка «Сброс» неактивна.
   bool get isDefault => _arabicSize == AppConstantValues.defaultArabicSize && _translationSize == AppConstantValues.defaultTranslationSize && _showTranslationKuliev == AppConstantValues.defaultShowTranslation && _showTranslationAbuAdel == AppConstantValues.defaultShowTranslationAbuAdel;
@@ -84,6 +89,12 @@ class MushafSettingsState extends ChangeNotifier {
   void changePageMode() {
     _pageMode = !_pageMode;
     unawaited(_box.put(AppConstantKeys.keyFortressPageMode, _pageMode));
+    notifyListeners();
+  }
+
+  void toggleMushafMode() {
+    _mushafMode = !_mushafMode;
+    unawaited(_box.put(AppConstantKeys.keyMushafMode, _mushafMode));
     notifyListeners();
   }
 
