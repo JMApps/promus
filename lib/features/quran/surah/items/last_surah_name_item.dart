@@ -11,6 +11,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../data/args/reader_args.dart';
 import '../../domain/entities/surah_name_entity.dart';
 import '../../states/mushaf_page_number_state.dart';
+import '../../states/mushaf_page_state.dart';
 
 class LastSurahNameItem extends StatelessWidget {
   const LastSurahNameItem({
@@ -44,7 +45,9 @@ class LastSurahNameItem extends StatelessWidget {
           elevation: 0,
           color: Colors.transparent,
           child: ListTile(
-            onTap: () {
+            onTap: () async{
+              await context.read<MushafPageState>().preparePage(surah.startPageNumber);
+              if (!context.mounted) return;
               context.read<MushafPageNumberState>().setPageNumber(page);
               Navigator.pushNamed(
                 context,

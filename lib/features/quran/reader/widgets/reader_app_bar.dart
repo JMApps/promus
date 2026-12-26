@@ -8,6 +8,7 @@ import '../../domain/entities/surah_name_entity.dart';
 import '../../states/mushaf_page_meta_state.dart';
 import '../../states/mushaf_page_number_state.dart';
 import '../../surah/states/surah_name_state.dart';
+import '../states/mushaf_selection_state.dart';
 import '../states/mushaf_settings_state.dart';
 import '../states/reader_app_bar_state.dart';
 import 'mushaf_settings_button.dart';
@@ -63,6 +64,10 @@ class ReaderAppBar extends StatelessWidget {
               mushafMode ? const MushafSettingsButton() : const SizedBox(),
               IconButton.filledTonal(
                 onPressed: () {
+                  final selection = context.read<MushafSelectionState>();
+                  if (selection.selected != null) {
+                    selection.clear();
+                  }
                   context.read<MushafSettingsState>().toggleMushafMode();
                 },
                 icon: Icon(

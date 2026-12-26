@@ -1,15 +1,16 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/core/constants/icon_paths.dart';
+import 'package:provider/provider.dart';
 
+import '../../../../core/constants/app_constant_values.dart';
 import '../../../../core/constants/font_families.dart';
+import '../../../../core/constants/icon_paths.dart';
 import '../../../../core/enums/line_type.dart';
 import '../../domain/entities/mushaf_page_entity.dart';
-
-// + импорт FontFamilies
-
+import '../states/mushaf_selection_state.dart';
 class MushafLine extends StatelessWidget {
   const MushafLine({
     super.key,
+    required this.selectedKey,
     required this.words,
     required this.width,
     required this.fontSize,
@@ -20,6 +21,7 @@ class MushafLine extends StatelessWidget {
   final double width;
   final double fontSize;
   final String fontFamily;
+  final String? selectedKey;
 
   @override
   Widget build(BuildContext context) {
@@ -38,8 +40,8 @@ class MushafLine extends StatelessWidget {
             ),
           ),
           FractionallySizedBox(
-            widthFactor: 0.45, // ширина окна в рамке
-            heightFactor: 0.75, // высота окна в рамке
+            widthFactor: 0.45,
+            heightFactor: 0.75,
             child: FittedBox(
               child: Text(
                 String.fromCharCode(
@@ -76,18 +78,43 @@ class MushafLine extends StatelessWidget {
           child: Row(
             textDirection: .rtl,
             mainAxisAlignment: line.isCentered ? .center : .spaceBetween,
-            spacing: fontSize * 0.12,
             children: [
               for (final word in words)
-                Text(
-                  word.glyph ?? '',
-                  textDirection: .rtl,
-                  style: TextStyle(
-                    color: RegExp(r'^[٠-٩]+$').hasMatch(word.word ?? '') ? appColors.primary : appColors.onSurface,
-                    fontFamily: fontFamily,
-                    fontSize: fontSize,
-                    height: 1.5,
-                  ),
+                Builder(
+                  builder: (wordContext) {
+                    void select() {
+                      final box = wordContext.findRenderObject()! as RenderBox;
+                      wordContext.read<MushafSelectionState>().toggle(
+                        word,
+                        Rect.fromPoints(
+                          box.localToGlobal(.zero),
+                          box.localToGlobal(box.size.bottomRight(.zero)),
+                        ),
+                      );
+                    }
+
+                    return GestureDetector(
+                      behavior: .opaque,
+                      onLongPress: select,
+                      onTap: selectedKey == null ? null : select,
+                      child: ColoredBox(
+                        color: MushafSelectionState.keyOf(word) == selectedKey ? appColors.primary.withValues(alpha: 0.15) : Colors.transparent,
+                        child: Padding(
+                          padding: .symmetric(horizontal: fontSize * 0.06),
+                          child: Text(
+                            word.glyph ?? '',
+                            textDirection: .rtl,
+                            style: TextStyle(
+                              color: AppConstantValues.ayahNumberRegular.hasMatch(word.word ?? '') ? appColors.primary : appColors.onSurface,
+                              fontFamily: fontFamily,
+                              fontSize: fontSize,
+                              height: 1.5,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
                 ),
             ],
           ),

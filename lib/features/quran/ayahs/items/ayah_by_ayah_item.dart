@@ -79,12 +79,12 @@ class AyahByAyahItem extends StatelessWidget {
                     child: Text(verseKey),
                   ),
                   if (row.tafseerKey != null) ...[
-                    const SizedBox(width: AppSpacing.medium),
                     Tooltip(
                       message: AppStrings.tafseerAsSaadi,
                       child: TafseerButton(
                         tafseerKey: row.tafseerKey!,
                         tafseerTextSize: translationSize,
+                        buttonColor: appColors.primary,
                         verseKey: verseKey,
                       ),
                     ),

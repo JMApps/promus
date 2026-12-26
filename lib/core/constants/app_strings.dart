@@ -177,7 +177,7 @@ abstract final class AppStrings {
   static const String translationTextSize = 'Размер перевода';
   static const String textSize = 'Размер текста';
   static const String nextEvent = 'Следующее событие';
-  static const nowLabel = 'Сейчас';
+  static const String translation = 'Перевод';
   static const String favorites = 'Избранное';
   static const String favoritePages = 'Избранные страницы';
   static const String favoriteChapters = 'Избранные главы';

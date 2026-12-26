@@ -70,7 +70,7 @@ class _ReaderBottomBarState extends State<ReaderBottomBar> {
                           child: Flexible(
                             child: Slider(
                               allowedInteraction: .slideThumb,
-                              showValueIndicator: .alwaysVisible,
+                              showValueIndicator: .onDrag,
                               value: currentPage.toDouble(),
                               label: '${currentPage.round()}',
                               min: 1,

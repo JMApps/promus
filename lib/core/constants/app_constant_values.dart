@@ -21,4 +21,5 @@ abstract final class AppConstantValues {
   static const bool defaultShowTranslationAbuAdel = false;
 
   static const bool defaultPageListMode = false;
+  static final ayahNumberRegular = RegExp(r'^[٠-٩]+$');
 }

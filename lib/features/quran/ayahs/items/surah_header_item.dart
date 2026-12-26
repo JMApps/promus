@@ -1,11 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
+import 'package:promus/core/theme/app_paddings.dart';
 
 import '../../../../../core/constants/font_families.dart';
-import '../../../../../core/theme/app_paddings.dart';
-import '../../../../../core/theme/app_radius.dart';
-import '../../../../core/constants/app_strings.dart';
-import '../../surah/states/surah_name_state.dart';
+import '../../../../core/constants/icon_paths.dart';
 
 class SurahHeaderItem extends StatelessWidget {
   const SurahHeaderItem({
@@ -18,31 +15,40 @@ class SurahHeaderItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
-    final surahNameTranscription = context.select<SurahNameState, String>((s) =>
-      s.surahByNumber(surahNumber: surahNumber)?.nameTranscription ?? '${AppStrings.surah} $surahNumber',
-    );
-    return Container(
-      padding: AppPaddings.medium,
-      margin: AppPaddings.medium,
-      width: .infinity,
-      alignment: .center,
-      decoration: BoxDecoration(
-        color: appColors.inversePrimary.withAlpha(75),
-        borderRadius: AppRadius.medium,
-      ),
-      child: Column(
-        children: [
-          Text(
-            surahNameTranscription,
-            style: TextStyle(
-              fontSize: 19.0,
-              fontFamily: FontFamilies.ptSans,
-              color: appColors.primary,
+    return Padding(
+      padding: AppPaddings.bottomSmall,
+      child: SizedBox(
+        height: 45,
+        child: Stack(
+          alignment: .center,
+          children: [
+            Positioned.fill(
+              child: Image.asset(
+                IconPaths.iconMainFrame,
+                color: appColors.primary,
+                colorBlendMode: .srcIn,
+                fit: .fill,
+              ),
             ),
-            textAlign: .center,
-            overflow: .ellipsis,
-          ),
-        ],
+            FractionallySizedBox(
+              widthFactor: 0.45,
+              heightFactor: 0.75,
+              child: FittedBox(
+                child: Text(
+                  String.fromCharCode(
+                    surahNumber == 102 ? 0xE102 : 0xE000 + surahNumber,
+                  ),
+                  style: TextStyle(
+                    fontFamily: FontFamilies.surahNameV2,
+                    color: appColors.primary,
+                    fontSize: 22.0,
+                    height: 1,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
