@@ -71,7 +71,7 @@ class AyahPopup extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.translate),
+                  icon: const Icon(Icons.language_rounded),
                   tooltip: AppStrings.translation,
                   visualDensity: .comfortable,
                   onPressed: () {
