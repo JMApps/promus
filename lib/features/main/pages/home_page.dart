@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/features/main/widgets/swipeable_bottom_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:salomon_bottom_bar/salomon_bottom_bar.dart';
 
@@ -106,10 +107,15 @@ class _HomePageState extends State<HomePage> {
                 color: appColors.primaryContainer.withAlpha(055),
                 borderRadius: AppRadius.large,
               ),
-              child: SalomonBottomBar(
-                itemShape: AppShapes.medium,
-                selectedItemColor: appColors.primary,
-                unselectedItemColor: appColors.onSurface.withAlpha(185),
+              child: SwipeableBottomBar(
+                currentIndex: currentNavigatorIndex,
+                onChanged: (int index) {
+                  if (currentNavigatorIndex != index) {
+                    context.read<MainState>().changeNavigationIndex(index);
+                  } else {
+                    _scrollCurrentTabToTop(index);
+                  }
+                },
                 items: [
                   SalomonBottomBarItem(
                     icon: const MainNavigationIcon(
@@ -144,14 +150,6 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                 ],
-                currentIndex: currentNavigatorIndex,
-                onTap: (int index) {
-                  if (currentNavigatorIndex != index) {
-                    context.read<MainState>().changeNavigationIndex(index);
-                  } else {
-                    _scrollCurrentTabToTop(index);
-                  }
-                },
               ),
             ),
           ),
