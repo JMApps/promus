@@ -27,8 +27,8 @@ android {
         applicationId = "taqweem.apps.promus"
         minSdk = 25
         targetSdk = 37
-        versionCode = 14
-        versionName = "1.1.4"
+        versionCode = 15
+        versionName = "1.1.5"
     }
 
     signingConfigs {
