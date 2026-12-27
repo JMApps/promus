@@ -22,4 +22,6 @@ abstract final class AppConstantValues {
 
   static const bool defaultPageListMode = false;
   static final ayahNumberRegular = RegExp(r'^[٠-٩]+$');
+
+  static const int windowRadius = 2;
 }

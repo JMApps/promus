@@ -18,8 +18,6 @@ class MushafPageState extends ChangeNotifier {
 
   int _windowGeneration = 0;
 
-  static const int _windowRadius = 1;
-
   Set<int> _activeWindow = const {};
 
   MushafPageLoadState getPageState(int page) {
@@ -74,17 +72,6 @@ class MushafPageState extends ChangeNotifier {
     }
   }
 
-  Future<void> prefetchFonts(int page) async {
-    for (final next in [page + 2, page - 2]) {
-      if (!_isValidPage(next)) continue;
-      try {
-        await QcfFontLoader.load(next);
-      } catch (_) {
-        // повторится в loadPage
-      }
-    }
-  }
-
   Future<void> preparePage(int page) {
     unawaited(loadWindow(page));
     return loadPage(page);
@@ -116,7 +103,7 @@ class MushafPageState extends ChangeNotifier {
   List<int> _buildWindow(int page) {
     return [
       page,
-      for (var offset = 1; offset <= _windowRadius; offset++) ...[
+      for (var offset = 1; offset <= AppConstantValues.windowRadius; offset++) ...[
         if (_isValidPage(page + offset)) page + offset,
         if (_isValidPage(page - offset)) page - offset,
       ],

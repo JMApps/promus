@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
-import '../../../../core/enums/line_type.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/entities/mushaf_page_entity.dart';
@@ -14,7 +13,6 @@ import '../../states/mushaf_page_meta_state.dart';
 import '../../surah/states/surah_name_state.dart';
 import '../states/mushaf_selection_state.dart';
 import '../widgets/Qcf_font_loader.dart';
-import '../widgets/cached_mushaf_line.dart';
 import '../widgets/mushaf_line.dart';
 
 class MushafPageItem extends StatelessWidget {
@@ -39,7 +37,9 @@ class MushafPageItem extends StatelessWidget {
       (s) => s.metaByPageNumber(pageNumber),
     );
     final surahName = context.select<SurahNameState, SurahNameEntity?>(
-      (s) => pageMeta == null ? null : s.surahByNumber(surahNumber: pageMeta.surahNumber),
+      (s) => pageMeta == null
+          ? null
+          : s.surahByNumber(surahNumber: pageMeta.surahNumber),
     );
     final sortedRows = [...rows]
       ..sort((a, b) {
@@ -100,23 +100,11 @@ class MushafPageItem extends StatelessWidget {
                 return Column(
                   mainAxisAlignment: .center,
                   children: [
-                    for (final words in lines.values)
+                    for (final (_, words) in lines.values.indexed)
                       SizedBox(
                         width: width,
                         height: lineHeight * scale,
-                        child: words.first.lineType == LineType.ayah ? CachedMushafLine(
-                          cacheKey: '$pageNumber:${words.first.lineNumber}:$width: ${width * fontRatio * scale}:${lineHeight * scale}: ${appColors.primary}:${appColors.onSurface}: ${MediaQuery.devicePixelRatioOf(context)}',
-                          page: pageNumber,
-                          capture: captureLines,
-                          live: words.any((w) => MushafSelectionState.keyOf(w) == selectedKey),
-                          child: MushafLine(
-                            selectedKey: selectedKey,
-                            words: words,
-                            width: width,
-                            fontSize: width * fontRatio * scale,
-                            fontFamily: QcfFontLoader.family(pageNumber),
-                          ),
-                        ) : MushafLine(
+                        child: MushafLine(
                           selectedKey: selectedKey,
                           words: words,
                           width: width,
