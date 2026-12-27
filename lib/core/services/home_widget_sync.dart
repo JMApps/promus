@@ -32,6 +32,9 @@ class HomeWidgetSync with WidgetsBindingObserver {
   static const String prayersWidgetKind = 'PrayersWidget';
   static const String sunnahWidgetKind = 'SunnahWidget';
 
+  static const String prayersAndroidName = 'PrayerWidgetProvider';
+  static const String sunnahAndroidName = 'SunnahWidgetProvider';
+
   /// Формат данных. Меняйте вместе с декодером в Swift.
   static const int _formatVersion = 1;
 
@@ -56,8 +59,10 @@ class HomeWidgetSync with WidgetsBindingObserver {
     required List<Listenable> listenables,
   }) async {
     // Пока только iOS: на Android нет провайдера виджета, и updateWidget упадёт.
-    if (!Platform.isIOS || _started) return;
+    if (!(Platform.isIOS || Platform.isAndroid) || _started) return;
     _started = true;
+
+    if (Platform.isIOS) await HomeWidget.setAppGroupId(appGroupId);
 
     await HomeWidget.setAppGroupId(appGroupId);
     // Не перезагружаем виджеты на каждый запуск, если данные не изменились.
@@ -92,8 +97,8 @@ class HomeWidgetSync with WidgetsBindingObserver {
       _lastPayload = payload;
 
       await HomeWidget.saveWidgetData<String>(dataKey, payload);
-      await HomeWidget.updateWidget(iOSName: prayersWidgetKind);
-      await HomeWidget.updateWidget(iOSName: sunnahWidgetKind);
+      await HomeWidget.updateWidget(iOSName: prayersWidgetKind, androidName: prayersAndroidName);
+      await HomeWidget.updateWidget(iOSName: sunnahWidgetKind, androidName: sunnahAndroidName);
       debugPrint('[HomeWidgetSync] updated, ${payload.length} bytes');
     } catch (e, st) {
       debugPrint('[HomeWidgetSync] failed: $e\n$st');
