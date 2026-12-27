@@ -6,7 +6,7 @@
 
     <stroke
         android:width="0.4dp"
-        android:color="#66FFFFFF" />
+        android:color="@color/color_ln" />
 
     <corners android:radius="18dp" />
 

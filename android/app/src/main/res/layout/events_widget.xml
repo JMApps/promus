@@ -39,7 +39,7 @@
         android:layout_height="match_parent"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:padding="7dp">
 
         <!-- Иконка и название молитвы -->
         <LinearLayout
@@ -61,6 +61,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:maxLines="1"
+                android:textColor="@color/color_ln"
                 android:text="Аср"
                 android:textSize="17sp" />
 
@@ -74,6 +75,7 @@
             android:fontFamily="sans-serif"
             android:gravity="center"
             android:maxLines="1"
+            android:textColor="@color/color_ln"
             android:text="15:26"
             android:textSize="22.5sp"
             android:textStyle="bold" />
@@ -85,7 +87,8 @@
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif"
             android:fontFeatureSettings="tnum"
-            android:textSize="16sp" />
+            android:textColor="@color/color_er"
+            android:textSize="17sp" />
 
     </LinearLayout>
 

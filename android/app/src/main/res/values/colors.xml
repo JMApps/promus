@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="window_bg">#F5FBF8</color>
+    <color name="window_bg">#D6D6D6</color>
+    <color name="color_ln">#2D2D2D</color>
+    <color name="color_er">#E12424</color>
 </resources>
