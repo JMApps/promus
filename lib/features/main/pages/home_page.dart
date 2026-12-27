@@ -94,10 +94,8 @@ class _HomePageState extends State<HomePage> {
           children: _mainPages,
         ),
         extendBody: true,
-        bottomNavigationBar: MediaQuery.removePadding(
-          context: context,
-          removeTop: true,
-          removeBottom: true,
+        bottomNavigationBar: SafeArea(
+          top: true,
           child: Card(
             elevation: 0.25,
             margin: AppPaddings.withoutTopMedium,

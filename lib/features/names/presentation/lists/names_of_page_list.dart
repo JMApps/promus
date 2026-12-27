@@ -92,7 +92,7 @@ class _NamesOfPageListState extends State<NamesOfPageList> {
           ),
         ),
         Padding(
-          padding: AppPaddings.medium.copyWith(
+          padding: AppPaddings.withoutTopMedium.copyWith(
             bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium,
           ),
           child: Center(
@@ -108,6 +108,7 @@ class _NamesOfPageListState extends State<NamesOfPageList> {
             ),
           ),
         ),
+        const SizedBox(height: AppSpacing.small),
       ],
     );
   }

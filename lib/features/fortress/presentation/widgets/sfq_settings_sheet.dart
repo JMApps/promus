@@ -17,9 +17,9 @@ class SFQSettingsSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SFQState>();
-
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return SingleChildScrollView(
-      padding: AppPaddings.withoutTopMedium.copyWith(),
+      padding: AppPaddings.withoutTopMedium.copyWith(bottom: bottomPadding),
       child: Column(
         mainAxisSize: .min,
         crossAxisAlignment: .stretch,
@@ -51,6 +51,7 @@ class SFQSettingsSheet extends StatelessWidget {
             onPressed: settings.isDefault ? null : settings.reset,
             child: const Text(AppStrings.reset, style: AppTextStyles.medium),
           ),
+          const SizedBox(),
         ],
       ),
     );

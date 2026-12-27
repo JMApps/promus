@@ -21,6 +21,7 @@ class GemsList extends StatelessWidget {
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
     final topPadding = MediaQuery.paddingOf(context).top;
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
       body: RawScrollbar(
         padding: .only(top: topPadding + kToolbarHeight),
@@ -61,16 +62,19 @@ class GemsList extends StatelessWidget {
                 const GemSettingsButton(),
               ],
             ),
-            SliverList.builder(
-              itemCount: citations.length,
-              itemBuilder: (context, index) {
-                final citation = citations[index];
-                return GemItem(
-                  citationModel: citation,
-                  citationLength: citations.length,
-                  index: index,
-                );
-              },
+            SliverPadding(
+              padding: .only(bottom: bottomPadding),
+              sliver: SliverList.builder(
+                itemCount: citations.length,
+                itemBuilder: (context, index) {
+                  final citation = citations[index];
+                  return GemItem(
+                    citationModel: citation,
+                    citationLength: citations.length,
+                    index: index,
+                  );
+                },
+              ),
             ),
           ],
         ),

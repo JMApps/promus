@@ -16,11 +16,11 @@ class MushafSettingsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final settings = context.watch<MushafSettingsState>();
     final hasTranslation = settings.showTranslationKuliev || settings.showTranslationAbuAdel;
-
     return SingleChildScrollView(
-      padding: AppPaddings.withoutTopMedium,
+      padding: AppPaddings.withoutTopMedium.copyWith(bottom: bottomPadding),
       child: Column(
         mainAxisSize: .min,
         crossAxisAlignment: .stretch,
@@ -58,6 +58,7 @@ class MushafSettingsSheet extends StatelessWidget {
             onPressed: settings.isDefault ? null : settings.reset,
             child: const Text(AppStrings.reset, style: AppTextStyles.medium),
           ),
+          const SizedBox(),
         ],
       ),
     );

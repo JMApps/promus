@@ -29,6 +29,7 @@ class MainPrayerPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
       appBar: AppBar(
         title: Text.rich(
@@ -78,11 +79,11 @@ class MainPrayerPage extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         controller: scrollController,
-        padding: const .only(
+        padding: .only(
           top: AppSpacing.small,
           left: AppSpacing.small,
           right: AppSpacing.small,
-          bottom: kBottomNavigationBarHeight + AppSpacing.small,
+          bottom: bottomPadding - AppSpacing.medium,
         ),
         child: const Column(
           crossAxisAlignment: .stretch,

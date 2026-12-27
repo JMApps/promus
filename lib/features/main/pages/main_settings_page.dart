@@ -14,9 +14,11 @@ class MainSettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
       appBar: AppBar(title: const Text(AppStrings.settings)),
       body: ListView(
+        padding: AppPaddings.small.copyWith(bottom: bottomPadding),
         children: [
           const Padding(
             padding: AppPaddings.medium,

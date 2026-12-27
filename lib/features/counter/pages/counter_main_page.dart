@@ -10,6 +10,7 @@ class CounterMainPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
       appBar: AppBar(
         title: const Text(AppStrings.titleCounter),
@@ -24,7 +25,7 @@ class CounterMainPage extends StatelessWidget {
         ],
       ),
       body: Padding(
-        padding: const .only(bottom: kBottomNavigationBarHeight),
+        padding: .only(bottom: bottomPadding),
         child: OrientationBuilder(
           builder: (context, orientation) => CounterLayout(
             axis: orientation == .portrait ? .vertical : .horizontal,

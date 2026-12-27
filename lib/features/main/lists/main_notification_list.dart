@@ -18,9 +18,9 @@ class MainNotificationList extends StatelessWidget {
   Widget build(BuildContext context) {
     final notificationsState = context.watch<NotificationSettingsState>();
     final allEnabled = notificationsState.allEnabled;
-
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return ListView(
-      padding: AppPaddings.small,
+      padding: AppPaddings.small.copyWith(bottom: bottomPadding),
       children: [
         Card(
           child: Padding(

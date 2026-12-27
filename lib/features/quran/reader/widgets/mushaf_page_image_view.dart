@@ -69,6 +69,12 @@ class _MushafPageImageViewState extends State<MushafPageImageView> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
+        debugPrint(
+          'page=${widget.pageNumber} box=${constraints.biggest} '
+              'screen=${MediaQuery.sizeOf(context)} '
+              'padding=${MediaQuery.paddingOf(context)} '
+              'viewPadding=${MediaQuery.viewPaddingOf(context)}',
+        );
         final MushafRenderSpec spec = (
           size: constraints.biggest,
           pixelRatio: pixelRatio,

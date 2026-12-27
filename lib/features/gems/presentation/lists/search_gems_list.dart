@@ -15,13 +15,13 @@ class SearchGemsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     if (citations.isEmpty) {
       return const SearchIsEmptyWidget();
     }
-
     return Scrollbar(
       child: ListView.builder(
-        padding: AppPaddings.small,
+        padding: AppPaddings.small.copyWith(bottom: bottomPadding),
         itemCount: citations.length,
         itemBuilder: (context, index) {
           final citation = citations[index];

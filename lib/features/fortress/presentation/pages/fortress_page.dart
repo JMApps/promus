@@ -22,6 +22,7 @@ class FortressPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mqPadding = MediaQuery.paddingOf(context);
+    final bottomPadding = mqPadding.bottom;
     final appColors = Theme.of(context).colorScheme;
     final isLoading = context.select<FortressChapterState, bool>((s) => s.isLoading);
     final error = context.select<FortressChapterState, Object?>((s) => s.error);
@@ -95,7 +96,7 @@ class FortressPage extends StatelessWidget {
                 ),
               ),
               SliverPadding(
-                padding: const .only(bottom: kBottomNavigationBarHeight + AppSpacing.medium * 1.5),
+                padding: .only(bottom: bottomPadding),
                 sliver: FortressChapterList(fortressChapters: chapters),
               ),
             ],

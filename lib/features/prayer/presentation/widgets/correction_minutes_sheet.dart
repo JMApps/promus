@@ -18,6 +18,7 @@ class CorrectionMinutesSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final times = context.select<PrayerState, PrayerTimes>((s) => s.prayerTimes);
     final adjustments = context.select<PrayerState, (int, int, int, int, int, int)>(
       (s) => (
@@ -72,7 +73,7 @@ class CorrectionMinutesSheet extends StatelessWidget {
     ];
 
     return SingleChildScrollView(
-      padding: AppPaddings.withoutTopMedium,
+      padding: AppPaddings.withoutTopMedium.copyWith(bottom: bottomPadding),
       child: Column(
         mainAxisSize: .min,
         crossAxisAlignment: .stretch,
@@ -93,6 +94,7 @@ class CorrectionMinutesSheet extends StatelessWidget {
               style: AppTextStyles.medium,
             ),
           ),
+          const SizedBox(),
         ],
       ),
     );

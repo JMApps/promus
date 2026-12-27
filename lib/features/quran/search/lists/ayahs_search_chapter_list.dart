@@ -15,8 +15,9 @@ class AyahSearchList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return ListView.builder(
-      padding: .zero,
+      padding: .only(bottom: bottomPadding),
       itemCount: searchResultList.length,
       itemBuilder: (context, index) {
         final ayah = searchResultList[index];

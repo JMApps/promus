@@ -23,7 +23,7 @@ class FavoriteFortressChaptersSheet extends StatelessWidget {
     final chapterNumbers = context.watch<FavoriteFortressChaptersState>().chapters;
     final fortressChaptersState = context.read<FortressChapterState>();
     final appColors = Theme.of(context).colorScheme;
-    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
 
     if (chapterNumbers.isEmpty) {
       return Column(
@@ -50,7 +50,7 @@ class FavoriteFortressChaptersSheet extends StatelessWidget {
 
     return Scrollbar(
       child: ListView.builder(
-        padding: .only(bottom: bottomInset),
+        padding: .only(bottom: bottomPadding),
         itemCount: chapterNumbers.length,
         itemBuilder: (context, index) {
           final chapterNumber = chapterNumbers[index];

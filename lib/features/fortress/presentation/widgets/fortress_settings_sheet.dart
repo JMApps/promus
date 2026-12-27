@@ -17,9 +17,9 @@ class FortressSettingsSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = context.watch<FortressSettingsState>();
     final appColors = Theme.of(context).colorScheme;
-
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return SingleChildScrollView(
-      padding: AppPaddings.withoutTopMedium,
+      padding: AppPaddings.withoutTopMedium.copyWith(bottom: bottomPadding),
       child: Column(
         mainAxisSize: .min,
         crossAxisAlignment: .stretch,
@@ -95,6 +95,7 @@ class FortressSettingsSheet extends StatelessWidget {
               style: AppTextStyles.medium,
             ),
           ),
+          const SizedBox(),
         ],
       ),
     );

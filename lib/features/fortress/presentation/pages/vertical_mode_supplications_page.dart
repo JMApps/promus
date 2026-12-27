@@ -29,6 +29,7 @@ class VerticalModeSupplicationsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
     final topPadding = MediaQuery.paddingOf(context).top;
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final chapterModel = chapter;
     return Scaffold(
       body: RawScrollbar(
@@ -61,19 +62,26 @@ class VerticalModeSupplicationsPage extends StatelessWidget {
               ],
             ),
             SliverToBoxAdapter(
-              child: FortressChapterHeader(chapterTitle: chapterModel.chapterTitle),
+              child: FortressChapterHeader(
+                chapterTitle: chapterModel.chapterTitle,
+              ),
             ),
-            SliverList.builder(
-              itemCount: supplications.length,
-              itemBuilder: (context, index) {
-                final supplication = supplications[index];
-                return FortressSupplicationItem(
-                  supplicationModel: supplication,
-                  supplicationsLength: supplications.length,
-                  index: index,
-                );
-              },
-            )
+            SliverPadding(
+              padding: .only(
+                bottom: bottomPadding,
+              ),
+              sliver: SliverList.builder(
+                itemCount: supplications.length,
+                itemBuilder: (context, index) {
+                  final supplication = supplications[index];
+                  return FortressSupplicationItem(
+                    supplicationModel: supplication,
+                    supplicationsLength: supplications.length,
+                    index: index,
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),

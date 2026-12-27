@@ -25,6 +25,7 @@ class CounterSettingsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final state = context.read<MainCounterState>();
     final iconKey = context.select<MainCounterState, String>((s) => s.iconKey);
     final vibrateEveryEnabled = context.select<MainCounterState, bool>((s) => s.vibrateEveryEnabled);
@@ -32,7 +33,7 @@ class CounterSettingsSheet extends StatelessWidget {
 
     return SingleChildScrollView(
       child: Padding(
-        padding: AppPaddings.withoutTopMedium,
+        padding: AppPaddings.withoutTopMedium.copyWith(bottom: bottomPadding),
         child: Column(
           mainAxisSize: .min,
           crossAxisAlignment: .stretch,
@@ -69,6 +70,7 @@ class CounterSettingsSheet extends StatelessWidget {
               selected: {vibrateEvery},
               onSelectionChanged: vibrateEveryEnabled ? (selection) => state.setVibrateEvery(selection.first) : null,
             ),
+            const SizedBox(height: AppSpacing.small),
           ],
         ),
       ),

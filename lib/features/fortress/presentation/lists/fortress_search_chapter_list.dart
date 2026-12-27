@@ -14,13 +14,14 @@ class FortressSearchChapterList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     if (chapters.isEmpty) {
       return const SearchIsEmptyWidget();
     }
 
     return Scrollbar(
       child: ListView.builder(
-        padding: .zero,
+        padding: .only(bottom: bottomPadding),
         itemCount: chapters.length,
         itemBuilder: (context, index) {
           return FortressChapterItem(

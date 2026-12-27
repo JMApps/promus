@@ -49,6 +49,9 @@ class NamesOfSettingsSheet extends StatelessWidget {
             divisions: (AppConstantValues.maxTranslationSize - AppConstantValues.minTranslationSize).round(),
             onChanged: settings.setTextSize,
           ),
+          const SizedBox(),
+          const SizedBox(),
+          const SizedBox(),
         ],
       ),
     );

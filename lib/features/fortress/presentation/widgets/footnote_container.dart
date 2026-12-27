@@ -46,6 +46,7 @@ class _FootnoteContainerState extends State<FootnoteContainer> {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return Selector<FortressFootnoteState, (FortressFootnoteEntity?, bool, bool)>(
       selector: (_, state) => (
       state.cachedFootnoteById(widget.footnoteId),
@@ -63,7 +64,7 @@ class _FootnoteContainerState extends State<FootnoteContainer> {
         };
 
         return Container(
-          padding: AppPaddings.withoutTopMedium,
+          padding: AppPaddings.withoutTopMedium.copyWith(bottom: bottomPadding),
           child: html == null ? (isLoading ? const Center(child: CircularProgressIndicator.adaptive()) : const SizedBox.shrink()) : Html(
             data: html,
             style: {

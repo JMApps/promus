@@ -16,11 +16,11 @@ class ReaderAppBarState extends ChangeNotifier {
 
   Future<void> restoreSystemUI() async {
     await _showSystemUi();
+    _showAppBar = true;
   }
 
   Future<void> _showSystemUi() async {
     await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    _showAppBar = true;
   }
 
   Future<void> _hideSystemUi() async {

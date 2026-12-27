@@ -32,6 +32,7 @@ class _SFQListPageState extends State<SFQListPage> {
   @override
   Widget build(BuildContext context) {
     final mqPadding = MediaQuery.paddingOf(context);
+    final bottomPadding = mqPadding.bottom;
     final appColors = Theme.of(context).colorScheme;
     final allSupplications = widget.allSupplications;
     return Scaffold(
@@ -64,8 +65,8 @@ class _SFQListPageState extends State<SFQListPage> {
               ],
             ),
             SliverPadding(
-              padding: const .only(
-                bottom: kBottomNavigationBarHeight + AppSpacing.medium * 1.5,
+              padding: .only(
+                bottom: bottomPadding,
               ),
               sliver: SliverList.builder(
                 itemCount: allSupplications.length,

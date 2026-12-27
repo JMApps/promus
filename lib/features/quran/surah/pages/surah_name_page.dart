@@ -23,6 +23,7 @@ class SurahNamePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mqPadding = MediaQuery.paddingOf(context);
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final appColors = Theme.of(context).colorScheme;
     final isLoading = context.select<SurahNameState, bool>((s) => s.isLoading);
     final error = context.select<SurahNameState, Object?>((s) => s.error);
@@ -118,8 +119,8 @@ class SurahNamePage extends StatelessWidget {
                 ),
               ),
               SliverPadding(
-                padding: const .only(
-                  bottom: kBottomNavigationBarHeight + AppSpacing.medium * 1.5,
+                padding: .only(
+                  bottom: bottomPadding,
                 ),
                 sliver: SurahNameList(surahs: allSurahs),
               ),

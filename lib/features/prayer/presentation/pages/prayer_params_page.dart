@@ -17,6 +17,7 @@ class PrayerParamsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
       appBar: AppBar(
         title: const Text(AppStrings.params),
@@ -24,9 +25,9 @@ class PrayerParamsPage extends StatelessWidget {
           CorrectPrayerMinutes(),
         ],
       ),
-      body: const SingleChildScrollView(
-        padding: AppPaddings.hrSmallVrMedium,
-        child: Column(
+      body: SingleChildScrollView(
+        padding: AppPaddings.medium.copyWith(bottom: bottomPadding),
+        child: const Column(
           crossAxisAlignment: .stretch,
           spacing: AppSpacing.medium,
           children: [

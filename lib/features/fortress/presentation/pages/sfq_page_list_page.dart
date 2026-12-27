@@ -67,7 +67,7 @@ class _SFQPageListPageState extends State<SFQPageListPage> {
             ),
           ),
           Padding(
-            padding: AppPaddings.medium.copyWith(
+            padding: AppPaddings.withoutTopMedium.copyWith(
               bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium,
             ),
             child: Center(
@@ -83,6 +83,7 @@ class _SFQPageListPageState extends State<SFQPageListPage> {
               ),
             ),
           ),
+          const SizedBox(height: AppSpacing.medium),
         ],
       ),
     );
