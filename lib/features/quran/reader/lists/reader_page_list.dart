@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/features/quran/reader/widgets/quick_page_physics.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_constant_values.dart';
@@ -16,6 +15,7 @@ import '../../states/mushaf_page_state.dart';
 import '../../surah/states/surah_bookmark_state.dart';
 import '../items/read_item.dart';
 import '../states/mushaf_selection_state.dart';
+import '../widgets/mushaf_page_renderer.dart';
 
 class ReaderPageList extends StatefulWidget {
   const ReaderPageList({
@@ -56,7 +56,17 @@ class _ReaderPageListState extends State<ReaderPageList> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(_bookmarkState.addLastOpenedPage(_currentPage));
-      unawaited(_mushafPageState.loadWindow(_currentPage));
+      final cache = context.read<MushafPageImageCache>();
+      unawaited(
+        _mushafPageState.loadWindow(_currentPage).then((_) {
+          if (mounted) {
+            cache.warmUp(
+              _currentPage,
+              (p) => _mushafPageState.getPageState(p).lines,
+            );
+          }
+        }),
+      );
     });
   }
 
@@ -73,15 +83,26 @@ class _ReaderPageListState extends State<ReaderPageList> {
     return NotificationListener<ScrollEndNotification>(
       onNotification: (notification) {
         if (notification.depth == 0) {
-          unawaited(_mushafPageState.loadWindow(_currentPage));
+          final cache = context.read<MushafPageImageCache>();
+          unawaited(
+            _mushafPageState.loadWindow(_currentPage).then((_) {
+              if (mounted) {
+                cache.warmUp(
+                  _currentPage,
+                  (p) => _mushafPageState.getPageState(p).lines,
+                );
+              }
+            }),
+          );
         }
         return false;
       },
       child: PageView.builder(
-        physics: const QuickPagePhysics(),
+        physics: const ClampingScrollPhysics(),
         controller: widget.pageController,
         reverse: true,
-        allowImplicitScrolling: true,
+        padEnds: false,
+        clipBehavior: .hardEdge,
         itemCount: AppConstantValues.totalMushafPageCount,
         onPageChanged: (index) {
           context.read<MushafSelectionState>().clear();
@@ -92,9 +113,9 @@ class _ReaderPageListState extends State<ReaderPageList> {
           _currentPage = page;
 
           _pageNumberState.setPageNumber(page);
-          final neighboursReady = [page - 1, page + 1]
-              .where((p) => p >= 1 && p <= AppConstantValues.totalMushafPageCount)
-              .every(_mushafPageState.isPageLoaded);
+          final neighboursReady = [page - 1, page + 1].where(
+                (p) => p >= 1 && p <= AppConstantValues.totalMushafPageCount,
+              ).every(_mushafPageState.isPageLoaded);
           if (!neighboursReady) unawaited(_mushafPageState.loadWindow(page));
           unawaited(_bookmarkState.addLastOpenedPage(page));
         },
@@ -117,7 +138,8 @@ class _ReaderPageListState extends State<ReaderPageList> {
                         ),
                         const SizedBox(height: AppSpacing.medium),
                         FilledButton.tonal(
-                          onPressed: () => unawaited(_mushafPageState.loadPage(page)),
+                          onPressed: () =>
+                              unawaited(_mushafPageState.loadPage(page)),
                           child: const Text(AppStrings.retry),
                         ),
                       ],
@@ -131,6 +153,7 @@ class _ReaderPageListState extends State<ReaderPageList> {
                 );
               }
               return ReadItem(
+                lines: pageState.lines!,
                 rows: pageState.data!,
                 scrollToVerseKey: page == widget.pageNumber ? _jumpVerseKey : null,
                 pageNumber: page,

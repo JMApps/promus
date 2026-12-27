@@ -14,6 +14,7 @@ import '../states/mushaf_selection_state.dart';
 import '../states/mushaf_settings_state.dart';
 import '../states/reader_app_bar_state.dart';
 import '../widgets/ayah_popup.dart';
+import '../widgets/mushaf_page_renderer.dart';
 import '../widgets/reader_app_bar.dart';
 import '../widgets/reader_bottom_bar.dart';
 
@@ -54,6 +55,10 @@ class _MushafReaderPageState extends State<MushafReaderPage> {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        Provider(
+          create: (_) => MushafPageImageCache(),
+          dispose: (_, cache) => cache.dispose(),
+        ),
         ChangeNotifierProvider(
           create: (_) => AyahFlashState(),
         ),

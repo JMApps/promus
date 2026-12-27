@@ -87,7 +87,11 @@ class MushafPageState extends ChangeNotifier {
 
       if (!_activeWindow.contains(page)) return;
 
-      _pages[page] = MushafPageLoadState.loaded(data);
+      final lines = <int, List<MushafPageEntity>>{};
+      for (final row in data) {
+        (lines[row.lineNumber] ??= []).add(row);
+      }
+      _pages[page] = MushafPageLoadState.loaded(data, lines.values.toList());
     } catch (e) {
       if (_activeWindow.contains(page)) {
         _pages[page] = MushafPageLoadState.error(e);

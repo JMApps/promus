@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -12,20 +10,17 @@ import '../../domain/entities/surah_name_entity.dart';
 import '../../states/mushaf_page_meta_state.dart';
 import '../../surah/states/surah_name_state.dart';
 import '../states/mushaf_selection_state.dart';
-import '../widgets/Qcf_font_loader.dart';
-import '../widgets/mushaf_line.dart';
+import '../widgets/mushaf_page_image_view.dart';
 
 class MushafPageItem extends StatelessWidget {
   const MushafPageItem({
     super.key,
-    required this.rows,
+    required this.lines,
     required this.pageNumber,
-    this.captureLines = false,
   });
 
-  final List<MushafPageEntity> rows;
+  final List<List<MushafPageEntity>> lines;
   final int pageNumber;
-  final bool captureLines;
 
   @override
   Widget build(BuildContext context) {
@@ -37,22 +32,8 @@ class MushafPageItem extends StatelessWidget {
       (s) => s.metaByPageNumber(pageNumber),
     );
     final surahName = context.select<SurahNameState, SurahNameEntity?>(
-      (s) => pageMeta == null
-          ? null
-          : s.surahByNumber(surahNumber: pageMeta.surahNumber),
+      (s) => pageMeta == null ? null : s.surahByNumber(surahNumber: pageMeta.surahNumber),
     );
-    final sortedRows = [...rows]
-      ..sort((a, b) {
-        final lineCompare = a.lineNumber.compareTo(b.lineNumber);
-        if (lineCompare != 0) return lineCompare;
-
-        return (a.glyphId ?? 0).compareTo(b.glyphId ?? 0);
-      });
-
-    final lines = <int, List<MushafPageEntity>>{};
-    for (final row in sortedRows) {
-      (lines[row.lineNumber] ??= []).add(row);
-    }
 
     return Padding(
       padding: AppPaddings.hrSmallVrMedium,
@@ -79,43 +60,11 @@ class MushafPageItem extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                const linesPerPage = 15;
-                const fontRatio = 0.065;
-                const maxLineRatio = 0.1325;
-                const minLineRatio = 0.11;
-
-                final scale = pageNumber <= 2 ? 0.85 : 1.0;
-
-                final width = math.min(
-                  constraints.maxWidth / 1.05,
-                  constraints.maxHeight / (linesPerPage * minLineRatio),
-                );
-                final lineHeight = math.min(
-                  width * maxLineRatio,
-                  constraints.maxHeight / linesPerPage,
-                );
-
-                return Column(
-                  mainAxisAlignment: .center,
-                  children: [
-                    for (final (_, words) in lines.values.indexed)
-                      SizedBox(
-                        width: width,
-                        height: lineHeight * scale,
-                        child: MushafLine(
-                          selectedKey: selectedKey,
-                          words: words,
-                          width: width,
-                          fontSize: width * fontRatio * scale,
-                          fontFamily: QcfFontLoader.family(pageNumber),
-                        ),
-                      ),
-                  ],
-                );
-              },
-            ),
+            child: MushafPageImageView(
+            pageNumber: pageNumber,
+            lines: lines,
+            selectedKey: selectedKey,
+          ),
           ),
           Text(
             pageNumber.toString(),

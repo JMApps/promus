@@ -9,11 +9,13 @@ import 'mushaf_page_item.dart';
 class ReadItem extends StatelessWidget {
   const ReadItem({
     super.key,
+    required this.lines,
     required this.rows,
     this.scrollToVerseKey,
     required this.pageNumber,
   });
 
+  final List<List<MushafPageEntity>> lines;
   final List<MushafPageEntity> rows;
   final String? scrollToVerseKey;
   final int pageNumber;
@@ -27,7 +29,7 @@ class ReadItem extends StatelessWidget {
       rows: rows,
       scrollToVerseKey: scrollToVerseKey,
     ) : MushafPageItem(
-      rows: rows,
+      lines: lines,
       pageNumber: pageNumber,
     );
   }

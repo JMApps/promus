@@ -10,7 +10,10 @@ sealed class MushafPageLoadState {
 
   const factory MushafPageLoadState.initial() = _Initial;
   const factory MushafPageLoadState.loading() = _Loading;
-  const factory MushafPageLoadState.loaded(List<MushafPageEntity> data) = _Loaded;
+  const factory MushafPageLoadState.loaded(
+      List<MushafPageEntity> data,
+      List<List<MushafPageEntity>> lines,
+      ) = _Loaded;
   const factory MushafPageLoadState.error(Object error) = _Error;
 
   bool get loaded => this is _Loaded;
@@ -18,6 +21,11 @@ sealed class MushafPageLoadState {
 
   List<MushafPageEntity>? get data => switch (this) {
     _Loaded(:final data) => data,
+    _ => null,
+  };
+
+  List<List<MushafPageEntity>>? get lines => switch (this) {
+    _Loaded(:final lines) => lines,
     _ => null,
   };
 
@@ -38,10 +46,13 @@ final class _Loading extends MushafPageLoadState {
 }
 
 final class _Loaded extends MushafPageLoadState {
-  const _Loaded(this.data);
+  const _Loaded(this.data, this.lines);
 
   @override
   final List<MushafPageEntity> data;
+
+  @override
+  final List<List<MushafPageEntity>> lines;
 
   @override
   bool operator ==(Object other) => other is _Loaded && identical(other.data, data);
