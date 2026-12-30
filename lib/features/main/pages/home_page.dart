@@ -10,7 +10,6 @@ import '../../../core/constants/icon_paths.dart';
 import '../../../core/services/notification_scheduler.dart';
 import '../../../core/theme/app_paddings.dart';
 import '../../../core/theme/app_shapes.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../counter/pages/counter_main_page.dart';
 import '../../fortress/presentation/pages/fortress_page.dart';
 import '../../prayer/presentation/pages/main_prayer_page.dart';
@@ -18,7 +17,6 @@ import '../../quran/surah/pages/surah_name_page.dart';
 import '../state/main_state.dart';
 import '../widgets/main_navigation_icon.dart';
 import '../widgets/main_navigation_label.dart';
-import '../widgets/swipeable_bottom_bar.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -81,6 +79,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final appColors = Theme.of(context).colorScheme;
     final inset = MediaQuery.viewPaddingOf(context).bottom;
     final gap = AppPaddings.withoutTopMedium.bottom;
 
@@ -111,9 +110,11 @@ class _HomePageState extends State<HomePage> {
               elevation: 0.25,
               margin: AppPaddings.withoutTopMedium.copyWith(bottom: bottomMargin),
               shape: AppShapes.medium,
-              child: SwipeableBottomBar(
+              child: SalomonBottomBar(
+                selectedItemColor: appColors.primary,
+                unselectedItemColor: appColors.onSurface,
                 currentIndex: currentNavigatorIndex,
-                onChanged: (int index) {
+                onTap: (int index) {
                   if (currentNavigatorIndex != index) {
                     context.read<MainState>().changeNavigationIndex(index);
                   } else {
