@@ -6,10 +6,10 @@ abstract final class AppStrings {
   /*
   # сначала поднять version в pubspec.yaml
   git add -A
-  git commit -m "Новая версия 1.1.7"
-  git tag v1.1.7
+  git commit -m "Новая версия 1.1.6"
+  git tag v1.1.6
   git push origin main
-  git push origin v1.1.7
+  git push origin v1.1.6
    */
 
   static const String appName = 'ПроМус';
