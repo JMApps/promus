@@ -34,7 +34,6 @@ class MushafPageItem extends StatelessWidget {
     final surahName = context.select<SurahNameState, SurahNameEntity?>(
       (s) => pageMeta == null ? null : s.surahByNumber(surahNumber: pageMeta.surahNumber),
     );
-
     return Padding(
       padding: AppPaddings.hrSmallVrMedium,
       child: Column(
@@ -61,10 +60,10 @@ class MushafPageItem extends StatelessWidget {
           ),
           Expanded(
             child: MushafPageImageView(
-            pageNumber: pageNumber,
-            lines: lines,
-            selectedKey: selectedKey,
-          ),
+              pageNumber: pageNumber,
+              lines: lines,
+              selectedKey: selectedKey,
+            ),
           ),
           Text(
             pageNumber.toString(),

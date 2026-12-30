@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/core/theme/app_spacing.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -65,6 +66,7 @@ class AyahPopup extends StatelessWidget {
                 Card(
                   elevation: 0,
                   color: appColors.inversePrimary.withAlpha(125),
+                  shape: AppShapes.medium,
                   child: Padding(
                     padding: AppPaddings.small,
                     child: Text(verseKey),
