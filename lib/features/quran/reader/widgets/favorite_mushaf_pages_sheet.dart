@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -55,7 +57,7 @@ class FavoriteMushafPagesSheet extends StatelessWidget {
 
     return Scrollbar(
       child: ListView.builder(
-        padding: .only(bottom: bottomInset),
+        padding: .only(bottom: Platform.isAndroid ? bottomInset : 0),
         itemCount: pages.length,
         itemBuilder: (context, index) {
           final page = pages[index];

@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/core/theme/app_paddings.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
@@ -68,7 +71,7 @@ class VerticalModeSupplicationsPage extends StatelessWidget {
             ),
             SliverPadding(
               padding: .only(
-                bottom: bottomPadding,
+                bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium,
               ),
               sliver: SliverList.builder(
                 itemCount: supplications.length,

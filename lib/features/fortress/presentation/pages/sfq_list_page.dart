@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/core/theme/app_paddings.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
@@ -65,9 +68,7 @@ class _SFQListPageState extends State<SFQListPage> {
               ],
             ),
             SliverPadding(
-              padding: .only(
-                bottom: bottomPadding,
-              ),
+              padding: AppPaddings.verticalSmall.copyWith(bottom: Platform.isAndroid ? bottomPadding : AppSpacing.small),
               sliver: SliverList.builder(
                 itemCount: allSupplications.length,
                 itemBuilder: (context, index) {

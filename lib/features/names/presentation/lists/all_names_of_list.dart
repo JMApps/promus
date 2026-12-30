@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_paddings.dart';
@@ -17,7 +19,7 @@ class AllNamesOfList extends StatelessWidget {
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return Scrollbar(
       child: ListView.builder(
-        padding: AppPaddings.withoutTopSmall.copyWith(bottom: bottomPadding),
+        padding: AppPaddings.withoutTopSmall.copyWith(bottom: Platform.isAndroid ? bottomPadding : 0),
         itemCount: allNames.length,
         itemBuilder: (context, index) {
           final NameOfEntity name = allNames[index];

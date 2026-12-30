@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/constants/font_families.dart';
 import '../../../../core/theme/app_paddings.dart';
+import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/fortress_supplication_entity.dart';
 import '../states/fortress_settings_state.dart';
@@ -29,9 +30,9 @@ class FortressSupplicationItem extends StatelessWidget {
           (s) => (s.arabicSize, s.translationSize, s.showTranscription),
     );
     return Card(
-      margin: AppPaddings.withoutTopSmallBottomMedium,
+      margin: AppPaddings.withoutTopSmall,
       color: appColors.surface,
-      clipBehavior: .antiAlias,
+      shape: AppShapes.medium,
       child: Center(
         child: SingleChildScrollView(
           padding: AppPaddings.small,

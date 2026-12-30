@@ -96,7 +96,7 @@ class FortressPage extends StatelessWidget {
                 ),
               ),
               SliverPadding(
-                padding: .only(bottom: bottomPadding),
+                padding: .only(bottom: bottomPadding + AppSpacing.small),
                 sliver: FortressChapterList(fortressChapters: chapters),
               ),
             ],

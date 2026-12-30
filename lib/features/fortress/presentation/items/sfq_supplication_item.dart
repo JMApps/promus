@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/core/theme/app_shapes.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/font_families.dart';
@@ -27,9 +28,9 @@ class SFQSupplicationItem extends StatelessWidget {
           (s) => (s.arabicSize, s.translationSize, s.showTranslation),
     );
     return Card(
-      margin: AppPaddings.withoutTopSmallBottomMedium,
+      margin: AppPaddings.withoutTopMedium,
       color: appColors.surface,
-      clipBehavior: .antiAlias,
+      shape: AppShapes.medium,
       child: Center(
         child: SingleChildScrollView(
           padding: AppPaddings.small,

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
 import 'package:material_ui/material_ui.dart';
@@ -52,7 +54,7 @@ class RootPage extends StatelessWidget {
           left: false,
           right: false,
           bottom: false,
-          maintainBottomViewPadding: true,
+          maintainBottomViewPadding: Platform.isAndroid,
           child: child ?? const SizedBox.shrink(),
         ),
       ),

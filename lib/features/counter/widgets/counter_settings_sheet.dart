@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:promus/core/theme/app_spacing.dart';
 import 'package:provider/provider.dart';
@@ -33,7 +35,7 @@ class CounterSettingsSheet extends StatelessWidget {
 
     return SingleChildScrollView(
       child: Padding(
-        padding: AppPaddings.withoutTopMedium.copyWith(bottom: bottomPadding),
+        padding: AppPaddings.withoutTopMedium.copyWith(bottom: Platform.isAndroid ? bottomPadding : AppSpacing.small),
         child: Column(
           mainAxisSize: .min,
           crossAxisAlignment: .stretch,

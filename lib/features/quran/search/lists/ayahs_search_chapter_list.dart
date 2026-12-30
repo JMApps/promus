@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/ayah_by_ayah_entity.dart';
@@ -17,7 +19,7 @@ class AyahSearchList extends StatelessWidget {
   Widget build(BuildContext context) {
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return ListView.builder(
-      padding: .only(bottom: bottomPadding),
+      padding: .only(bottom: Platform.isAndroid ? bottomPadding : 0),
       itemCount: searchResultList.length,
       itemBuilder: (context, index) {
         final ayah = searchResultList[index];

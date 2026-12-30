@@ -25,9 +25,8 @@ class GemItem extends StatelessWidget {
     final appColors = Theme.of(context).colorScheme;
     final textSize = context.select<GemsState, double>((s) => (s.textSize));
     return Card(
-      margin: AppPaddings.withoutTopSmallBottomMedium,
       color: appColors.surface,
-      clipBehavior: .antiAlias,
+      margin: AppPaddings.withoutTopSmall,
       child: Center(
         child: SingleChildScrollView(
           padding: AppPaddings.small,

@@ -1,10 +1,11 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_constant_values.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_paddings.dart';
-import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../states/favorite_mushaf_pages_state.dart';
 import '../../states/mushaf_page_number_state.dart';
@@ -37,7 +38,7 @@ class _ReaderBottomBarState extends State<ReaderBottomBar> {
       (s) => s.isFavorite(currentPage),
     );
     return Padding(
-      padding: .only(bottom: bottomPadding),
+      padding: .only(bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium),
       child: AnimatedSlide(
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeInOut,

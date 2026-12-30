@@ -81,8 +81,8 @@ class _GemsPageListState extends State<GemsPageList> {
             ),
           ),
           Padding(
-            padding: AppPaddings.withoutTopMedium.copyWith(
-              bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium,
+            padding: AppPaddings.verticalSmall.copyWith(
+              bottom: Platform.isAndroid ? bottomPadding : AppSpacing.small,
             ),
             child: Center(
               child: SmoothPageIndicator(

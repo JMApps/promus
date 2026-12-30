@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -20,11 +22,11 @@ class MushafSettingsSheet extends StatelessWidget {
     final settings = context.watch<MushafSettingsState>();
     final hasTranslation = settings.showTranslationKuliev || settings.showTranslationAbuAdel;
     return SingleChildScrollView(
-      padding: AppPaddings.withoutTopMedium.copyWith(bottom: bottomPadding),
+      padding: AppPaddings.withoutTopMedium.copyWith(bottom: Platform.isAndroid ? bottomPadding : 0),
       child: Column(
         mainAxisSize: .min,
         crossAxisAlignment: .stretch,
-        spacing: AppSpacing.small,
+        spacing: AppSpacing.medium,
         children: [
           TranslationSwitchTile(
             title: AppStrings.showTranslationKuliev,

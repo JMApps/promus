@@ -24,6 +24,7 @@ class FortressChapterItem extends StatelessWidget {
     return Card(
       margin: AppPaddings.withoutTopSmall,
       elevation: 0,
+      shape: AppShapes.medium,
       color: appColors.primary.withAlpha(index.isEven ? 25 : 5),
       child: ListTile(
         onTap: () {

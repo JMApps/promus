@@ -89,8 +89,8 @@ class _PageModeSupplicationsPageState extends State<PageModeSupplicationsPage> {
               ),
             ),
             Padding(
-              padding: AppPaddings.withoutTopMedium.copyWith(
-                bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium,
+              padding: AppPaddings.verticalSmall.copyWith(
+                bottom: Platform.isAndroid ? bottomPadding + AppSpacing.small : AppSpacing.medium,
               ),
               child: Center(
                 child: SmoothPageIndicator(
@@ -106,7 +106,6 @@ class _PageModeSupplicationsPageState extends State<PageModeSupplicationsPage> {
               ),
             ),
           ],
-          const SizedBox(height: AppSpacing.medium)
         ],
       ),
     );

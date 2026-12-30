@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -63,7 +65,7 @@ class GemsList extends StatelessWidget {
               ],
             ),
             SliverPadding(
-              padding: .only(bottom: bottomPadding),
+              padding: .only(bottom: Platform.isAndroid ? bottomPadding : 0),
               sliver: SliverList.builder(
                 itemCount: citations.length,
                 itemBuilder: (context, index) {

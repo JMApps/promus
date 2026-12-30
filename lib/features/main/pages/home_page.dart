@@ -1,5 +1,7 @@
+import 'dart:io';
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/features/main/widgets/swipeable_bottom_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:salomon_bottom_bar/salomon_bottom_bar.dart';
 
@@ -7,8 +9,8 @@ import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/icon_paths.dart';
 import '../../../core/services/notification_scheduler.dart';
 import '../../../core/theme/app_paddings.dart';
-import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_shapes.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../counter/pages/counter_main_page.dart';
 import '../../fortress/presentation/pages/fortress_page.dart';
 import '../../prayer/presentation/pages/main_prayer_page.dart';
@@ -16,6 +18,7 @@ import '../../quran/surah/pages/surah_name_page.dart';
 import '../state/main_state.dart';
 import '../widgets/main_navigation_icon.dart';
 import '../widgets/main_navigation_label.dart';
+import '../widgets/swipeable_bottom_bar.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -78,7 +81,10 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final appColors = Theme.of(context).colorScheme;
+    final inset = MediaQuery.viewPaddingOf(context).bottom;
+    final gap = AppPaddings.withoutTopMedium.bottom;
+
+    final double bottomMargin = Platform.isIOS ? gap : inset >= 40 ? inset + gap : math.max(inset, gap);
     final currentNavigatorIndex = context.select<MainState, int>(
       (s) => s.mainNavigationIndex,
     );
@@ -94,17 +100,17 @@ class _HomePageState extends State<HomePage> {
           children: _mainPages,
         ),
         extendBody: true,
-        bottomNavigationBar: SafeArea(
-          top: true,
-          child: Card(
-            elevation: 0.25,
-            margin: AppPaddings.withoutTopMedium,
-            shape: AppShapes.large,
-            child: Container(
-              decoration: BoxDecoration(
-                color: appColors.primaryContainer.withAlpha(055),
-                borderRadius: AppRadius.large,
-              ),
+        bottomNavigationBar: MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          removeBottom: true, // теперь на обеих платформах
+          child: SafeArea(
+            top: false,
+            bottom: false, // нижний отступ задаём сами
+            child: Card(
+              elevation: 0.25,
+              margin: AppPaddings.withoutTopMedium.copyWith(bottom: bottomMargin),
+              shape: AppShapes.medium,
               child: SwipeableBottomBar(
                 currentIndex: currentNavigatorIndex,
                 onChanged: (int index) {

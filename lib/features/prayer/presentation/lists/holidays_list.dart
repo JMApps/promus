@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -12,6 +14,7 @@ class HolidaysList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final time = context.watch<TimeState>();
 
     final items = [
@@ -23,7 +26,7 @@ class HolidaysList extends StatelessWidget {
     ]..sort((a, b) => a.days.compareTo(b.days));
 
     return ListView.separated(
-      padding: AppPaddings.withoutTopSmall,
+      padding: AppPaddings.withoutTopSmall.copyWith(bottom: Platform.isAndroid ? bottomPadding + AppSpacing.small : AppSpacing.small),
       shrinkWrap: true,
       itemCount: items.length,
       separatorBuilder: (_, _) => const Divider(

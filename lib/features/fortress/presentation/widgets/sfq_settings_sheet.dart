@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -19,11 +21,11 @@ class SFQSettingsSheet extends StatelessWidget {
     final settings = context.watch<SFQState>();
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return SingleChildScrollView(
-      padding: AppPaddings.withoutTopMedium.copyWith(bottom: bottomPadding),
+      padding: AppPaddings.withoutTopMedium.copyWith(bottom: Platform.isAndroid ? bottomPadding : 0),
       child: Column(
         mainAxisSize: .min,
         crossAxisAlignment: .stretch,
-        spacing: AppSpacing.small,
+        spacing: AppSpacing.medium,
         children: [
           SFQTranslationSwitchTile(
             title: AppStrings.showTranslation,

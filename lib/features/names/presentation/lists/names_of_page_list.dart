@@ -54,16 +54,16 @@ class _NamesOfPageListState extends State<NamesOfPageList> {
               final clarification = widget.data.clarifications[index];
               final clarificationId = clarification.clarificationId;
               final namesByClarification = widget.data.names[clarificationId]!;
-              final ayahsByClarification =
-                  widget.data.ayahs[clarificationId] ?? const [];
+              final ayahsByClarification = widget.data.ayahs[clarificationId] ?? const [];
               return SingleChildScrollView(
-                padding: AppPaddings.withoutTopSmall,
+                padding: AppPaddings.small,
                 child: Column(
                   children: [
                     NamesOfList(namesByClarification: namesByClarification),
                     if (ayahsByClarification.isNotEmpty)
                       NamesOfAyahsList(ayahs: ayahsByClarification),
                     Card(
+                      margin: .zero,
                       child: Selector<NamesOfState, double>(
                         selector: (_, state) => state.textSize,
                         builder: (context, textSize, _) {
@@ -92,8 +92,8 @@ class _NamesOfPageListState extends State<NamesOfPageList> {
           ),
         ),
         Padding(
-          padding: AppPaddings.withoutTopMedium.copyWith(
-            bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium,
+          padding: AppPaddings.verticalSmall.copyWith(
+            bottom: Platform.isAndroid ? bottomPadding : AppSpacing.small,
           ),
           child: Center(
             child: SmoothPageIndicator(

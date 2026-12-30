@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -20,7 +22,7 @@ class MainNotificationList extends StatelessWidget {
     final allEnabled = notificationsState.allEnabled;
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return ListView(
-      padding: AppPaddings.small.copyWith(bottom: bottomPadding),
+      padding: AppPaddings.small.copyWith(bottom: Platform.isAndroid ? bottomPadding : 0),
       children: [
         Card(
           child: Padding(

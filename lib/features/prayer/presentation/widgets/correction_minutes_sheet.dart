@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:adhan/adhan.dart';
 import 'package:material_ui/material_ui.dart';
@@ -73,7 +74,7 @@ class CorrectionMinutesSheet extends StatelessWidget {
     ];
 
     return SingleChildScrollView(
-      padding: AppPaddings.withoutTopMedium.copyWith(bottom: bottomPadding),
+      padding: AppPaddings.withoutTopSmall.copyWith(bottom: Platform.isAndroid ? bottomPadding : 0),
       child: Column(
         mainAxisSize: .min,
         crossAxisAlignment: .stretch,

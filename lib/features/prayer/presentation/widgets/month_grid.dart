@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:promus/core/theme/app_text_styles.dart';
 
@@ -35,6 +37,7 @@ class MonthGrid extends StatelessWidget {
     return ColoredBox(
       color: appColors.surfaceContainerLow,
       child: SingleChildScrollView(
+        padding: .only(bottom: Platform.isAndroid ? AppSpacing.medium : 0),
         child: Column(
           mainAxisSize: .min,
           children: [

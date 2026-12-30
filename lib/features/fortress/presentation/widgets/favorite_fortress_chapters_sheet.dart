@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -50,7 +52,7 @@ class FavoriteFortressChaptersSheet extends StatelessWidget {
 
     return Scrollbar(
       child: ListView.builder(
-        padding: .only(bottom: bottomPadding),
+        padding: .only(bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium),
         itemCount: chapterNumbers.length,
         itemBuilder: (context, index) {
           final chapterNumber = chapterNumbers[index];

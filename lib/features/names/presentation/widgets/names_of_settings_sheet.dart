@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -18,11 +20,11 @@ class NamesOfSettingsSheet extends StatelessWidget {
     final appColors = Theme.of(context).colorScheme;
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return SingleChildScrollView(
-      padding: AppPaddings.withoutTopMedium.copyWith(bottom: bottomPadding),
+      padding: AppPaddings.withoutTopMedium.copyWith(bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium),
       child: Column(
         mainAxisSize: .min,
         crossAxisAlignment: .stretch,
-        spacing: AppSpacing.small,
+        spacing: AppSpacing.medium,
         children: [
           Row(
             children: [
@@ -49,8 +51,6 @@ class NamesOfSettingsSheet extends StatelessWidget {
             divisions: (AppConstantValues.maxTranslationSize - AppConstantValues.minTranslationSize).round(),
             onChanged: settings.setTextSize,
           ),
-          const SizedBox(),
-          const SizedBox(),
           const SizedBox(),
         ],
       ),

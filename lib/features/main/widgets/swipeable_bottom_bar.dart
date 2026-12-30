@@ -2,8 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/core/theme/app_spacing.dart';
 import 'package:salomon_bottom_bar/salomon_bottom_bar.dart';
+
+import '../../../core/theme/app_spacing.dart';
 
 class SwipeableBottomBar extends StatelessWidget {
   const SwipeableBottomBar({
@@ -35,7 +36,6 @@ class SwipeableBottomBar extends StatelessWidget {
             }
           },
           child: SalomonBottomBar(
-            margin: const EdgeInsets.all(AppSpacing.small),
             selectedItemColor: appColors.primary,
             unselectedItemColor: appColors.onSurface,
             currentIndex: currentIndex,

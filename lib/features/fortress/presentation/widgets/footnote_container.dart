@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter_html/flutter_html.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/core/theme/app_spacing.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
@@ -64,12 +67,12 @@ class _FootnoteContainerState extends State<FootnoteContainer> {
         };
 
         return Container(
-          padding: AppPaddings.withoutTopMedium.copyWith(bottom: bottomPadding),
+          padding: AppPaddings.withoutTopMedium.copyWith(bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium),
           child: html == null ? (isLoading ? const Center(child: CircularProgressIndicator.adaptive()) : const SizedBox.shrink()) : Html(
             data: html,
             style: {
               '#': Style(
-                padding: HtmlPaddings.only(left: 4, right: 4, bottom: 4),
+                padding: .zero,
                 margin: .zero,
                 fontSize: FontSize(16.0),
               ),

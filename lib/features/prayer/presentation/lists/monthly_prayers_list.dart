@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/theme/app_paddings.dart';
 import '../../state/prayer_state.dart';
 import '../../state/time_state.dart';
 import '../items/monthly_prayers_day_row.dart';
@@ -36,6 +39,7 @@ class _MonthlyPrayersListState extends State<MonthlyPrayersList> {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     context.select((PrayerState state) => (
       state.coordinates,
       state.calculationParameters,
@@ -49,6 +53,7 @@ class _MonthlyPrayersListState extends State<MonthlyPrayersList> {
     return Scrollbar(
       controller: _controller,
       child: ListView.separated(
+        padding: .only(bottom: Platform.isAndroid ? bottomPadding : 0),
         controller: _controller,
         itemCount: daysInMonth,
         separatorBuilder: (context, index) =>

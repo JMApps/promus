@@ -1,7 +1,9 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/core/theme/app_paddings.dart';
 
 import '../../../../core/constants/app_strings.dart';
-import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../other/widgets/main_gradient_text.dart';
 import '../widgets/asr_method_selector.dart';
@@ -26,7 +28,7 @@ class PrayerParamsPage extends StatelessWidget {
         ],
       ),
       body: SingleChildScrollView(
-        padding: AppPaddings.medium.copyWith(bottom: bottomPadding),
+        padding: AppPaddings.small.copyWith(bottom: Platform.isAndroid ? bottomPadding : 0),
         child: const Column(
           crossAxisAlignment: .stretch,
           spacing: AppSpacing.medium,

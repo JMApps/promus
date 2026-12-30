@@ -226,9 +226,9 @@ class LocalNotificationService {
     final (details, preferredMode) = switch (channel) {
     // alarmClock — самый надёжный режим в Doze, но в строке состояния
     // будет значок будильника. Если мешает, замените на exactAllowWhileIdle.
-      NotificationChannelKind.prayer => (_prayerDetails, AndroidScheduleMode.exactAllowWhileIdle),
-      NotificationChannelKind.iqamah => (_iqamahDetails, AndroidScheduleMode.exactAllowWhileIdle),
-      NotificationChannelKind.reminder => (_reminderDetails, AndroidScheduleMode.exactAllowWhileIdle),
+      NotificationChannelKind.prayer => (_prayerDetails, AndroidScheduleMode.alarmClock),
+      NotificationChannelKind.iqamah => (_iqamahDetails, AndroidScheduleMode.alarmClock),
+      NotificationChannelKind.reminder => (_reminderDetails, AndroidScheduleMode.alarmClock),
     };
 
     return _schedule(
@@ -238,7 +238,7 @@ class LocalNotificationService {
       dateTime: dateTime,
       payload: payload,
       details: details,
-      preferredMode: exact ? preferredMode : AndroidScheduleMode.inexactAllowWhileIdle,
+      preferredMode: exact ? preferredMode : AndroidScheduleMode.alarmClock,
     );
   }
 
@@ -280,7 +280,7 @@ class LocalNotificationService {
       } on PlatformException catch (e) {
         // Разрешение могли отозвать между проверкой и планированием.
         if (e.code != 'exact_alarms_not_permitted') rethrow;
-        await run(AndroidScheduleMode.inexactAllowWhileIdle);
+        await run(AndroidScheduleMode.alarmClock);
       }
       return true;
     } catch (e, st) {

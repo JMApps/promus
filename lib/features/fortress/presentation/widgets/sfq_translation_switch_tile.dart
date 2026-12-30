@@ -20,6 +20,7 @@ class SFQTranslationSwitchTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return SwitchListTile(
       contentPadding: AppPaddings.hrSmall,
+      visualDensity: .compact,
       shape: AppShapes.small,
       title: Text(title, style: AppTextStyles.medium),
       value: value,

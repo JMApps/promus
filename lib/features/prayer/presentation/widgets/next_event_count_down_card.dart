@@ -22,7 +22,6 @@ class NextEventCountdownCard extends StatelessWidget {
     final mutedColor = appColors.onSurfaceVariant;
     return Card(
       shape: AppShapes.medium,
-      clipBehavior: .antiAlias,
       child: InkWell(
         child: Padding(
           padding: AppPaddings.medium,

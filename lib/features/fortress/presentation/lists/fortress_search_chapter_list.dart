@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/core/theme/app_spacing.dart';
 
 import '../../../other/widgets/search_is_empty_widget.dart';
 import '../../domain/entities/fortress_chapter_entity.dart';
@@ -21,7 +24,7 @@ class FortressSearchChapterList extends StatelessWidget {
 
     return Scrollbar(
       child: ListView.builder(
-        padding: .only(bottom: bottomPadding),
+        padding: .only(bottom: Platform.isAndroid ? bottomPadding : AppSpacing.small),
         itemCount: chapters.length,
         itemBuilder: (context, index) {
           return FortressChapterItem(

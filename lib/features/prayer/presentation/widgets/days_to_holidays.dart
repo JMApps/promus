@@ -31,10 +31,7 @@ class DaysToHolidays extends StatelessWidget {
             context: context,
             isScrollControlled: true,
             useSafeArea: true,
-            builder: (_) => const SafeArea(
-              top: false,
-              child: HolidaysList(),
-            ),
+            builder: (_) => const HolidaysList(),
           );
         },
         shape: AppShapes.medium,

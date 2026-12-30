@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/constants/app_strings.dart';
@@ -18,7 +20,7 @@ class MainSettingsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text(AppStrings.settings)),
       body: ListView(
-        padding: AppPaddings.small.copyWith(bottom: bottomPadding),
+        padding: .only(bottom: Platform.isAndroid ? bottomPadding : AppSpacing.medium),
         children: [
           const Padding(
             padding: AppPaddings.medium,
