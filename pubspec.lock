@@ -296,10 +296,10 @@ packages:
     dependency: "direct main"
     description:
       name: hive_ce
-      sha256: d453c86c2b4712a486a1b7550d1adfd1f3886f37aa26e14066753bda79ad3aef
+      sha256: "603673b46af7fb669838b3a0640c4e9d1c45fefdd55e10082ddf8dd1efdded3d"
       url: "https://pub.dev"
     source: hosted
-    version: "2.26.7"
+    version: "2.28.2"
   home_widget:
     dependency: "direct main"
     description:
@@ -773,18 +773,18 @@ packages:
     dependency: transitive
     description:
       name: syncfusion_flutter_core
-      sha256: a0553888f618fed66b7c703422f4a800e2134140ca18832d4494a6f84fdb4f71
+      sha256: "5452ca25f25b3ffea9995a914175b2676b0beb80e293725119aa876dda9b3a38"
       url: "https://pub.dev"
     source: hosted
-    version: "36.1.30"
+    version: "36.1.32"
   syncfusion_localizations:
     dependency: "direct main"
     description:
       name: syncfusion_localizations
-      sha256: "60d23a6dbb205cdea1c53d4948cc1fbbc54a85bebc96aa8057defa7feda2fb98"
+      sha256: cac84362877bf372855b3d89f7bc390409f25e8d1ba585c0658a8cb5086557b7
       url: "https://pub.dev"
     source: hosted
-    version: "36.1.30"
+    version: "36.1.32"
   synchronized:
     dependency: transitive
     description:
