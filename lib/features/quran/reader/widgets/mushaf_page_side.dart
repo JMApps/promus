@@ -18,8 +18,9 @@ class MushafPageSide extends StatelessWidget {
       foregroundPainter: PageCornerPainter(
         isRightPage: pageNumber.isOdd,
         isDark: theme.brightness == Brightness.dark,
-        underColor: theme.colorScheme.surfaceContainerHighest,
+        underColor: theme.colorScheme.primaryContainer,
         flapColor: theme.colorScheme.surfaceContainerLow,
+        lineColor: theme.colorScheme.onSurface
       ),
       child: child,
     );
@@ -32,12 +33,14 @@ class PageCornerPainter extends CustomPainter {
     required this.isDark,
     required this.underColor,
     required this.flapColor,
+    required this.lineColor,
   });
 
   final bool isRightPage;
   final bool isDark;
   final Color underColor;
   final Color flapColor;
+  final Color lineColor;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -67,7 +70,65 @@ class PageCornerPainter extends CustomPainter {
       ..close();
     canvas.drawShadow(flap, const Color(0xFF000000), isDark ? 6 : 3, false);
     canvas.drawPath(flap, Paint()..color = flapColor);
+
+    // Центральная тень переплёта
+    final bindingShadow = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
+        colors: [
+          Colors.black.withValues(alpha: isDark ? 0.40 : 0.22),
+          Colors.black.withValues(alpha: isDark ? 0.22 : 0.13),
+          Colors.transparent,
+        ],
+        stops: const [0.0, 0.35, 1.0],
+      ).createShader(Rect.fromLTWH(0, 0, 20, h));
+
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, 20, h),
+      bindingShadow,
+    );
+
+    // Одна тонкая линия переплёта
+    final bindingLine = Paint()
+      ..color = lineColor.withValues(
+        alpha: isDark ? 0.085 : 0.175,
+      )
+      ..strokeWidth = 0.3
+      ..isAntiAlias = true;
+
+    canvas.drawLine(
+      const Offset(0, 0),
+      Offset(0, h),
+      bindingLine,
+    );
+
+    final bindingHighlight = Paint()
+      ..color = Colors.white.withValues(
+        alpha: 0.0,
+      )
+      ..strokeWidth = 1;
+
+    canvas.drawLine(
+      const Offset(2.0, 0),
+      Offset(2.0, h),
+      bindingHighlight,
+    );
+
+    // Внешняя линия страницы над изгибом
+    final pageEdgePaint = Paint()
+      ..color = lineColor.withValues(alpha: 0.25)
+      ..strokeWidth = 0.5
+      ..strokeCap = StrokeCap.butt;
+
+    canvas.drawLine(
+      Offset(w, 0),
+      Offset(w, h - fold),
+      pageEdgePaint,
+    );
   }
+
+
 
   @override
   bool shouldRepaint(PageCornerPainter oldDelegate) => oldDelegate.isRightPage != isRightPage || oldDelegate.isDark != isDark || oldDelegate.underColor != underColor || oldDelegate.flapColor != flapColor;

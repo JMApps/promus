@@ -2,14 +2,14 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/core/theme/app_radius.dart';
-import 'package:promus/core/theme/app_shapes.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/font_families.dart';
 import '../../../../core/theme/app_paddings.dart';
+import '../../../../core/theme/app_radius.dart';
+import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../ayahs/states/ayah_by_ayah_state.dart';
