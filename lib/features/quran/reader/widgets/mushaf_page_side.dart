@@ -117,7 +117,7 @@ class PageCornerPainter extends CustomPainter {
 
     // Внешняя линия страницы над изгибом
     final pageEdgePaint = Paint()
-      ..color = lineColor.withValues(alpha: 0.25)
+      ..color = underColor.withValues(alpha: isDark ? 0.65 : 1.0)
       ..strokeWidth = 0.5
       ..strokeCap = .butt;
 

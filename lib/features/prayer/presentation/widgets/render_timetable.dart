@@ -1,4 +1,3 @@
-
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
@@ -6,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/font_families.dart';
+import '../../../../core/constants/icon_paths.dart';
 
 
 
@@ -55,9 +55,9 @@ Future<Uint8List> renderTimetable({
   const size = Size(1536, 2048);
   const scale = 2;
 
-  final icon = await loadAssetImage('assets/icons/app_icon.png');
-  final qrIos = await loadAssetImage('assets/icons/qr_ios.png');
-  final qrDroid = await loadAssetImage('assets/icons/qr_droid.png');
+  final icon = await loadAssetImage(IconPaths.iconAppIcon);
+  final qrIos = await loadAssetImage(IconPaths.iconQRiOS);
+  final qrDroid = await loadAssetImage(IconPaths.iconQRDroid);
 
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder)..scale(scale.toDouble());

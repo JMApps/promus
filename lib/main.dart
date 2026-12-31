@@ -33,6 +33,7 @@ import 'features/quran/data/repositories/ayah_by_ayah_repository_impl.dart';
 import 'features/quran/data/repositories/mushaf_page_repository_impl.dart';
 import 'features/quran/data/repositories/page_meta_repository_impl.dart';
 import 'features/quran/data/repositories/surah_name_repository_impl.dart';
+import 'features/quran/reader/states/mushaf_highlight_state.dart';
 import 'features/quran/reader/states/mushaf_settings_state.dart';
 import 'features/quran/reader/states/reader_app_bar_state.dart';
 import 'features/quran/states/favorite_mushaf_pages_state.dart';
@@ -86,6 +87,7 @@ void main() async {
     Hive.openBox(AppConstantKeys.keyNamesOfSettingsBox),
     Hive.openBox(AppConstantKeys.keySFQSettingsBox),
     Hive.openBox(AppConstantKeys.keyGemsSettingsBox),
+    Hive.openBox(AppConstantKeys.keyMushafHighlight),
   ]);
 
   final mainNotificationsBox = Hive.box(NotificationKeys.keyMainNotificationsBox);
@@ -96,6 +98,7 @@ void main() async {
   final favoriteFortressChaptersBox = Hive.box(AppConstantKeys.keyFavoriteFortressChaptersBox);
   final appCounterBox = Hive.box(AppConstantKeys.keyMainCounterBox);
   final mushafSettingsBox = Hive.box(AppConstantKeys.keyMushafSettingsBox);
+  final mushafHighlightBox = Hive.box(AppConstantKeys.keyMushafHighlight);
 
   final FortressDatabaseHelper fortressDatabaseHelper = FortressDatabaseHelper.instance;
   final MushafDatabaseHelper mushafDatabaseHelper = MushafDatabaseHelper.instance;
@@ -166,6 +169,7 @@ void main() async {
             TafseerRepositoryImpl(tafseerDatabaseHelper),
           ),
         ),
+        ChangeNotifierProvider(create: (_) => MushafHighlightState(mushafHighlightBox)),
         ChangeNotifierProvider(
           create: (_) => FortressChapterState(
             FortressChapterRepositoryImpl(fortressDatabaseHelper),

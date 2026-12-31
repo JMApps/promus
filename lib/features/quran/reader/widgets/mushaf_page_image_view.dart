@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/mushaf_page_entity.dart';
+import '../states/mushaf_highlight_state.dart';
 import '../states/mushaf_selection_state.dart';
 import 'mushaf_page_renderer.dart';
 
@@ -67,7 +68,7 @@ class _MushafPageImageViewState extends State<MushafPageImageView> {
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
     final pixelRatio = MediaQuery.devicePixelRatioOf(context);
-
+    final highlights = context.watch<MushafHighlightState>().highlights;
     return LayoutBuilder(
       builder: (context, constraints) {
         final MushafRenderSpec spec = (
@@ -104,6 +105,8 @@ class _MushafPageImageViewState extends State<MushafPageImageView> {
             size: constraints.biggest,
             painter: MushafSelectionPainter(
               words: _words,
+              highlights: highlights,
+              palette: MushafHighlightState.paletteOf(appColors.brightness),
               selectedKey: widget.selectedKey,
               color: appColors.primary.withValues(alpha: 0.15),
             ),
@@ -118,45 +121,49 @@ class _MushafPageImageViewState extends State<MushafPageImageView> {
 class MushafSelectionPainter extends CustomPainter {
   const MushafSelectionPainter({
     required this.words,
+    required this.highlights,
     required this.selectedKey,
     required this.color,
+    required this.palette,
   });
 
   final List<MushafWordBox> words;
+  final Map<String, int> highlights;
   final String? selectedKey;
   final Color color;
+  final List<Color> palette;
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (selectedKey == null) return;
+    if (selectedKey == null && highlights.isEmpty) return;
 
-    // Объединяем слова выделенного аята по строкам
-    final lines = <double, Rect>{};
+    // Объединяем слова каждого аята по строкам
+    final lines = <(String, double), Rect>{};
     for (final (:word, :rect) in words) {
-      if (MushafSelectionState.keyOf(word) != selectedKey) continue;
-      lines.update(rect.top, (line) => line.expandToInclude(rect), ifAbsent: () => rect);
+      final key = MushafSelectionState.keyOf(word);
+      if (key != selectedKey && !highlights.containsKey(key)) continue;
+      lines.update((key, rect.top), (line) => line.expandToInclude(rect), ifAbsent: () => rect);
     }
 
     const dx = 2.0;
     const top = 3.0;
-    const bottom = 0;
 
-    final paint = Paint()..color = color;
-    for (final line in lines.values) {
-      final rect = Rect.fromLTRB(
-        line.left + dx,
-        line.top - top,
-        line.right + dx,
-        line.bottom + bottom,
+    for (final MapEntry(key: (key, _), value: line) in lines.entries) {
+      final rrect = RRect.fromRectAndRadius(
+        Rect.fromLTRB(line.left + dx, line.top - top, line.right + dx, line.bottom),
+        const .circular(AppSpacing.small),
       );
 
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(rect, const .circular(AppSpacing.small)),
-        paint,
-      );
+      final index = highlights[key];
+      if (index != null) {
+        canvas.drawRRect(rrect, Paint()..color = palette[index]);
+      }
+      if (key == selectedKey) {
+        canvas.drawRRect(rrect, Paint()..color = color);
+      }
     }
   }
 
   @override
-  bool shouldRepaint(MushafSelectionPainter oldDelegate) => !identical(oldDelegate.words, words) || oldDelegate.selectedKey != selectedKey || oldDelegate.color != color;
+  bool shouldRepaint(MushafSelectionPainter oldDelegate) => !identical(oldDelegate.words, words) || !identical(oldDelegate.highlights, highlights) || !identical(oldDelegate.palette, palette) || oldDelegate.selectedKey != selectedKey || oldDelegate.color != color;
 }

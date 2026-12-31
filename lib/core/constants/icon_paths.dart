@@ -14,4 +14,8 @@ abstract final class IconPaths {
   static const String iconPathNotifications = 'assets/icons/notifications.png';
   static const String iconDocs = 'assets/icons/docs.png';
   static const String iconMainFrame = 'assets/icons/mainframe.png';
+
+  static const String iconAppIcon = 'assets/icons/app_icon.png';
+  static const String iconQRDroid = 'assets/icons/qr_droid.png';
+  static const String iconQRiOS = 'assets/icons/qr_ios.png';
 }

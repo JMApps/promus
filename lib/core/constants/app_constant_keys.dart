@@ -11,6 +11,7 @@ abstract final class AppConstantKeys {
   static const String keySFQSettingsBox = 'key_sfq_settings_box';
   static const String keyNamesOfSettingsBox = 'key_names_of_settings_box';
   static const String keyGemsSettingsBox = 'key_gems_settings_box';
+  static const String keyMushafHighlight = 'key_mushaf_highlight';
 
 
   static const String keyFreeCounterValue = 'key_free_counter_value';

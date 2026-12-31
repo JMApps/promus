@@ -59,7 +59,7 @@ class LastSurahNameItem extends StatelessWidget {
             contentPadding: AppPaddings.hrMedium,
             leading: CircleAvatar(
               radius: AppSpacing.medium + 3.5,
-              backgroundColor: appColors.inversePrimary,
+              backgroundColor: appColors.inversePrimary.withAlpha(125),
               child: Icon(
                 Icons.history_rounded,
                 size: AppSpacing.large,

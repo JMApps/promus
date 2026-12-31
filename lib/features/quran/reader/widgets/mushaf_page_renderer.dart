@@ -117,7 +117,8 @@ class MushafPageImageCache {
     final words = <MushafWordBox>[];
 
     final left = (size.width - width) / 2;
-    var top = (size.height - lines.length * lineHeight) / 2;
+    final headerGap = page == 1 ? lineHeight * 0.1 : 0.0;
+    var top = (size.height - lines.length * lineHeight - headerGap) / 2;
 
     TextPainter painterFor(String text, String fontFamily, double textSize, Color color, double height) {
       return TextPainter(
@@ -133,7 +134,7 @@ class MushafPageImageCache {
       final box = Rect.fromLTWH(left, top, width, lineHeight);
       top += lineHeight;
       final first = line.first;
-
+      if (first.lineType == LineType.surahName) top += headerGap;
       switch (first.lineType) {
         case LineType.surahName:
           canvas.drawImageRect(

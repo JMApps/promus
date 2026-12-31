@@ -47,7 +47,7 @@ class SurahNameItem extends StatelessWidget {
         contentPadding: AppPaddings.hrMedium,
         leading: CircleAvatar(
           radius: 17.5,
-          backgroundColor: appColors.inversePrimary,
+          backgroundColor: appColors.inversePrimary.withAlpha(125),
           child: Text(
             surah.surahNumber.toString(),
             style: AppTextStyles.small.copyWith(

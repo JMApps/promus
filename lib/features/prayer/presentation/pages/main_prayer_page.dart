@@ -32,23 +32,30 @@ class MainPrayerPage extends StatelessWidget {
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
       appBar: AppBar(
-        title: Text.rich(
-          TextSpan(
-            children: [
+        title: Row(
+          mainAxisAlignment: .start,
+          children: [
+            Image.asset(IconPaths.iconAppIcon, width: 25, height: 25,),
+            const SizedBox(width: AppSpacing.small),
+            Text.rich(
               TextSpan(
-                text: AppStrings.pro,
-                style: AppTextStyles.large.copyWith(
-                  color: appColors.primary,
-                ),
+                children: [
+                  TextSpan(
+                    text: AppStrings.pro,
+                    style: AppTextStyles.large.copyWith(
+                      color: appColors.primary,
+                    ),
+                  ),
+                  TextSpan(
+                    text: AppStrings.mus,
+                    style: AppTextStyles.large.copyWith(
+                      color: appColors.tertiary,
+                    ),
+                  ),
+                ],
               ),
-              TextSpan(
-                text: AppStrings.mus,
-                style: AppTextStyles.large.copyWith(
-                  color: appColors.tertiary,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
         actions: [
           IconButton.filledTonal(
