@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:promus/core/theme/app_radius.dart';
+import 'package:promus/core/theme/app_shapes.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -23,10 +24,7 @@ class RandomAyahBottomSheet extends StatefulWidget {
     context: context,
     useSafeArea: true,
     isScrollControlled: true,
-    builder: (_) => const FractionallySizedBox(
-      heightFactor: 1,
-      child: RandomAyahBottomSheet(),
-    ),
+    builder: (_) => const RandomAyahBottomSheet(),
   );
 
   @override
@@ -69,66 +67,82 @@ class _RandomAyahBottomSheetState extends State<RandomAyahBottomSheet> {
           }
           return Column(
             crossAxisAlignment: .stretch,
+            mainAxisSize: .min,
             children: [
+              Card(
+                shape: AppShapes.medium,
+                color: appColors.inversePrimary.withAlpha(125),
+                elevation: 0,
+                child: const Padding(
+                  padding: AppPaddings.small,
+                  child: Text(
+                    AppStrings.randomAyah,
+                    style: AppTextStyles.medium,
+                    textAlign: .center,
+                  ),
+                ),
+              ),
               Expanded(
-                child: SingleChildScrollView(
-                  key: ValueKey(ayah.verseKey),
-                  child: Column(
-                    crossAxisAlignment: .start,
-                    children: [
-                      if (ayah.ayahArabic.isNotEmpty) ...[
-                        const SizedBox(height: AppSpacing.medium),
-                        Align(
-                          alignment: .centerRight,
-                          child: Text(
-                            ayah.ayahArabic,
+                child: Center(
+                  child: SingleChildScrollView(
+                    key: ValueKey(ayah.verseKey),
+                    child: Column(
+                      crossAxisAlignment: .start,
+                      children: [
+                        if (ayah.ayahArabic.isNotEmpty) ...[
+                          const SizedBox(height: AppSpacing.medium),
+                          Align(
+                            alignment: .centerRight,
+                            child: Text(
+                              ayah.ayahArabic,
+                              style: TextStyle(
+                                fontSize: arabicSize,
+                                fontFamily: FontFamilies.uthmanic,
+                                height: 2.0,
+                                letterSpacing: 0,
+                              ),
+                              textDirection: .rtl,
+                            ),
+                          ),
+                        ],
+                        if (showTranslationKuliev && ayah.translationKuliev != null && ayah.translationKuliev!.isNotEmpty) ...[
+                          const SizedBox(height: AppSpacing.medium),
+                          if (showTranslationKuliev && showTranslationAbuAdel) ...[
+                            Text(
+                              '[${AppStrings.kuliev}]',
+                              style: AppTextStyles.small.copyWith(
+                                color: appColors.secondary,
+                              ),
+                            ),
+                          ],
+                          Text(
+                            ayah.translationKuliev!,
                             style: TextStyle(
-                              fontSize: arabicSize,
-                              fontFamily: FontFamilies.uthmanic,
-                              height: 2.0,
-                              letterSpacing: 0,
-                            ),
-                            textDirection: .rtl,
-                          ),
-                        ),
-                      ],
-                      if (showTranslationKuliev && ayah.translationKuliev != null && ayah.translationKuliev!.isNotEmpty) ...[
-                        const SizedBox(height: AppSpacing.medium),
-                        if (showTranslationKuliev && showTranslationAbuAdel) ...[
-                          Text(
-                            '[${AppStrings.kuliev}]',
-                            style: AppTextStyles.small.copyWith(
-                              color: appColors.secondary,
+                              fontSize: translationSize,
+                              fontFamily: FontFamilies.ptSans,
                             ),
                           ),
                         ],
-                        Text(
-                          ayah.translationKuliev!,
-                          style: TextStyle(
-                            fontSize: translationSize,
-                            fontFamily: FontFamilies.ptSans,
-                          ),
-                        ),
-                      ],
-                      if (showTranslationAbuAdel && ayah.translationAbuAdel != null && ayah.translationAbuAdel!.isNotEmpty) ...[
-                        const SizedBox(height: AppSpacing.medium),
-                        if (showTranslationKuliev && showTranslationAbuAdel) ...[
+                        if (showTranslationAbuAdel && ayah.translationAbuAdel != null && ayah.translationAbuAdel!.isNotEmpty) ...[
+                          const SizedBox(height: AppSpacing.medium),
+                          if (showTranslationKuliev && showTranslationAbuAdel) ...[
+                            Text(
+                              '[${AppStrings.abuAdel}]',
+                              style: AppTextStyles.small.copyWith(
+                                color: appColors.secondary,
+                              ),
+                            ),
+                          ],
                           Text(
-                            '[${AppStrings.abuAdel}]',
-                            style: AppTextStyles.small.copyWith(
-                              color: appColors.secondary,
+                            ayah.translationAbuAdel!,
+                            style: TextStyle(
+                              fontSize: translationSize,
+                              fontFamily: FontFamilies.ptSans,
                             ),
                           ),
                         ],
-                        Text(
-                          ayah.translationAbuAdel!,
-                          style: TextStyle(
-                            fontSize: translationSize,
-                            fontFamily: FontFamilies.ptSans,
-                          ),
-                        ),
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),

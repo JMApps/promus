@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/features/quran/reader/widgets/mushaf_page_side.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
@@ -12,6 +11,7 @@ import '../../states/mushaf_page_meta_state.dart';
 import '../../surah/states/surah_name_state.dart';
 import '../states/mushaf_selection_state.dart';
 import '../widgets/mushaf_page_image_view.dart';
+import '../widgets/mushaf_page_side.dart';
 
 class MushafPageItem extends StatelessWidget {
   const MushafPageItem({
