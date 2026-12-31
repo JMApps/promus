@@ -57,11 +57,6 @@ class _MushafReaderPageState extends State<MushafReaderPage> {
         ChangeNotifierProvider(
           create: (_) => AyahFlashState(),
         ),
-        ChangeNotifierProvider(
-          create: (_) => TafseerState(
-            TafseerRepositoryImpl(TafseerDatabaseHelper.instance),
-          ),
-        ),
         ChangeNotifierProvider(create: (_) => MushafSelectionState()),
       ],
       child: Stack(

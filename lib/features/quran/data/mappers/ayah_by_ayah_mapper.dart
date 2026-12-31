@@ -9,7 +9,9 @@ extension AyahByAyahMapper on AyahByAyahModel {
       surahNumber: surahNumber,
       ayahNumber: ayahNumber,
       ayahArabic: ayahArabic,
-      ayahTranslation: ayahTranslation,
+      translationKuliev: translationKuliev,
+      translationAbuAdel: translationAbuAdel,
+      tafseerKey: tafseerKey,
       ayahPageNumber: ayahPageNumber,
       ayahPosition: ayahPosition,
     );

@@ -21,26 +21,18 @@ class TafseerButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tafseerState = context.read<TafseerState>();
-    final appColors = Theme.of(context).colorScheme;
-    return IconButton(
-      icon: Icon(
-        Icons.auto_stories_outlined,
-        color: appColors.primary,
-      ),
+    return IconButton.filledTonal(
+      icon: const Icon(Icons.auto_stories_outlined),
       tooltip: AppStrings.tafseerAsSaadi,
       padding: .zero,
       onPressed: () async {
-        unawaited(tafseerState.loadTafseer(tafseerKey: tafseerKey));
+        unawaited(context.read<TafseerState>().loadTafseer(tafseerKey: tafseerKey));
 
         showModalBottomSheet(
           context: context,
           useSafeArea: true,
           isScrollControlled: true,
-          builder: (_) => ChangeNotifierProvider.value(
-            value: tafseerState,
-            child: TafseerSheet(verseKey: verseKey),
-          ),
+          builder: (_) => TafseerSheet(verseKey: verseKey),
         );
       },
     );

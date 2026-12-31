@@ -57,6 +57,22 @@ class AyahByAyahState extends ChangeNotifier {
     );
   }
 
+  AyahByAyahEntity? _randomAyah;
+  Object? _randomAyahError;
+
+  AyahByAyahEntity? get randomAyah => _randomAyah;
+  Object? get randomAyahError => _randomAyahError;
+
+  Future<void> loadRandomAyah() async {
+    try {
+      _randomAyah = await _ayahByAyahRepository.fetchRandomAyah();
+      _randomAyahError = null;
+    } catch (e) {
+      _randomAyahError = e;
+    }
+    notifyListeners();
+  }
+
   void clearFavorites() {
     _favoriteAyahs = const [];
     _favoritesError = null;

@@ -11,6 +11,7 @@ import '../../search/delegates/search_ayahs_delegate.dart';
 import '../lists/last_opened_surah_list.dart';
 import '../lists/surah_name_list.dart';
 import '../states/surah_name_state.dart';
+import '../widgets/random_ayah_bottom_sheet.dart';
 
 class SurahNamePage extends StatelessWidget {
   const SurahNamePage({
@@ -63,6 +64,11 @@ class SurahNamePage extends StatelessWidget {
                 pinned: false,
                 title: const Text(AppStrings.titleMushaf),
                 actions: [
+                  IconButton.filledTonal(
+                    onPressed: () => RandomAyahBottomSheet.show(context),
+                    tooltip: AppStrings.randomAyah,
+                    icon: const Icon(Icons.shuffle_on_rounded),
+                  ),
                   IconButton.filledTonal(
                     onPressed: () => FavoriteMushafPagesSheet.show(context),
                     tooltip: AppStrings.favoritePages,

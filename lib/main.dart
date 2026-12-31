@@ -11,6 +11,7 @@ import 'core/constants/app_constant_keys.dart';
 import 'core/constants/notification_keys.dart';
 import 'core/database/fortress_database_helper.dart';
 import 'core/database/mushaf_database_helper.dart';
+import 'core/database/tafseer_database_helper.dart';
 import 'core/services/home_widget_sync.dart';
 import 'core/services/local_notification_service.dart';
 import 'core/services/notification_scheduler.dart';
@@ -40,6 +41,8 @@ import 'features/quran/states/mushaf_page_number_state.dart';
 import 'features/quran/states/mushaf_page_state.dart';
 import 'features/quran/surah/states/surah_bookmark_state.dart';
 import 'features/quran/surah/states/surah_name_state.dart';
+import 'features/quran/tafseer/data/repositories/tafseer_repository_impl.dart';
+import 'features/quran/tafseer/presentation/state/tafseer_state.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -96,6 +99,7 @@ void main() async {
 
   final FortressDatabaseHelper fortressDatabaseHelper = FortressDatabaseHelper.instance;
   final MushafDatabaseHelper mushafDatabaseHelper = MushafDatabaseHelper.instance;
+  final TafseerDatabaseHelper tafseerDatabaseHelper = TafseerDatabaseHelper.instance;
 
   runApp(
     MultiProvider(
@@ -155,6 +159,11 @@ void main() async {
         ChangeNotifierProvider(
           create: (_) => AyahByAyahState(
             AyahByAyahRepositoryImpl(mushafDatabaseHelper),
+          ),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => TafseerState(
+            TafseerRepositoryImpl(tafseerDatabaseHelper),
           ),
         ),
         ChangeNotifierProvider(

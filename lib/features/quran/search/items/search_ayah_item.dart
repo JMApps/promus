@@ -45,7 +45,7 @@ class SearchAyahItem extends StatelessWidget {
           context: context,
           builder: (ctx) => AyahItemOption(
             ayahId: ayah.ayahId,
-            wholeAyah: '${ayah.ayahArabic}\n\n${ayah.ayahTranslation}',
+            wholeAyah: '${ayah.ayahArabic}\n\n${ayah.translationKuliev ?? ''}',
             verseKey: ayah.verseKey,
             ayahIndex: index,
           ),
@@ -71,7 +71,7 @@ class SearchAyahItem extends StatelessWidget {
               isArabic: true,
             ),
             HighlightedAyahText(
-              text: ayah.ayahTranslation,
+              text: ayah.translationKuliev ?? '',
               query: query,
               isArabic: false,
             ),

@@ -6,7 +6,9 @@ class AyahByAyahModel {
   final int surahNumber;
   final int ayahNumber;
   final String ayahArabic;
-  final String ayahTranslation;
+  final String? translationKuliev;
+  final String? translationAbuAdel;
+  final String? tafseerKey;
   final int ayahPageNumber;
   final int ayahPosition;
 
@@ -16,7 +18,9 @@ class AyahByAyahModel {
     required this.surahNumber,
     required this.ayahNumber,
     required this.ayahArabic,
-    required this.ayahTranslation,
+    required this.translationKuliev,
+    required this.translationAbuAdel,
+    required this.tafseerKey,
     required this.ayahPageNumber,
     required this.ayahPosition,
   });
@@ -28,7 +32,9 @@ class AyahByAyahModel {
       surahNumber: map[ColumnNames.surahNumber] as int,
       ayahNumber: map[ColumnNames.ayahNumber] as int,
       ayahArabic: map[ColumnNames.ayahArabic] as String,
-      ayahTranslation: map[ColumnNames.ayahTranslation] as String,
+      translationKuliev: map[ColumnNames.translationKuliev] as String?,
+      translationAbuAdel: map[ColumnNames.translationAbuAdel] as String?,
+      tafseerKey: map[ColumnNames.tafseerKey] as String?,
       ayahPageNumber: map[ColumnNames.ayahPageNumber] as int,
       ayahPosition: map[ColumnNames.ayahPosition] as int,
     );

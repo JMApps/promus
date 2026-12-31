@@ -6,7 +6,9 @@ class AyahByAyahEntity extends Equatable {
   final int surahNumber;
   final int ayahNumber;
   final String ayahArabic;
-  final String ayahTranslation;
+  final String? translationKuliev;
+  final String? translationAbuAdel;
+  final String? tafseerKey;
   final int ayahPageNumber;
   final int ayahPosition;
 
@@ -16,7 +18,9 @@ class AyahByAyahEntity extends Equatable {
     required this.surahNumber,
     required this.ayahNumber,
     required this.ayahArabic,
-    required this.ayahTranslation,
+    required this.translationKuliev,
+    required this.translationAbuAdel,
+    required this.tafseerKey,
     required this.ayahPageNumber,
     required this.ayahPosition,
   });
@@ -28,7 +32,9 @@ class AyahByAyahEntity extends Equatable {
     surahNumber,
     ayahNumber,
     ayahArabic,
-    ayahTranslation,
+    translationKuliev,
+    translationAbuAdel,
+    tafseerKey,
     ayahPageNumber,
     ayahPosition,
   ];

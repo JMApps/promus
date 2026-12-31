@@ -181,6 +181,7 @@ abstract final class AppStrings {
   static const String translation = 'Перевод';
   static const String favorites = 'Избранное';
   static const String favoritePages = 'Избранные страницы';
+  static const String randomAyah = 'Случайный аят';
   static const String favoriteChapters = 'Избранные главы';
   static const String noFavoritePages = 'Избранных страниц нет';
   static const String noFavoriteChapters = 'Избранных глав нет';

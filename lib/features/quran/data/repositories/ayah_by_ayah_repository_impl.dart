@@ -24,7 +24,9 @@ class AyahByAyahRepositoryImpl implements AyahByAyahRepository {
     a.${ColumnNames.ayah} AS ${ColumnNames.ayahArabic},
     a.${ColumnNames.ayahPageNumber},
     a.${ColumnNames.ayahPosition},
-    COALESCE(t.${ColumnNames.ayahRuKuliev}, '') AS ${ColumnNames.ayahTranslation}
+    a.${ColumnNames.tafseerKey} AS ${ColumnNames.tafseerKey},
+    t.${ColumnNames.ayahRuKuliev} AS ${ColumnNames.translationKuliev},
+    t.${ColumnNames.ayahRuAdel} AS ${ColumnNames.translationAbuAdel}
   ''';
 
   @override
@@ -131,5 +133,25 @@ class AyahByAyahRepositoryImpl implements AyahByAyahRepository {
 
     // Порядок как в ayahIds; несуществующие id пропускаются.
     return List.unmodifiable([for (final id in ayahIds) ?byId[id]]);
+  }
+
+  @override
+  Future<AyahByAyahEntity> fetchRandomAyah() async {
+    final database = await _databaseHelper.db;
+
+    final rows = await database.rawQuery('''
+    SELECT $_selectColumns
+    FROM ${TableNames.tableOfAyah} a
+    LEFT JOIN ${TableNames.tableOfTranslations} t
+      ON t.ayah_key = a.${ColumnNames.verseKey}
+    WHERE a.${ColumnNames.ayahId} = (
+      SELECT ${ColumnNames.ayahId}
+      FROM ${TableNames.tableOfAyah}
+      ORDER BY RANDOM()
+      LIMIT 1
+    )
+  ''');
+
+    return AyahByAyahModel.fromMap(rows.single).ayahByAyahToEntity();
   }
 }
