@@ -117,6 +117,7 @@ class _ReaderPageListState extends State<ReaderPageList> {
                 (p) => p >= 1 && p <= AppConstantValues.totalMushafPageCount,
               ).every(_mushafPageState.isPageLoaded);
           if (!neighboursReady) unawaited(_mushafPageState.loadWindow(page));
+          unawaited(_bookmarkState.addLastOpenedPage(page));
         },
         itemBuilder: (context, index) {
           final page = index + 1;

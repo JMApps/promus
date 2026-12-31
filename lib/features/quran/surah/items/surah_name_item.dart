@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -31,8 +33,8 @@ class SurahNameItem extends StatelessWidget {
       elevation: 0,
       color: appColors.primary.withAlpha(index.isEven ? 25 : 5),
       child: ListTile(
-        onTap: () async {
-          await context.read<MushafPageState>().preparePage(surah.startPageNumber);
+        onTap: () {
+          unawaited(context.read<MushafPageState>().preparePage(surah.startPageNumber));
           if (!context.mounted) return;
           context.read<MushafPageNumberState>().setPageNumber(surah.startPageNumber);
           Navigator.pushNamed(
