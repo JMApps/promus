@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/features/quran/reader/widgets/mushaf_page_side.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
@@ -34,55 +35,62 @@ class MushafPageItem extends StatelessWidget {
     final surahName = context.select<SurahNameState, SurahNameEntity?>(
       (s) => pageMeta == null ? null : s.surahByNumber(surahNumber: pageMeta.surahNumber),
     );
-    return Padding(
-      padding: AppPaddings.hrSmallVrMedium,
-      child: Column(
-        children: [
-          Padding(
-            padding: AppPaddings.hrSmallVrMedium,
-            child: Row(
-              mainAxisAlignment: .spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      '${AppStrings.juz.toLowerCase()} ${pageMeta!.juzNumber}',
-                      style: AppTextStyles.small.copyWith(
-                        color: appColors.onSurfaceVariant,
-                      ),
-                    ),
-                    if (pageMeta.hizbNumber != null)
+    final isRightPage = pageNumber.isOdd;
+    return MushafPageSide(
+      pageNumber: pageNumber,
+      child: Padding(
+        padding: AppPaddings.hrSmallVrMedium,
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.only(
+                left: isRightPage ? 6 : 0,
+                right: isRightPage ? 0 : 6,
+              ),
+              child: Row(
+                mainAxisAlignment: .spaceBetween,
+                children: [
+                  Row(
+                    children: [
                       Text(
-                        ' \u2022 ${AppStrings.hizb.toLowerCase()} ${pageMeta.hizbNumber}',
+                        '${AppStrings.juz.toLowerCase()} ${pageMeta!.juzNumber}',
                         style: AppTextStyles.small.copyWith(
                           color: appColors.onSurfaceVariant,
                         ),
                       ),
-                  ],
-                ),
-                Text(
-                  '${AppStrings.surah} ${surahName?.nameTranscription ?? ''}',
-                  style: AppTextStyles.small.copyWith(
-                    color: appColors.onSurfaceVariant,
+                      if (pageMeta.hizbNumber != null)
+                        Text(
+                          ' \u2022 ${AppStrings.hizb.toLowerCase()} ${pageMeta.hizbNumber}',
+                          style: AppTextStyles.small.copyWith(
+                            color: appColors.onSurfaceVariant,
+                          ),
+                        ),
+                    ],
                   ),
-                ),
-              ],
+                  Text(
+                    '${AppStrings.surah} ${surahName?.nameTranscription ?? ''}',
+                    style: AppTextStyles.small.copyWith(
+                      color: appColors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Expanded(
-            child: MushafPageImageView(
-              pageNumber: pageNumber,
-              lines: lines,
-              selectedKey: selectedKey,
+            Expanded(
+              child: MushafPageImageView(
+                pageNumber: pageNumber,
+                lines: lines,
+                selectedKey: selectedKey,
+              ),
             ),
-          ),
-          Text(
-            pageNumber.toString(),
-            style: AppTextStyles.small.copyWith(
-              color: appColors.onSurfaceVariant,
+            Text(
+              pageNumber.toString(),
+              style: AppTextStyles.small.copyWith(
+                color: appColors.onSurfaceVariant,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
