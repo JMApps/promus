@@ -78,6 +78,7 @@ abstract final class AppStrings {
   static const String cancel = 'Отмена';
   static const String select = 'Выбрать';
   static const String monthlySchedule = 'Расписание на месяц';
+  static const String monthlyPrayersSchedule = 'Расписание молитв на месяц';
 
   static const String selectionCity = 'Выбор города';
   static const String enterQueryLat = 'Введите запрос латиницей';
@@ -185,6 +186,7 @@ abstract final class AppStrings {
   static const String favoriteChapters = 'Избранные главы';
   static const String noFavoritePages = 'Избранных страниц нет';
   static const String noFavoriteChapters = 'Избранных глав нет';
+  static const String imageCreationError = 'Не удалось создать изображение';
 
   static String ayahsCount(int count) => Intl.plural(
     count,
@@ -259,6 +261,15 @@ abstract final class AppStrings {
     'октября',
     'ноября',
     'декабря',
+  ];
+
+  static const List<String> shareMontList = [
+    'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+    'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь',
+  ];
+
+  static const List<String> sharePrayerList = [
+    'Число', 'Фаджр', 'Восход', 'Зухр', 'Аср', 'Магриб', 'Иша',
   ];
 
   static const List<String> hijriMonthsList = <String>[

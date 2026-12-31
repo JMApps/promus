@@ -24,10 +24,15 @@ class _MonthlyPrayersListState extends State<MonthlyPrayersList> {
   void initState() {
     super.initState();
     final today = context.read<TimeState>().getDateTime;
+    _controller = ScrollController();
 
-    _controller = ScrollController(
-      initialScrollOffset: (today.day - 1) * _rowExtent,
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_controller.hasClients) return;
+
+      final offset = (today.day - 1) * _rowExtent;
+      final max = _controller.position.maxScrollExtent;
+      _controller.jumpTo(offset < max ? offset : max);
+    });
   }
 
   @override

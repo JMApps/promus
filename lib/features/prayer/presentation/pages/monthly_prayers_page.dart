@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../lists/monthly_prayers_list.dart';
 import '../widgets/monthly_prayers_header.dart';
+import '../widgets/share_timetable_button.dart';
 
 class MonthlyPrayersPage extends StatelessWidget {
   const MonthlyPrayersPage({super.key});
@@ -13,6 +14,9 @@ class MonthlyPrayersPage extends StatelessWidget {
       appBar: AppBar(
         titleSpacing: 0,
         title: const Text(AppStrings.monthlySchedule),
+        actions: const [
+          ShareTimetableButton(),
+        ],
       ),
       body: const Column(
         children: [
