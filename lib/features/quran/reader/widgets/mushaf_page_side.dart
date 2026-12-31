@@ -119,7 +119,7 @@ class PageCornerPainter extends CustomPainter {
     final pageEdgePaint = Paint()
       ..color = lineColor.withValues(alpha: 0.25)
       ..strokeWidth = 0.5
-      ..strokeCap = StrokeCap.butt;
+      ..strokeCap = .butt;
 
     canvas.drawLine(
       Offset(w, 0),
