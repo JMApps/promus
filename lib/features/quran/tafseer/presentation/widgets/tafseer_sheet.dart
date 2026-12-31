@@ -8,24 +8,25 @@ import '../../../../../core/theme/app_paddings.dart';
 import '../../../../../core/theme/app_radius.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/theme/app_text_styles.dart';
+import '../../../reader/states/mushaf_settings_state.dart';
 import '../state/tafseer_state.dart';
 
 class TafseerSheet extends StatelessWidget {
   const TafseerSheet({
     super.key,
     required this.verseKey,
-    required this.tafseerTextSize,
   });
 
   final String verseKey;
-  final double tafseerTextSize;
-
   @override
   Widget build(BuildContext context) {
     final appColors = Theme.of(context).colorScheme;
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final (isLoading, hasError, text) = context.select<TafseerState, (bool, bool, String?)>(
           (s) => (s.isLoading, s.error != null, s.tafseerEntity?.tafseer),
+    );
+    final translationSize = context.select<MushafSettingsState, double>(
+          (s) => s.translationSize,
     );
     return ConstrainedBox(
       constraints: BoxConstraints(
@@ -53,7 +54,7 @@ class TafseerSheet extends StatelessWidget {
               SelectableText(
                 text,
                 style: AppTextStyles.medium.copyWith(
-                  fontSize: tafseerTextSize,
+                  fontSize: translationSize,
                 ),
                 textAlign: .justify,
               ),

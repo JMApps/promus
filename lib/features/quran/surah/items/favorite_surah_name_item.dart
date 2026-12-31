@@ -77,7 +77,7 @@ class FavoriteSurahNameItem extends StatelessWidget {
           ],
         ),
         subtitle: Text(
-          '${AppStrings.page} $page \u2022 ${AppStrings.juz.toLowerCase()} ${meta.juzNumber}',
+          '${AppStrings.page} $page \u2022 ${AppStrings.juz.toLowerCase()} ${meta.juzNumber}' '${meta.hizbNumber != null ? ' \u2022 ${AppStrings.hizb.toLowerCase()} ${meta.hizbNumber}' : ''}',
           style: AppTextStyles.small,
           maxLines: 1,
           overflow: .ellipsis,

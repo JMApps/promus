@@ -11,13 +11,11 @@ class TafseerButton extends StatelessWidget {
   const TafseerButton({
     super.key,
     required this.tafseerKey,
-    required this.tafseerTextSize,
     required this.buttonColor,
     required this.verseKey,
   });
 
   final String tafseerKey;
-  final double tafseerTextSize;
   final Color buttonColor;
   final String verseKey;
 
@@ -41,10 +39,7 @@ class TafseerButton extends StatelessWidget {
           isScrollControlled: true,
           builder: (_) => ChangeNotifierProvider.value(
             value: tafseerState,
-            child: TafseerSheet(
-              verseKey: verseKey,
-              tafseerTextSize: tafseerTextSize,
-            ),
+            child: TafseerSheet(verseKey: verseKey),
           ),
         );
       },

@@ -64,6 +64,7 @@ abstract final class AppStrings {
   static const String jumpToPage = 'Перейти к странице';
   static const String goTo = 'Перейти';
   static const String juz = 'джуз';
+  static const String hizb = 'хизб';
   static const String searchIsEmpty = 'По вашему запросу ничего не найдено';
   static const String errorLoadData = 'Ошибка загрузки данных';
   static const String tafseerNotFound = 'Тафсир не найден';

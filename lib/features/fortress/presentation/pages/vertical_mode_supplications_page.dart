@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/core/theme/app_paddings.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';

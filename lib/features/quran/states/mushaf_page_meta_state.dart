@@ -37,7 +37,8 @@ class MushafPageMetaState extends ChangeNotifier {
     _error = null;
 
     try {
-      final List<MushafPageMetaEntity> result = await _pageMetaRepository.fetchMushafPagesMeta();
+      final List<MushafPageMetaEntity> result = await _pageMetaRepository
+          .fetchMushafPagesMeta();
       _pageMetaById = {
         for (final item in result) item.pageNumber: item,
       };
@@ -51,7 +52,8 @@ class MushafPageMetaState extends ChangeNotifier {
     }
   }
 
-  MushafPageMetaEntity? metaByPageNumber(int pageNumber) => _pageMetaById[pageNumber];
+  MushafPageMetaEntity? metaByPageNumber(int pageNumber) =>
+      _pageMetaById[pageNumber];
 
   List<MushafPageMetaEntity> resolvePages(List<int> pageIds) {
     if (_pageMetaById.isEmpty || pageIds.isEmpty) return const [];

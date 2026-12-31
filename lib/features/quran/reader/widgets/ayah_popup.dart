@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/core/theme/app_spacing.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -105,10 +104,7 @@ class AyahPopup extends StatelessWidget {
                         isScrollControlled: true,
                         builder: (_) => ChangeNotifierProvider.value(
                           value: tafseerState,
-                          child: TafseerSheet(
-                            verseKey: verseKey,
-                            tafseerTextSize: 22.0,
-                          ),
+                          child: TafseerSheet(verseKey: verseKey),
                         ),
                       );
                     },

@@ -43,11 +43,22 @@ class MushafPageItem extends StatelessWidget {
             child: Row(
               mainAxisAlignment: .spaceBetween,
               children: [
-                Text(
-                  '${AppStrings.juz.toLowerCase()} ${pageMeta!.juzNumber}',
-                  style: AppTextStyles.small.copyWith(
-                    color: appColors.onSurfaceVariant,
-                  ),
+                Row(
+                  children: [
+                    Text(
+                      '${AppStrings.juz.toLowerCase()} ${pageMeta!.juzNumber}',
+                      style: AppTextStyles.small.copyWith(
+                        color: appColors.onSurfaceVariant,
+                      ),
+                    ),
+                    if (pageMeta.hizbNumber != null)
+                      Text(
+                        ' \u2022 ${AppStrings.hizb.toLowerCase()} ${pageMeta.hizbNumber}',
+                        style: AppTextStyles.small.copyWith(
+                          color: appColors.onSurfaceVariant,
+                        ),
+                      ),
+                  ],
                 ),
                 Text(
                   '${AppStrings.surah} ${surahName?.nameTranscription ?? ''}',

@@ -28,7 +28,7 @@ class SFQSupplicationItem extends StatelessWidget {
           (s) => (s.arabicSize, s.translationSize, s.showTranslation),
     );
     return Card(
-      margin: AppPaddings.withoutTopMedium,
+      margin: AppPaddings.withoutTopSmall,
       color: appColors.surface,
       shape: AppShapes.medium,
       child: Center(

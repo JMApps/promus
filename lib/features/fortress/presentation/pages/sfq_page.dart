@@ -25,7 +25,6 @@ class SFQPage extends StatelessWidget {
         final (isLoading, error, supplications, pageMode) = context.select(
               (SFQState s) => (s.isLoading, s.error, s.allSupplications, s.pageMode),
         );
-
         return switch ((isLoading, error)) {
           (true, _) => const Scaffold(
             body: Center(child: CircularProgressIndicator.adaptive()),

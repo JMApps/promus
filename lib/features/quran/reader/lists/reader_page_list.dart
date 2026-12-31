@@ -16,6 +16,7 @@ import '../../surah/states/surah_bookmark_state.dart';
 import '../items/read_item.dart';
 import '../states/mushaf_selection_state.dart';
 import '../widgets/mushaf_page_renderer.dart';
+import '../widgets/mushaf_page_scroll_physics.dart';
 
 class ReaderPageList extends StatefulWidget {
   const ReaderPageList({
@@ -58,9 +59,9 @@ class _ReaderPageListState extends State<ReaderPageList> {
       unawaited(_bookmarkState.addLastOpenedPage(_currentPage));
       final cache = context.read<MushafPageImageCache>();
       unawaited(
-        _mushafPageState.loadWindow(_currentPage).then((_) {
+        _mushafPageState.loadWindow(_currentPage).then((_) async {
           if (mounted) {
-            cache.warmUp(
+            await cache.warmUp(
               _currentPage,
               (p) => _mushafPageState.getPageState(p).lines,
             );
@@ -68,6 +69,13 @@ class _ReaderPageListState extends State<ReaderPageList> {
         }),
       );
     });
+  }
+
+  Future<void> _loadAndWarmUp(int page) async {
+    final cache = context.read<MushafPageImageCache>();
+    await _mushafPageState.loadWindow(page);
+    if (!mounted || page != _currentPage) return;
+    await cache.warmUp(page, (p) => _mushafPageState.getPageState(p).lines);
   }
 
   @override
@@ -83,23 +91,15 @@ class _ReaderPageListState extends State<ReaderPageList> {
     return NotificationListener<ScrollEndNotification>(
       onNotification: (notification) {
         if (notification.depth == 0) {
-          final cache = context.read<MushafPageImageCache>();
-          unawaited(
-            _mushafPageState.loadWindow(_currentPage).then((_) {
-              if (mounted) {
-                cache.warmUp(
-                  _currentPage,
-                  (p) => _mushafPageState.getPageState(p).lines,
-                );
-              }
-            }),
-          );
+          unawaited(_bookmarkState.addLastOpenedPage(_currentPage));
+          unawaited(_loadAndWarmUp(_currentPage));
         }
         return false;
       },
       child: PageView.builder(
-        physics: const ClampingScrollPhysics(),
         controller: widget.pageController,
+        physics: const MushafPageScrollPhysics(parent: ClampingScrollPhysics()),
+        allowImplicitScrolling: true,
         reverse: true,
         padEnds: false,
         clipBehavior: .hardEdge,
@@ -117,7 +117,6 @@ class _ReaderPageListState extends State<ReaderPageList> {
                 (p) => p >= 1 && p <= AppConstantValues.totalMushafPageCount,
               ).every(_mushafPageState.isPageLoaded);
           if (!neighboursReady) unawaited(_mushafPageState.loadWindow(page));
-          unawaited(_bookmarkState.addLastOpenedPage(page));
         },
         itemBuilder: (context, index) {
           final page = index + 1;
@@ -138,8 +137,7 @@ class _ReaderPageListState extends State<ReaderPageList> {
                         ),
                         const SizedBox(height: AppSpacing.medium),
                         FilledButton.tonal(
-                          onPressed: () =>
-                              unawaited(_mushafPageState.loadPage(page)),
+                          onPressed: () => unawaited(_mushafPageState.loadPage(page)),
                           child: const Text(AppStrings.retry),
                         ),
                       ],

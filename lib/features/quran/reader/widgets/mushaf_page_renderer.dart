@@ -69,9 +69,9 @@ class MushafPageImageCache {
   }
 
   /// Заранее рисует соседей, по одной странице в свободное время.
-  void warmUp(int page, List<List<MushafPageEntity>>? Function(int) linesOf) {
+  Future<void> warmUp(int page, List<List<MushafPageEntity>>? Function(int) linesOf) async {
     for (final p in [page, page + 1, page - 1, page + 2, page - 2]) {
-      SchedulerBinding.instance.scheduleTask<void>(() {
+      await SchedulerBinding.instance.scheduleTask<void>(() {
         final spec = _spec;
         final lines = linesOf(p);
         if (spec != null && lines != null) obtain(p, lines, spec);

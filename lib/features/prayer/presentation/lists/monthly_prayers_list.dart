@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/theme/app_paddings.dart';
 import '../../state/prayer_state.dart';
 import '../../state/time_state.dart';
 import '../items/monthly_prayers_day_row.dart';

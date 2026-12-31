@@ -83,7 +83,6 @@ class AyahByAyahItem extends StatelessWidget {
                       message: AppStrings.tafseerAsSaadi,
                       child: TafseerButton(
                         tafseerKey: row.tafseerKey!,
-                        tafseerTextSize: translationSize,
                         buttonColor: appColors.primary,
                         verseKey: verseKey,
                       ),
