@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/constants/icon_paths.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/entities/mushaf_page_entity.dart';
@@ -33,8 +34,9 @@ class MushafPageItem extends StatelessWidget {
       (s) => s.metaByPageNumber(pageNumber),
     );
     final surahName = context.select<SurahNameState, SurahNameEntity?>(
-      (s) => pageMeta == null ? null : s.surahByNumber(surahNumber: pageMeta.surahNumber),
+          (s) => pageMeta == null ? null : s.surahByNumber(surahNumber: pageMeta.surahNumber),
     );
+
     final isRightPage = pageNumber.isOdd;
     return MushafPageSide(
       pageNumber: pageNumber,
@@ -43,7 +45,7 @@ class MushafPageItem extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: EdgeInsets.only(
+              padding: .only(
                 left: isRightPage ? 6 : 0,
                 right: isRightPage ? 0 : 6,
               ),
@@ -68,7 +70,7 @@ class MushafPageItem extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    '${AppStrings.surah} ${surahName?.nameTranscription ?? ''}',
+                    '${AppStrings.surah} ${surahName?.nameTranscription ?? ''} \u2022 ${AppStrings.ayahsCount(surahName!.ayahsCount)})',
                     style: AppTextStyles.small.copyWith(
                       color: appColors.onSurfaceVariant,
                     ),
@@ -83,12 +85,31 @@ class MushafPageItem extends StatelessWidget {
                 selectedKey: selectedKey,
               ),
             ),
-            Text(
-              pageNumber.toString(),
-              style: AppTextStyles.small.copyWith(
-                color: appColors.onSurfaceVariant,
-              ),
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                Image.asset(
+                  IconPaths.iconBookBorder,
+                  width: 35,
+                  height: 35,
+                  fit: .contain,
+                  color: appColors.primary.withAlpha(125),
+                ),
+                Image.asset(
+                  IconPaths.iconRightPage,
+                  width: 35,
+                  height: 35,
+                  color: isRightPage ? appColors.primary.withAlpha(125) : appColors.onSurface.withAlpha(35),
+                ),
+                Image.asset(
+                  IconPaths.iconLeftPage,
+                  width: 35,
+                  height: 35,
+                  color: isRightPage ? appColors.onSurface.withAlpha(35) : appColors.primary.withAlpha(125),
+                ),
+              ],
             ),
+            Text('${pageMeta.pageNumber}'),
           ],
         ),
       ),

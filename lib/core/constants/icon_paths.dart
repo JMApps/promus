@@ -18,4 +18,8 @@ abstract final class IconPaths {
   static const String iconAppIcon = 'assets/icons/app_icon.png';
   static const String iconQRDroid = 'assets/icons/qr_droid.png';
   static const String iconQRiOS = 'assets/icons/qr_ios.png';
+
+  static const String iconBookBorder = 'assets/icons/book_border.png';
+  static const String iconRightPage = 'assets/icons/right_page.png';
+  static const String iconLeftPage = 'assets/icons/left_page.png';
 }

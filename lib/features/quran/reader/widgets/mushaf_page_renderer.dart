@@ -27,6 +27,17 @@ class MushafPageImage {
 
 class MushafPageImageCache {
   static const _capacity = 5;
+  
+  /// Заранее рисует соседей, по одной странице в свободное время.
+  Future<void> warmUp(int page, List<List<MushafPageEntity>>? Function(int) linesOf) async {
+    for (final p in [page, page + 1, page - 1, page + 2, page - 2]) {
+      await SchedulerBinding.instance.scheduleTask<void>(() {
+        final spec = _spec;
+        final lines = linesOf(p);
+        if (spec != null && lines != null) obtain(p, lines, spec);
+      }, Priority.idle);
+    }
+  }
 
   final _pages = <int, MushafPageImage>{};
 
@@ -36,6 +47,9 @@ class MushafPageImageCache {
   bool _disposed = false;
 
   Future<void> loadFrame() => _frameLoading ??= _decodeFrame();
+
+  /// Только готовая картинка, без отрисовки.
+  MushafPageImage? peek(int page, MushafRenderSpec spec) => _spec == spec ? _pages[page] : null;
 
   Future<void> _decodeFrame() async {
     final data = await rootBundle.load(IconPaths.iconMainFrame);
@@ -66,17 +80,6 @@ class MushafPageImageCache {
       _pages.remove(_pages.keys.first)!.image.dispose();
     }
     return result;
-  }
-
-  /// Заранее рисует соседей, по одной странице в свободное время.
-  Future<void> warmUp(int page, List<List<MushafPageEntity>>? Function(int) linesOf) async {
-    for (final p in [page, page + 1, page - 1, page + 2, page - 2]) {
-      await SchedulerBinding.instance.scheduleTask<void>(() {
-        final spec = _spec;
-        final lines = linesOf(p);
-        if (spec != null && lines != null) obtain(p, lines, spec);
-      }, Priority.idle);
-    }
   }
 
   void clear() {

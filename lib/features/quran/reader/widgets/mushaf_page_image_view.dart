@@ -79,7 +79,14 @@ class _MushafPageImageViewState extends State<MushafPageImageView> {
         );
         if (spec != _spec) {
           _spec = spec;
-          unawaited(_render(spec));
+          final cached = context.read<MushafPageImageCache>().peek(widget.pageNumber, spec);
+          if (cached != null) {
+            _image?.dispose();
+            _image = cached.image.clone();
+            _words = cached.words;
+          } else {
+            unawaited(_render(spec));
+          }
         }
 
         void select(Offset position) {
