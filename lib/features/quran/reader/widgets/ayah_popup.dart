@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:promus/core/theme/app_spacing.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -55,8 +56,8 @@ class AyahPopup extends StatelessWidget {
         ),
         child: MenuAnchor(
           style: const MenuStyle(
-            alignment: Alignment.bottomCenter,
-            visualDensity: VisualDensity.standard,
+            alignment: .bottomCenter,
+            visualDensity: .standard,
             fixedSize: WidgetStatePropertyAll(Size.fromWidth(232)), // 5 × 44 + 12
             shape: WidgetStatePropertyAll(StadiumBorder()),
             padding: WidgetStatePropertyAll(.symmetric(horizontal: 6, vertical: 2)),
@@ -99,6 +100,7 @@ class AyahPopup extends StatelessWidget {
               padding: AppPaddings.hrSmall,
               child: Row(
                 mainAxisSize: .min,
+                spacing: 0,
                 children: [
                   Card(
                     elevation: 0,

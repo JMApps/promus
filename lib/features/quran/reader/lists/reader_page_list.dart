@@ -42,6 +42,8 @@ class _ReaderPageListState extends State<ReaderPageList> {
 
   late int _currentPage;
   String? _jumpVerseKey;
+  PageController? _spreadController;
+  bool _isSpread = false;
 
   @override
   void initState() {
@@ -63,8 +65,23 @@ class _ReaderPageListState extends State<ReaderPageList> {
     });
   }
 
+  @override
+  void dispose() {
+    _spreadController?.dispose();
+    super.dispose();
+  }
+
   Future<void> _loadAndWarmUp(int page) async {
     await _mushafPageState.loadWindow(page);
+    if (_isSpread) {
+      for (final p in [page + 1, page + 2, page + 3, page - 1, page - 2]) {
+        if (p >= 1 &&
+            p <= AppConstantValues.totalMushafPageCount &&
+            !_mushafPageState.isPageLoaded(p)) {
+          await _mushafPageState.loadPage(p);
+        }
+      }
+    }
     if (!mounted || page != _currentPage) return;
     // В списке аятов картинки не нужны: без размера warmUp ничего не рисует
     if (context.read<MushafSettingsState>().mushafMode) _imageCache.clear();
@@ -78,6 +95,33 @@ class _ReaderPageListState extends State<ReaderPageList> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final mushafMode = context.select<MushafSettingsState, bool>((s) => s.mushafMode);
+    final spread = !mushafMode && size.shortestSide >= 600 && size.width > size.height;
+
+    if (spread != _isSpread) {
+      _isSpread = spread;
+      final old = _spreadController;
+      if (spread) {
+        _currentPage = ((_currentPage - 1) ~/ 2) * 2 + 1;
+        _spreadController = PageController(
+          initialPage: (_currentPage - 1) ~/ 2,
+          keepPage: false,
+        );
+      } else {
+        _spreadController = null;
+      }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        old?.dispose();
+        if (!mounted) return;
+        if (!_isSpread && widget.pageController.hasClients) {
+          widget.pageController.jumpToPage(_currentPage - 1);
+        }
+        _pageNumberState.setPageNumber(_currentPage);
+        unawaited(_loadAndWarmUp(_currentPage));
+      });
+    }
+
     return NotificationListener<ScrollEndNotification>(
       onNotification: (notification) {
         if (notification.depth == 0) {
@@ -87,71 +131,98 @@ class _ReaderPageListState extends State<ReaderPageList> {
         return false;
       },
       child: PageView.builder(
-        controller: widget.pageController,
+        key: ValueKey(spread),
+        controller: spread ? _spreadController : widget.pageController,
         physics: const MushafPageScrollPhysics(parent: ClampingScrollPhysics()),
         allowImplicitScrolling: true,
         reverse: true,
         padEnds: false,
         clipBehavior: .hardEdge,
-        itemCount: AppConstantValues.totalMushafPageCount,
+        itemCount: spread
+            ? (AppConstantValues.totalMushafPageCount + 1) ~/ 2
+            : AppConstantValues.totalMushafPageCount,
         onPageChanged: (index) {
           context.read<MushafSelectionState>().clear();
           _jumpVerseKey = null;
 
-          final page = index + 1;
+          final page = spread ? index * 2 + 1 : index + 1;
           if (_currentPage == page) return;
           _currentPage = page;
           _imageCache.trim(page);
-
           _pageNumberState.setPageNumber(page);
-          final neighboursReady = [page - 1, page + 1]
-              .where((p) => p >= 1 && p <= AppConstantValues.totalMushafPageCount)
-              .every(_mushafPageState.isPageLoaded);
-          if (!neighboursReady) unawaited(_mushafPageState.loadWindow(page));
+          unawaited(_loadAndWarmUp(page));
           unawaited(_bookmarkState.addLastOpenedPage(page));
         },
         itemBuilder: (context, index) {
-          final page = index + 1;
-          return Selector<MushafPageState, MushafPageLoadState>(
-            selector: (_, mushafPageState) => mushafPageState.getPageState(page),
-            builder: (context, pageState, _) {
-              if (pageState.error != null) {
-                return Center(
-                  child: Padding(
-                    padding: AppPaddings.medium,
-                    child: Column(
-                      mainAxisSize: .min,
-                      children: [
-                        const Text(
-                          AppStrings.errorLoadData,
-                          style: AppTextStyles.medium,
-                          textAlign: .center,
-                        ),
-                        const SizedBox(height: AppSpacing.medium),
-                        FilledButton.tonal(
-                          onPressed: () => unawaited(_retry(page)),
-                          child: const Text(AppStrings.retry),
-                        ),
-                      ],
-                    ),
+          final pages = spread ? [index * 2 + 1, index * 2 + 2] : [index + 1];
+          return Row(
+            textDirection: .rtl,
+            children: [
+              for (final page in pages)
+                Expanded(
+                  child: MushafPageContent(
+                    page: page,
+                    scrollToVerseKey: page == widget.pageNumber ? _jumpVerseKey : null,
+                    onRetry: () => unawaited(_retry(page)),
                   ),
-                );
-              }
-              if (!pageState.loaded) {
-                return const Center(
-                  child: CircularProgressIndicator.adaptive(),
-                );
-              }
-              return ReadItem(
-                lines: pageState.lines!,
-                rows: pageState.data!,
-                scrollToVerseKey: page == widget.pageNumber ? _jumpVerseKey : null,
-                pageNumber: page,
-              );
-            },
+                ),
+            ],
           );
         },
       ),
+    );
+  }
+}
+
+class MushafPageContent extends StatelessWidget {
+  const MushafPageContent({
+    super.key,
+    required this.page,
+    required this.onRetry,
+    this.scrollToVerseKey,
+  });
+
+  final int page;
+  final VoidCallback onRetry;
+  final String? scrollToVerseKey;
+
+  @override
+  Widget build(BuildContext context) {
+    return Selector<MushafPageState, MushafPageLoadState>(
+      selector: (_, state) => state.getPageState(page),
+      builder: (context, pageState, _) {
+        if (pageState.error != null) {
+          return Center(
+            child: Padding(
+              padding: AppPaddings.medium,
+              child: Column(
+                mainAxisSize: .min,
+                children: [
+                  const Text(
+                    AppStrings.errorLoadData,
+                    style: AppTextStyles.medium,
+                    textAlign: .center,
+                  ),
+                  const SizedBox(height: AppSpacing.medium),
+                  FilledButton.tonal(
+                    onPressed: onRetry,
+                    child: const Text(AppStrings.retry),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+        if (!pageState.loaded) {
+          return const Center(child: CircularProgressIndicator.adaptive());
+        }
+        return ReadItem(
+          lines: pageState.lines!,
+          rows: pageState.data!,
+          scrollToVerseKey: scrollToVerseKey,
+          pageNumber: page,
+        );
+      },
     );
   }
 }

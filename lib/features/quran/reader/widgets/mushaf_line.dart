@@ -7,6 +7,7 @@ import '../../../../core/constants/icon_paths.dart';
 import '../../../../core/enums/line_type.dart';
 import '../../domain/entities/mushaf_page_entity.dart';
 import '../states/mushaf_selection_state.dart';
+
 class MushafLine extends StatelessWidget {
   const MushafLine({
     super.key,
@@ -71,52 +72,58 @@ class MushafLine extends StatelessWidget {
           textAlign: .center,
         ),
       ),
-      LineType.ayah => FittedBox(
-        fit: .scaleDown,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minWidth: width),
-          child: Row(
-            textDirection: .rtl,
-            mainAxisAlignment: line.isCentered ? .center : .spaceBetween,
-            children: [
-              for (final word in words)
-                Builder(
-                  builder: (wordContext) {
-                    void select() {
-                      final box = wordContext.findRenderObject()! as RenderBox;
-                      wordContext.read<MushafSelectionState>().toggle(
-                        word,
-                        Rect.fromPoints(
-                          box.localToGlobal(.zero),
-                          box.localToGlobal(box.size.bottomRight(.zero)),
-                        ),
-                      );
-                    }
+      LineType.ayah => Transform.translate(
+        offset: Offset(
+          0,
+          MediaQuery.sizeOf(context).shortestSide >= 600 ? fontSize * 0.12 : 0,
+        ),
+        child: FittedBox(
+          fit: .scaleDown,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minWidth: width),
+            child: Row(
+              textDirection: .rtl,
+              mainAxisAlignment: line.isCentered ? .center : .spaceBetween,
+              children: [
+                for (final word in words)
+                  Builder(
+                    builder: (wordContext) {
+                      void select() {
+                        final box = wordContext.findRenderObject()! as RenderBox;
+                        wordContext.read<MushafSelectionState>().toggle(
+                          word,
+                          Rect.fromPoints(
+                            box.localToGlobal(.zero),
+                            box.localToGlobal(box.size.bottomRight(.zero)),
+                          ),
+                        );
+                      }
 
-                    return GestureDetector(
-                      behavior: .opaque,
-                      onLongPress: select,
-                      onTap: selectedKey == null ? null : select,
-                      child: ColoredBox(
-                        color: MushafSelectionState.keyOf(word) == selectedKey ? appColors.primary.withValues(alpha: 0.15) : Colors.transparent,
-                        child: Padding(
-                          padding: .symmetric(horizontal: fontSize * 0.06),
-                          child: Text(
-                            word.glyph ?? '',
-                            textDirection: .rtl,
-                            style: TextStyle(
-                              color: AppConstantValues.ayahNumberRegular.hasMatch(word.word ?? '') ? appColors.primary : appColors.onSurface,
-                              fontFamily: fontFamily,
-                              fontSize: fontSize,
-                              height: 1.5,
+                      return GestureDetector(
+                        behavior: .opaque,
+                        onLongPress: select,
+                        onTap: selectedKey == null ? null : select,
+                        child: ColoredBox(
+                          color: MushafSelectionState.keyOf(word) == selectedKey ? appColors.primary.withValues(alpha: 0.15) : Colors.transparent,
+                          child: Padding(
+                            padding: .symmetric(horizontal: fontSize * 0.06),
+                            child: Text(
+                              word.glyph ?? '',
+                              textDirection: .rtl,
+                              style: TextStyle(
+                                color: AppConstantValues.ayahNumberRegular.hasMatch(word.word ?? '') ? appColors.primary : appColors.onSurface,
+                                fontFamily: fontFamily,
+                                fontSize: fontSize,
+                                height: 1.5,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    );
-                  },
-                ),
-            ],
+                      );
+                    },
+                  ),
+              ],
+            ),
           ),
         ),
       ),

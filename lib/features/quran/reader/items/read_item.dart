@@ -23,14 +23,26 @@ class ReadItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mushafMode = context.select<MushafSettingsState, bool>(
-      (s) => s.mushafMode,
+          (s) => s.mushafMode,
     );
-    return mushafMode ? AyahByAyahList(
-      rows: rows,
-      scrollToVerseKey: scrollToVerseKey,
-    ) : MushafPageItem(
-      lines: lines,
-      pageNumber: pageNumber,
+    if (mushafMode) {
+      return AyahByAyahList(rows: rows, scrollToVerseKey: scrollToVerseKey);
+    }
+
+    final size = MediaQuery.sizeOf(context);
+    final phoneLandscape = size.shortestSide < 600 && size.width > size.height;
+
+    if (!phoneLandscape) {
+      return MushafPageItem(lines: lines, pageNumber: pageNumber);
+    }
+
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: SizedBox(
+          height: constraints.maxWidth * 1.6,
+          child: MushafPageItem(lines: lines, pageNumber: pageNumber),
+        ),
+      ),
     );
   }
 }
