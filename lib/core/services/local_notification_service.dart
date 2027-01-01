@@ -37,6 +37,7 @@ class LocalNotificationService {
       presentList: true,
       presentSound: true,
       sound: 'adhan.caf',
+      interruptionLevel: InterruptionLevel.timeSensitive,
     ),
   );
 
@@ -56,6 +57,7 @@ class LocalNotificationService {
       presentList: true,
       presentSound: true,
       sound: 'iqamah.caf',
+      interruptionLevel: InterruptionLevel.timeSensitive,
     ),
   );
 
@@ -238,7 +240,7 @@ class LocalNotificationService {
       dateTime: dateTime,
       payload: payload,
       details: details,
-      preferredMode: exact ? preferredMode : AndroidScheduleMode.alarmClock,
+      preferredMode: exact ? preferredMode : AndroidScheduleMode.inexactAllowWhileIdle,
     );
   }
 
@@ -280,7 +282,7 @@ class LocalNotificationService {
       } on PlatformException catch (e) {
         // Разрешение могли отозвать между проверкой и планированием.
         if (e.code != 'exact_alarms_not_permitted') rethrow;
-        await run(AndroidScheduleMode.alarmClock);
+        await run(AndroidScheduleMode.inexactAllowWhileIdle);
       }
       return true;
     } catch (e, st) {

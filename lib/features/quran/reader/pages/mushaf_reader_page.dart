@@ -47,13 +47,8 @@ class _MushafReaderPageState extends State<MushafReaderPage> {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        Provider(
-          create: (_) => MushafPageImageCache(),
-          dispose: (_, cache) => cache.dispose(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => AyahFlashState(),
-        ),
+        ChangeNotifierProvider(create: (_) => MushafPageImageCache()),
+        ChangeNotifierProvider(create: (_) => AyahFlashState()),
         ChangeNotifierProvider(create: (_) => MushafSelectionState()),
       ],
       child: Stack(

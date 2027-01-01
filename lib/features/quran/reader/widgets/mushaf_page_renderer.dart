@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -25,31 +26,106 @@ class MushafPageImage {
   final List<MushafWordBox> words;
 }
 
-class MushafPageImageCache {
-  static const _capacity = 5;
-  
-  /// Заранее рисует соседей, по одной странице в свободное время.
-  Future<void> warmUp(int page, List<List<MushafPageEntity>>? Function(int) linesOf) async {
-    for (final p in [page, page + 1, page - 1, page + 2, page - 2]) {
-      await SchedulerBinding.instance.scheduleTask<void>(() {
-        final spec = _spec;
-        final lines = linesOf(p);
-        if (spec != null && lines != null) obtain(p, lines, spec);
-      }, Priority.idle);
-    }
-  }
+/// Держит в памяти только предыдущую, текущую и следующую страницы.
+class MushafPageImageCache extends ChangeNotifier {
+  static const _radius = 1;
 
   final _pages = <int, MushafPageImage>{};
 
+  List<List<MushafPageEntity>>? Function(int)? _linesOf;
   MushafRenderSpec? _spec;
   ui.Image? _frame;
   Future<void>? _frameLoading;
+  int _center = 1;
+  int _warmUpId = 0;
   bool _disposed = false;
 
-  Future<void> loadFrame() => _frameLoading ??= _decodeFrame();
-
   /// Только готовая картинка, без отрисовки.
-  MushafPageImage? peek(int page, MushafRenderSpec spec) => _spec == spec ? _pages[page] : null;
+  MushafPageImage? peek(int page, MushafRenderSpec spec) =>
+      _spec == spec ? _pages[page] : null;
+
+  /// Сообщает кешу размер и цвета.
+  void setSpec(MushafRenderSpec spec) {
+    if (_spec == spec) return;
+    clear();
+    _spec = spec;
+    final linesOf = _linesOf;
+    if (linesOf != null) {
+      scheduleMicrotask(() {
+        if (!_disposed) unawaited(warmUp(_center, linesOf));
+      });
+    }
+  }
+
+  /// Уничтожает всё, что вне окна из трёх страниц.
+  void trim(int page) {
+    if (page != _center) _warmUpId++; // отменяем старую отрисовку
+    _center = page;
+    _pages.removeWhere((p, value) {
+      if ((p - page).abs() <= _radius) return false;
+      value.image.dispose();
+      return true;
+    });
+  }
+
+  /// Рисует текущую страницу и соседей по одной строке за задачу.
+  Future<void> warmUp(
+    int page,
+    List<List<MushafPageEntity>>? Function(int) linesOf,
+  ) async {
+    trim(page);
+    final id = ++_warmUpId;
+    _linesOf = linesOf;
+
+    await (_frameLoading ??= _decodeFrame());
+
+    for (final p in [page, page + 1, page - 1]) {
+      final spec = _spec;
+      final frame = _frame;
+      if (_disposed || id != _warmUpId || spec == null || frame == null) return;
+      if (p < 1 || p > AppConstantValues.totalMushafPageCount) continue;
+      if (_pages.containsKey(p)) continue;
+      final lines = linesOf(p);
+      if (lines == null) continue;
+
+      final steps = _render(p, lines, spec, frame).iterator;
+      MushafPageImage? result;
+
+      while (result == null) {
+        var cancelled = false;
+        await SchedulerBinding.instance.scheduleTask<void>(() {
+          cancelled = _disposed || id != _warmUpId || spec != _spec;
+          if (!cancelled && steps.moveNext()) result = steps.current;
+        }, p == page ? Priority.animation : Priority.idle);
+        if (cancelled) return;
+      }
+
+      final ready = result!;
+      if (_disposed || id != _warmUpId || spec != _spec) {
+        ready.image.dispose();
+        return;
+      }
+      _pages[p] = ready;
+      notifyListeners();
+    }
+  }
+
+  void clear() {
+    for (final page in _pages.values) {
+      page.image.dispose();
+    }
+    _pages.clear();
+    _spec = null;
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    clear();
+    _frame?.dispose();
+    _frame = null;
+    super.dispose();
+  }
 
   Future<void> _decodeFrame() async {
     final data = await rootBundle.load(IconPaths.iconMainFrame);
@@ -63,46 +139,13 @@ class MushafPageImageCache {
     }
   }
 
-  /// Берёт картинку из кеша или рисует. null, пока не загружена рамка.
-  MushafPageImage? obtain(int page, List<List<MushafPageEntity>> lines, MushafRenderSpec spec) {
-    final frame = _frame;
-    if (_disposed || frame == null) return null;
-
-    if (_spec != spec) {
-      clear();
-      _spec = spec;
-    }
-
-    final result = _pages.remove(page) ?? _render(page, lines, spec, frame);
-    _pages[page] = result; // в конец: самые свежие живут дольше
-
-    while (_pages.length > _capacity) {
-      _pages.remove(_pages.keys.first)!.image.dispose();
-    }
-    return result;
-  }
-
-  void clear() {
-    for (final page in _pages.values) {
-      page.image.dispose();
-    }
-    _pages.clear();
-  }
-
-  void dispose() {
-    _disposed = true;
-    clear();
-    _frame?.dispose();
-    _frame = null;
-  }
-
-  /// Повторяет раскладку MushafPageItem + MushafLine, но без виджетов.
-  MushafPageImage _render(
+  /// Отдаёт null после каждой строки, в конце — готовую страницу.
+  Iterable<MushafPageImage?> _render(
     int page,
     List<List<MushafPageEntity>> lines,
     MushafRenderSpec spec,
     ui.Image frame,
-  ) {
+  ) sync* {
     const linesPerPage = 15;
     const fontRatio = 0.065;
     const maxLineRatio = 0.1325;
@@ -217,6 +260,7 @@ class MushafPageImageCache {
           }
           canvas.restore();
       }
+      yield null;
     }
 
     final picture = recorder.endRecording();
@@ -226,6 +270,6 @@ class MushafPageImageCache {
     );
     picture.dispose();
 
-    return MushafPageImage(image, words);
+    yield MushafPageImage(image, words);
   }
 }

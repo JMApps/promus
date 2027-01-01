@@ -27,9 +27,9 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   late final List<Widget> _mainPages;
-  final ScrollController _mainPageController = ScrollController();
-  final ScrollController _mushafSurahsController = ScrollController();
-  final ScrollController _fortressChaptersController = ScrollController();
+  final _mainPageController = ScrollController();
+  final _mushafSurahsController = ScrollController();
+  final _fortressChaptersController = ScrollController();
 
   void _scrollCurrentTabToTop(int index) {
     final controller = switch (index) {
@@ -102,10 +102,10 @@ class _HomePageState extends State<HomePage> {
         bottomNavigationBar: MediaQuery.removePadding(
           context: context,
           removeTop: true,
-          removeBottom: true, // теперь на обеих платформах
+          removeBottom: true,
           child: SafeArea(
             top: false,
-            bottom: false, // нижний отступ задаём сами
+            bottom: false,
             child: Card(
               elevation: 0.25,
               margin: AppPaddings.withoutTopMedium.copyWith(bottom: bottomMargin),

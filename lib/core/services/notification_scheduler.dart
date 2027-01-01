@@ -161,7 +161,6 @@ class NotificationScheduler with WidgetsBindingObserver {
     ];
     await _service.cancelNotifications(toCancel);
 
-    var scheduled = 0;
     for (final n in plan) {
       final existing = current[n.id];
       if (existing != null &&
@@ -171,7 +170,7 @@ class NotificationScheduler with WidgetsBindingObserver {
         continue;
       }
       // Тот же id просто заменяет старое уведомление, отменять заранее не нужно.
-      final ok = await _service.schedule(
+      await _service.schedule(
         channel: n.channel,
         id: n.id,
         title: n.title,
@@ -180,13 +179,7 @@ class NotificationScheduler with WidgetsBindingObserver {
         payload: n.payload,
         exact: exact,
       );
-      if (ok) scheduled++;
     }
-
-    debugPrint(
-      '[NotificationScheduler] plan=${plan.length}, cancelled=${toCancel.length}, '
-          'scheduled=$scheduled, exact=$exact, until=${plan.isEmpty ? '-' : plan.last.at.toLocal()}',
-    );
   }
 
   /// «Свои» уведомления: новый формат payload или старые фиксированные id.

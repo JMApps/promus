@@ -217,6 +217,7 @@ abstract final class AppStrings {
   static const String hijriOffset = 'Сдвиг даты по хиджре';
   static const String share = 'Поделиться';
   static const String copy = 'Скопировать';
+  static const String imageGeneration = 'Генерация изображения';
 
   static const List<String> prayerCalculationNamesList = [
     'Russia',

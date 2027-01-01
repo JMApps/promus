@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/icon_paths.dart';
 import '../../../../core/theme/app_paddings.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/entities/mushaf_page_entity.dart';
 import '../../domain/entities/mushaf_page_meta_entity.dart';
@@ -34,10 +35,15 @@ class MushafPageItem extends StatelessWidget {
       (s) => s.metaByPageNumber(pageNumber),
     );
     final surahName = context.select<SurahNameState, SurahNameEntity?>(
-          (s) => pageMeta == null ? null : s.surahByNumber(surahNumber: pageMeta.surahNumber),
+      (s) => pageMeta == null ? null : s.surahByNumber(surahNumber: pageMeta.surahNumber),
     );
 
+    if (pageMeta == null || surahName == null) return const SizedBox.shrink();
+
     final isRightPage = pageNumber.isOdd;
+    final headerStyle = AppTextStyles.small.copyWith(
+      color: appColors.onSurfaceVariant,
+    );
     return MushafPageSide(
       pageNumber: pageNumber,
       child: Padding(
@@ -50,31 +56,27 @@ class MushafPageItem extends StatelessWidget {
                 right: isRightPage ? 0 : 6,
               ),
               child: Row(
-                mainAxisAlignment: .spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      Text(
-                        '${AppStrings.juz.toLowerCase()} ${pageMeta!.juzNumber}',
-                        style: AppTextStyles.small.copyWith(
-                          color: appColors.onSurfaceVariant,
-                        ),
-                      ),
-                      if (pageMeta.hizbNumber != null)
-                        Text(
-                          ' \u2022 ${AppStrings.hizb.toLowerCase()} ${pageMeta.hizbNumber}',
-                          style: AppTextStyles.small.copyWith(
-                            color: appColors.onSurfaceVariant,
-                          ),
-                        ),
-                    ],
-                  ),
-                  Text(
-                    '${AppStrings.surah} ${surahName?.nameTranscription ?? ''} \u2022 ${AppStrings.ayahsCount(surahName!.ayahsCount)})',
-                    style: AppTextStyles.small.copyWith(
-                      color: appColors.onSurfaceVariant,
+                  // Всегда одна строка, иначе у страниц будет разная высота
+                  Expanded(
+                    child: Text(
+                      '${AppStrings.surah} ${surahName.nameTranscription} \u2022 ${AppStrings.ayahsCount(surahName.ayahsCount)}',
+                      maxLines: 1,
+                      overflow: .ellipsis,
+                      style: headerStyle,
                     ),
                   ),
+                  Text(
+                    '${AppStrings.juz.toLowerCase()} ${pageMeta.juzNumber}',
+                    maxLines: 1,
+                    style: headerStyle,
+                  ),
+                  if (pageMeta.hizbNumber != null)
+                    Text(
+                      ' \u2022 ${AppStrings.hizb.toLowerCase()} ${pageMeta.hizbNumber}',
+                      maxLines: 1,
+                      style: headerStyle,
+                    ),
                 ],
               ),
             ),
@@ -85,31 +87,50 @@ class MushafPageItem extends StatelessWidget {
                 selectedKey: selectedKey,
               ),
             ),
-            Stack(
-              alignment: Alignment.center,
+            Row(
+              mainAxisAlignment: .center,
+              spacing: AppSpacing.small,
               children: [
-                Image.asset(
-                  IconPaths.iconBookBorder,
-                  width: 35,
-                  height: 35,
-                  fit: .contain,
-                  color: appColors.primary.withAlpha(125),
+                Expanded(
+                  child: Text(
+                    isRightPage ? '' : '${pageMeta.pageNumber}',
+                    style: AppTextStyles.small,
+                    textAlign: .end,
+                  ),
                 ),
-                Image.asset(
-                  IconPaths.iconRightPage,
-                  width: 35,
-                  height: 35,
-                  color: isRightPage ? appColors.primary.withAlpha(125) : appColors.onSurface.withAlpha(35),
+                Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Image.asset(
+                      IconPaths.iconBookBorder,
+                      width: 30,
+                      height: 30,
+                      fit: .contain,
+                      color: appColors.primary.withAlpha(125),
+                    ),
+                    Image.asset(
+                      IconPaths.iconRightPage,
+                      width: 30,
+                      height: 30,
+                      color: isRightPage ? appColors.primary.withAlpha(125) : appColors.onSurface.withAlpha(35),
+                    ),
+                    Image.asset(
+                      IconPaths.iconLeftPage,
+                      width: 30,
+                      height: 30,
+                      color: isRightPage ? appColors.onSurface.withAlpha(35) : appColors.primary.withAlpha(125),
+                    ),
+                  ],
                 ),
-                Image.asset(
-                  IconPaths.iconLeftPage,
-                  width: 35,
-                  height: 35,
-                  color: isRightPage ? appColors.onSurface.withAlpha(35) : appColors.primary.withAlpha(125),
+                Expanded(
+                  child: Text(
+                    isRightPage ? '${pageMeta.pageNumber}' : '',
+                    style: AppTextStyles.small,
+                    textAlign: .start,
+                  ),
                 ),
               ],
             ),
-            Text('${pageMeta.pageNumber}'),
           ],
         ),
       ),

@@ -7,10 +7,18 @@ class MushafPageScrollPhysics extends ScrollPhysics {
   MushafPageScrollPhysics applyTo(ScrollPhysics? ancestor) =>
       MushafPageScrollPhysics(parent: buildParent(ancestor));
 
+  /// Скорость доводки страницы.
   @override
   SpringDescription get spring => SpringDescription.withDampingRatio(
-    mass: 0.5,
-    stiffness: 160,
-    ratio: 1.1,
+    mass: 0.4,
+    stiffness: 400, // больше — резче
+    ratio: 1.0, // без отскока
   );
+
+  /// Насколько короткий взмах уже считается перелистыванием.
+  @override
+  double get minFlingDistance => 8;
+
+  @override
+  double get minFlingVelocity => 30;
 }

@@ -1,11 +1,11 @@
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:promus/core/theme/app_spacing.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_paddings.dart';
+import '../../../../core/theme/app_spacing.dart';
 import 'render_timetable.dart';
 
 class TimetableShareSheet extends StatefulWidget {
@@ -56,7 +56,15 @@ class _TimetableShareSheetState extends State<TimetableShareSheet> {
 
               final bytes = snapshot.data;
               if (bytes == null) {
-                return const Center(child: CircularProgressIndicator());
+                return const Center(
+                    child: Column(
+                      mainAxisSize: .min,
+                      spacing: AppSpacing.medium,
+                      children: [
+                        CircularProgressIndicator(),
+                        Text(AppStrings.imageGeneration),
+                  ],
+                ));
               }
 
               return Column(

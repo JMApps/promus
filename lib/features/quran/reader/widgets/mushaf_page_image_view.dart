@@ -1,7 +1,5 @@
-import 'dart:async';
 import 'dart:ui' as ui;
 
-import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -28,40 +26,48 @@ class MushafPageImageView extends StatefulWidget {
 }
 
 class _MushafPageImageViewState extends State<MushafPageImageView> {
+  late final MushafPageImageCache _cache;
   ui.Image? _image;
   List<MushafWordBox> _words = const [];
   MushafRenderSpec? _spec;
 
   @override
+  void initState() {
+    super.initState();
+    _cache = context.read<MushafPageImageCache>()..addListener(_onCache);
+  }
+
+  @override
   void didUpdateWidget(MushafPageImageView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.pageNumber != widget.pageNumber || !identical(oldWidget.lines, widget.lines)) {
+    if (oldWidget.pageNumber != widget.pageNumber ||
+        !identical(oldWidget.lines, widget.lines)) {
       _spec = null;
+      _image?.dispose();
+      _image = null;
+      _words = const [];
     }
   }
 
   @override
   void dispose() {
+    _cache.removeListener(_onCache);
     _image?.dispose();
     super.dispose();
   }
 
-  Future<void> _render(MushafRenderSpec spec) async {
-    final cache = context.read<MushafPageImageCache>();
-    await cache.loadFrame();
-    if (!mounted) return;
+  void _onCache() {
+    final spec = _spec;
+    if (spec == null) return;
+    final page = _cache.peek(widget.pageNumber, spec);
+    if (page == null || identical(page.words, _words)) return;
+    setState(() => _apply(page));
+  }
 
-    // Видимая страница: не ждём простоя, рисуем даже во время анимации.
-    await SchedulerBinding.instance.scheduleTask<void>(() {
-      if (!mounted || spec != _spec) return;
-      final page = cache.obtain(widget.pageNumber, widget.lines, spec);
-      if (page == null) return;
-      setState(() {
-        _image?.dispose();
-        _image = page.image.clone(); // кеш может освободить оригинал
-        _words = page.words;
-      });
-    }, Priority.animation);
+  void _apply(MushafPageImage page) {
+    _image?.dispose();
+    _image = page.image.clone(); // кеш может освободить оригинал
+    _words = page.words;
   }
 
   @override
@@ -79,14 +85,9 @@ class _MushafPageImageViewState extends State<MushafPageImageView> {
         );
         if (spec != _spec) {
           _spec = spec;
-          final cached = context.read<MushafPageImageCache>().peek(widget.pageNumber, spec);
-          if (cached != null) {
-            _image?.dispose();
-            _image = cached.image.clone();
-            _words = cached.words;
-          } else {
-            unawaited(_render(spec));
-          }
+          _cache.setSpec(spec);
+          final cached = _cache.peek(widget.pageNumber, spec);
+          if (cached != null) _apply(cached);
         }
 
         void select(Offset position) {
@@ -172,5 +173,10 @@ class MushafSelectionPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(MushafSelectionPainter oldDelegate) => !identical(oldDelegate.words, words) || !identical(oldDelegate.highlights, highlights) || !identical(oldDelegate.palette, palette) || oldDelegate.selectedKey != selectedKey || oldDelegate.color != color;
+  bool shouldRepaint(MushafSelectionPainter oldDelegate) =>
+      !identical(oldDelegate.words, words) ||
+      !identical(oldDelegate.highlights, highlights) ||
+      !identical(oldDelegate.palette, palette) ||
+      oldDelegate.selectedKey != selectedKey ||
+      oldDelegate.color != color;
 }

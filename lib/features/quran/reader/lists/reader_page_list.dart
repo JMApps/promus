@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_constant_values.dart';
 import '../../../../core/constants/app_strings.dart';
-import '../../../../core/constants/icon_paths.dart';
 import '../../../../core/theme/app_paddings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -15,6 +14,7 @@ import '../../states/mushaf_page_state.dart';
 import '../../surah/states/surah_bookmark_state.dart';
 import '../items/read_item.dart';
 import '../states/mushaf_selection_state.dart';
+import '../states/mushaf_settings_state.dart';
 import '../widgets/mushaf_page_renderer.dart';
 import '../widgets/mushaf_page_scroll_physics.dart';
 
@@ -38,6 +38,7 @@ class _ReaderPageListState extends State<ReaderPageList> {
   late final MushafPageNumberState _pageNumberState;
   late final MushafPageState _mushafPageState;
   late final SurahBookmarkState _bookmarkState;
+  late final MushafPageImageCache _imageCache;
 
   late int _currentPage;
   String? _jumpVerseKey;
@@ -50,6 +51,7 @@ class _ReaderPageListState extends State<ReaderPageList> {
     _pageNumberState = context.read<MushafPageNumberState>();
     _mushafPageState = context.read<MushafPageState>();
     _bookmarkState = context.read<SurahBookmarkState>();
+    _imageCache = context.read<MushafPageImageCache>();
 
     _currentPage = widget.pageNumber;
     _pageNumberState.setPageNumber(_currentPage);
@@ -57,33 +59,21 @@ class _ReaderPageListState extends State<ReaderPageList> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(_bookmarkState.addLastOpenedPage(_currentPage));
-      final cache = context.read<MushafPageImageCache>();
-      unawaited(
-        _mushafPageState.loadWindow(_currentPage).then((_) async {
-          if (mounted) {
-            await cache.warmUp(
-              _currentPage,
-              (p) => _mushafPageState.getPageState(p).lines,
-            );
-          }
-        }),
-      );
+      unawaited(_loadAndWarmUp(_currentPage));
     });
   }
 
   Future<void> _loadAndWarmUp(int page) async {
-    final cache = context.read<MushafPageImageCache>();
     await _mushafPageState.loadWindow(page);
     if (!mounted || page != _currentPage) return;
-    await cache.warmUp(page, (p) => _mushafPageState.getPageState(p).lines);
+    // В списке аятов картинки не нужны: без размера warmUp ничего не рисует
+    if (context.read<MushafSettingsState>().mushafMode) _imageCache.clear();
+    await _imageCache.warmUp(page, (p) => _mushafPageState.getPageState(p).lines);
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    unawaited(
-      precacheImage(const AssetImage(IconPaths.iconMainFrame), context),
-    );
+  Future<void> _retry(int page) async {
+    await _mushafPageState.loadPage(page);
+    if (mounted) await _loadAndWarmUp(_currentPage);
   }
 
   @override
@@ -111,11 +101,12 @@ class _ReaderPageListState extends State<ReaderPageList> {
           final page = index + 1;
           if (_currentPage == page) return;
           _currentPage = page;
+          _imageCache.trim(page);
 
           _pageNumberState.setPageNumber(page);
-          final neighboursReady = [page - 1, page + 1].where(
-                (p) => p >= 1 && p <= AppConstantValues.totalMushafPageCount,
-              ).every(_mushafPageState.isPageLoaded);
+          final neighboursReady = [page - 1, page + 1]
+              .where((p) => p >= 1 && p <= AppConstantValues.totalMushafPageCount)
+              .every(_mushafPageState.isPageLoaded);
           if (!neighboursReady) unawaited(_mushafPageState.loadWindow(page));
           unawaited(_bookmarkState.addLastOpenedPage(page));
         },
@@ -138,7 +129,7 @@ class _ReaderPageListState extends State<ReaderPageList> {
                         ),
                         const SizedBox(height: AppSpacing.medium),
                         FilledButton.tonal(
-                          onPressed: () => unawaited(_mushafPageState.loadPage(page)),
+                          onPressed: () => unawaited(_retry(page)),
                           child: const Text(AppStrings.retry),
                         ),
                       ],
